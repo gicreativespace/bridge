@@ -1,31 +1,11 @@
 import schoolConfig from "../school.config";
 
 const roleProfiles = {
-  Principal: {
-    name: "Dr. Sarvepalli Radhakrishnan",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dr._Radhakrishnan.jpg",
-    alt: "Dr. Sarvepalli Radhakrishnan"
-  },
-  Teachers: {
-    name: "Savitribai Phule",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Savitri_bai.jpg",
-    alt: "Savitribai Phule"
-  },
-  Incharges: {
-    name: "Durgabai Deshmukh",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Durgabai_deshmukh.jpg",
-    alt: "Durgabai Deshmukh"
-  },
-  "Office Staff": {
-    name: "Dr. K. Kasturirangan",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Kasturirangan_at_IISc_%283x4_cropped%29.jpg",
-    alt: "Dr. K. Kasturirangan"
-  },
-  Parents: {
-    name: "Dr. A. P. J. Abdul Kalam",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/A._P._J._Abdul_Kalam.jpg",
-    alt: "Dr. A. P. J. Abdul Kalam"
-  }
+  Principal: { name: "Dr. Sarvepalli Radhakrishnan", image: "./assets/roles/principal.webp", alt: "Dr. Sarvepalli Radhakrishnan" },
+  Teachers: { name: "Savitribai Phule", image: "./assets/roles/teacher.webp", alt: "Savitribai Phule" },
+  Incharges: { name: "Durgabai Deshmukh", image: "./assets/roles/incharge.webp", alt: "Durgabai Deshmukh" },
+  "Office Staff": { name: "Dr. K. Kasturirangan", image: "./assets/roles/office.webp", alt: "Dr. K. Kasturirangan" },
+  Parents: { name: "Dr. A. P. J. Abdul Kalam", image: "https://commons.wikimedia.org/wiki/Special:FilePath/A._P._J._Abdul_Kalam.jpg", alt: "Dr. A. P. J. Abdul Kalam" }
 };
 
 export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRole }) {
@@ -44,7 +24,6 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
           </div>
         </section>
       )}
-
       {selectedRole ? (
         <section className="login-placeholder">
           <h2>{selectedRole} Login</h2>
