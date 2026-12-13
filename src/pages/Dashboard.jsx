@@ -36,8 +36,8 @@ export default function Dashboard({ role, onBack, onSwitchRole }) {
           </div>
         </div>
         <div className="dashboard-message">
-          <span className="dashboard-kicker">WELCOME TO {schoolConfig.schoolName}</span>
-          <h2>Welcome, {roleLabel}</h2>
+          <span className="dashboard-kicker">{schoolConfig.schoolName} · SCHOOL FAMILY</span>
+          <h2>Namaste, {roleLabel}!</h2>
           <p>{welcomeMessages[role] || "Together, let us make every school day meaningful."}</p>
         </div>
         {quote && <div className="daily-quote-panel dashboard-thought">
