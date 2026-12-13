@@ -487,3 +487,43 @@ button { font:inherit; }
   .role-section-heading { margin-bottom:6px; }
   .role-grid { gap:6px; }
 }
+
+
+/* Allow natural scrolling only when pre-login content needs extra room. */
+.welcome-wrap {
+  min-height:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+  justify-content:flex-start;
+  -webkit-overflow-scrolling:touch;
+}
+.role-flow-wrap {
+  height:auto;
+  max-height:none;
+  flex:1 1 0%;
+  justify-content:center;
+}
+.role-profile-card,.daily-welcome-card,.login-form-card {
+  max-height:none;
+  height:auto;
+  overflow:visible;
+  flex:0 0 auto;
+}
+.role-profile-card .profile-form {
+  min-height:min-content;
+}
+.photo-adjust-panel {
+  flex:0 0 auto;
+}
+.photo-adjust-panel .crop-preview-frame {
+  width:min(100%,190px);
+}
+@media(max-height:760px) {
+  .welcome-wrap { overflow-y:auto; }
+  .role-profile-card,.daily-welcome-card,.login-form-card {
+    max-height:none;
+    overflow:visible;
+  }
+}
