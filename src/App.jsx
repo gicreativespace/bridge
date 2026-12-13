@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import SocialRibbon from "./components/SocialRibbon";
 import Welcome from "./pages/Welcome";
 import Dashboard from "./pages/Dashboard";
 import schoolConfig from "./school.config";
@@ -72,6 +73,7 @@ export default function App() {
           ) : (
             <Welcome roles={roles} selectedRole={selectedRole} onChooseRole={chooseRole} onSwitchRole={switchRole} onPreviewDashboard={() => setShowDashboardPreview(true)} />
           )}
+          {!showDashboardPreview && <SocialRibbon />}
           <Footer />
         </>
       )}
