@@ -10,7 +10,9 @@ const marks = [
 
 export default function SocialRibbon() {
   return (
-    <nav className="social-ribbon" aria-label="Social media">
+    <div className="social-ribbon-block">
+      <div className="social-ribbon-heading">CONNECT WITH US</div>
+      <nav className="social-ribbon" aria-label="Social media">
       {schoolConfig.socialLinks.map((item) => {
         const mark = marks.find((entry) => entry.name.toLowerCase() === item.id);
         if (!mark) return null;
@@ -21,6 +23,7 @@ export default function SocialRibbon() {
           <span className={"social-ribbon-mark social-mark-" + item.id} key={item.id} role="img" aria-label={item.label} title={item.label}>{icon}</span>
         );
       })}
-    </nav>
+      </nav>
+    </div>
   );
 }
