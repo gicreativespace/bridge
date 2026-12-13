@@ -53,7 +53,7 @@ function createCroppedPhoto(source, zoom, horizontal, vertical) {
   });
 }
 
-export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRole, onPreviewDashboard }) {
+export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRole }) {
   const [stage, setStage] = useState("profile");
   const [profile, setProfile] = useState(null);
   const [fullName, setFullName] = useState("");
@@ -148,7 +148,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
       ? (parentLanguage === "తెలుగు" ? "మీరు మా బడి కుటుంబంలో భాగమైనందుకు ఆనందంగా ఉంది." : "We are glad you are part of our school community.")
       : "Welcome to your school community. Let us make today meaningful.";
     return (
-      <main className="welcome-wrap role-flow-wrap">
+      <main className={`welcome-wrap role-flow-wrap${stage === "daily-welcome" ? " daily-welcome-screen" : ""}`}>
         {stage === "profile" && (
           <section className="role-profile-card">
             <div className="login-school-name">{schoolConfig.schoolName}</div>
@@ -226,8 +226,6 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
             <button className="primary-button" type="button" onClick={() => setStage("login")}>Continue to Login <span aria-hidden="true">→</span></button>
             <button className="text-button" type="button" onClick={() => setStage("profile")}>Edit My Details</button>
             <button className="text-button" type="button" onClick={onSwitchRole}>Switch Role</button>
-            <button className="text-button dashboard-preview-link" type="button" onClick={onPreviewDashboard}>Preview Role Home Screen</button>
-            <p className="login-setup-note">Home screen preview only. Secure sign-in will be connected after authentication is configured.</p>
           </section>
         )}
 
