@@ -317,6 +317,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
         </div>
         <div className="role-grid">
           {roles.map((role) => {
+            const roleConfig = schoolConfig.roles.find((item) => item.id === role);
             const profile = roleProfiles[role];
             if (!profile) return null;
             return (
@@ -325,7 +326,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
                   <img src={profile.image} alt={profile.alt} loading="lazy" />
                 </span>
                 <span className="role-card-copy">
-                  <strong>{role}</strong>
+                  <strong>{roleConfig?.label || role}</strong>
                   <span className="role-person-name">{profile.name}</span>
                 </span>
               </button>
