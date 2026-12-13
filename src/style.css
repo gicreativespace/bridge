@@ -191,3 +191,27 @@ button { font:inherit; }
 .photo-adjust-panel .field-label { margin-top:2px; }
 .photo-adjust-panel input[type="range"] { min-height:28px; cursor:pointer; }
 .photo-adjust-panel .text-button { align-self:center; }
+
+/* Premium welcome, sign-in feedback and parent-child linking */
+.role-profile-card h2,.daily-welcome-card h2,.login-form-card h2 { font-size:clamp(25px,4.6vw,32px); line-height:1.25; letter-spacing:-.025em; }
+.flow-intro { font-size:15px; }
+.personal-welcome-copy h2 { font-size:clamp(22px,4.2vw,29px); }
+.daily-welcome-card,.login-form-card { border-color:rgba(55,137,119,.22); box-shadow:0 22px 55px rgba(35,92,98,.13); }
+.attempt-status { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:5px 0 2px; padding:11px 13px; border-radius:12px; background:#f0f6f7; color:#456879; font-size:12px; font-weight:800; }
+.attempt-dots { display:flex; gap:7px; }
+.attempt-dot { width:10px; height:10px; border-radius:50%; background:#2b8a75; box-shadow:0 0 0 3px rgba(43,138,117,.12); }
+.forgot-password-button { font-size:13px; color:#287b80; }
+.forgot-password-panel { padding:12px 14px; border-radius:12px; background:#edf6f5; color:#426b70; font-size:12px; line-height:1.55; text-align:center; }
+.parent-link-flow { display:flex; flex-direction:column; gap:8px; text-align:left; }
+.parent-step-heading { color:#245c68; font-size:17px; font-weight:900; text-align:center; }
+.parent-flow-note { margin:0 0 5px; color:#648092; font-size:13px; line-height:1.5; text-align:center; }
+.linked-child-row { display:flex; flex-direction:column; gap:3px; padding:11px 13px; border:1px solid rgba(45,133,113,.2); border-radius:12px; background:#eff8f4; color:#285c52; font-size:13px; }
+.linked-child-row span { color:#668579; font-size:11px; }
+.secondary-action-button { min-height:44px; margin-top:2px; border:1px solid rgba(45,133,113,.3); border-radius:12px; background:transparent; color:#287b68; font:inherit; font-weight:800; cursor:pointer; }
+:root[data-theme="dark"] .attempt-status,:root[data-theme="dark"] .forgot-password-panel { background:#203f48; color:#c4e2e2; }
+:root[data-theme="dark"] .parent-step-heading { color:#b8e0d2; }
+:root[data-theme="dark"] .parent-flow-note { color:#b4cbd6; }
+:root[data-theme="dark"] .linked-child-row { background:#203f3c; border-color:#426b60; color:#d5eee3; }
+:root[data-theme="dark"] .linked-child-row span { color:#b4d0c5; }
+:root[data-theme="dark"] .secondary-action-button { color:#a9d9c5; border-color:#456d60; }
+@media(max-width:600px) { .role-profile-card h2,.daily-welcome-card h2,.login-form-card h2 { font-size:25px; } .flow-intro { font-size:14px; } }
