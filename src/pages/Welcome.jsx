@@ -3,13 +3,7 @@ import schoolConfig from "../school.config";
 import { getRoleQuote } from "../data/roleQuotes";
 import SocialRibbon from "../components/SocialRibbon";
 
-const roleProfiles = {
-  Principal: { name: "Dr. Sarvepalli Radhakrishnan", image: "./assets/roles/principal.webp", alt: "Dr. Sarvepalli Radhakrishnan" },
-  Teachers: { name: "Savitribai Phule", image: "./assets/roles/teacher.webp", alt: "Savitribai Phule" },
-  Incharges: { name: "Durgabai Deshmukh", image: "./assets/roles/incharge.webp", alt: "Durgabai Deshmukh" },
-  "Office Staff": { name: "Dr. K. Kasturirangan", image: "./assets/roles/office.webp", alt: "Dr. K. Kasturirangan" },
-  Parents: { name: "Dr. A. P. J. Abdul Kalam", image: "./assets/roles/parents-apj-kalam-family.webp", alt: "Dr. A. P. J. Abdul Kalam family" }
-};
+const roleProfiles = Object.fromEntries(schoolConfig.roles.map((role) => [role.id, { name: role.personName, image: role.image, alt: role.alt }]));
 
 
 const parentTeluguQuotes = {
@@ -315,7 +309,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
   }
 
   return (
-    <main className="welcome-wrap">
+    <main className="welcome-wrap role-selection-wrap">
       <section className="role-section" aria-label="Choose your role">
         <div className="role-section-heading">
           <div className="eyebrow">WELCOME TO OUR SCHOOL COMMUNITY</div>
