@@ -184,3 +184,10 @@ button { font:inherit; }
 :root[data-theme="dark"] .photo-adjust-panel strong { color:#c5dce6; }
 .respectful-login { margin:15px 0 2px; color:#4b806f; font-size:13px; font-weight:900; letter-spacing:.025em; }
 :root[data-theme="dark"] .respectful-login { color:#a7d9bd; }
+
+
+.crop-preview-frame { width:100%; max-width:220px; aspect-ratio:1; margin:4px auto 8px; overflow:hidden; border:3px solid #fff; border-radius:16px; background:#dce9ed; box-shadow:0 2px 12px rgba(29,75,92,.14); }
+.crop-preview-frame img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .12s ease, object-position .12s ease; }
+.photo-adjust-panel .field-label { margin-top:2px; }
+.photo-adjust-panel input[type="range"] { min-height:28px; cursor:pointer; }
+.photo-adjust-panel .text-button { align-self:center; }
