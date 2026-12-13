@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import schoolConfig from "../school.config";
 import { getRoleQuote } from "../data/roleQuotes";
-import SocialRibbon from "../components/SocialRibbon";
 
 const roleProfiles = Object.fromEntries(schoolConfig.roles.map((role) => [role.id, { name: role.personName, image: role.image, alt: role.alt }]));
 
@@ -305,7 +304,6 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
             <button className="text-button" type="button" onClick={onSwitchRole}>Switch Role</button>
           </section>
         )}
-        <SocialRibbon />
       </main>
     );
   }
@@ -336,7 +334,6 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
           })}
         </div>
       </section>
-      <SocialRibbon />
     </main>
   );
 }
