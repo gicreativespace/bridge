@@ -174,3 +174,13 @@ button { font:inherit; }
   .personal-welcome { gap:11px; }
   .welcome-avatar { width:64px; height:64px; flex-basis:64px; }
 }
+
+/* Profile photo crop controls and respectful login salutation */
+.photo-picker img { transition:transform .12s ease; }
+.photo-adjust-panel { display:flex; flex-direction:column; gap:7px; padding:13px; border:1px solid rgba(91,139,160,.2); border-radius:14px; background:#f3f8fa; text-align:left; }
+.photo-adjust-panel strong { color:#315c72; font-size:13px; }
+.photo-adjust-panel input[type="range"] { width:100%; accent-color:#267b68; }
+:root[data-theme="dark"] .photo-adjust-panel { background:#142b39; border-color:#456273; }
+:root[data-theme="dark"] .photo-adjust-panel strong { color:#c5dce6; }
+.respectful-login { margin:15px 0 2px; color:#4b806f; font-size:13px; font-weight:900; letter-spacing:.025em; }
+:root[data-theme="dark"] .respectful-login { color:#a7d9bd; }
