@@ -4,7 +4,7 @@ import Footer from "./components/Footer";
 import Welcome from "./pages/Welcome";
 import schoolConfig from "./school.config";
 
-const roles = ["Principal", "Teachers", "Incharges", "Office Staff", "Parents"];
+const roles = schoolConfig.roles.map((role) => role.id);
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem("bridge-theme") === "dark");
