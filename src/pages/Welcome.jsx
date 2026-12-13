@@ -73,6 +73,16 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
   const [prefix, setPrefix] = useState("");
   const [parentLanguage, setParentLanguage] = useState(() => localStorage.getItem("bridge-parent-language") || "English");
   const [parentType, setParentType] = useState("");
+  const [parentClass, setParentClass] = useState("");
+  const [parentRoll, setParentRoll] = useState("");
+  const [studentName, setStudentName] = useState("");
+  const [studentDob, setStudentDob] = useState("");
+  const [parentPhone, setParentPhone] = useState("");
+  const [parentPin, setParentPin] = useState("");
+  const [linkedChildren, setLinkedChildren] = useState(() => { try { return JSON.parse(localStorage.getItem("bridge-parent-children") || "[]"); } catch { return []; } });
+  const [forgotPasswordOpen, setForgotPasswordOpen] = useState(false);
+  const [attemptsLeft] = useState(5);
+  const [loginError, setLoginError] = useState("");
   const quote = useMemo(() => selectedRole ? getRoleQuote(roleKeys[selectedRole]) : null, [selectedRole]);
 
   useEffect(() => {
@@ -146,7 +156,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
           <section className="role-profile-card">
             <div className="login-school-name">{schoolConfig.schoolName}</div>
             <span className="flow-step-label">FIRST-TIME PROFILE SETUP</span>
-            <h2>Welcome, {selectedRole}</h2>
+            <h2>Let’s Set Up Your Profile</h2>
             <p className="flow-intro">Let us know you. Add your name and a photo to personalise your school welcome screen.</p>
             <form className="profile-form" onSubmit={saveProfile}>
               <label className="photo-picker" htmlFor="role-profile-photo">
@@ -228,8 +238,8 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
             <span className="flow-step-label">SECURE SCHOOL ACCESS</span>
             <p className="respectful-login">{parentLanguage === "తెలుగు" && selectedRole === "Parents" ? "గౌరవనీయులైన" : "Respected"} {profile?.prefix && profile.prefix !== "None" ? profile.prefix + " " : ""}{profile?.name || ""}</p>
             <h2>{selectedRole} Login</h2>
-            <p className="flow-intro">Sign in to continue to your school.</p>
-            <form className="credential-form" onSubmit={(event) => event.preventDefault()}>
+            <p className="flow-intro">{selectedRole === "Parents" ? "Connect your child or children to access the school portal." : "Sign in to continue to your school."}</p>
+            <form className="credential-form" onSubmit={(event) => { event.preventDefault(); if (selectedRole !== "Parents") setLoginError("Authentication is not connected yet. No password has been verified."); }}>
               {selectedRole === "Principal" ? (
                 <>
                   <label className="field-label" htmlFor="principal-email">Email Address</label>
@@ -238,19 +248,28 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
                   <input className="bridge-input" id="principal-password" type="password" placeholder="Enter your password" autoComplete="current-password" required />
                 </>
               ) : selectedRole === "Parents" ? (
-                <>
-                  <label className="field-label" htmlFor="parent-phone">{parentLanguage === "తెలుగు" ? "ఫోన్ నంబర్" : "Phone Number"}</label>
-                  <input className="bridge-input" id="parent-phone" type="tel" inputMode="numeric" placeholder={parentLanguage === "తెలుగు" ? "నమోదు చేసిన ఫోన్ నంబర్" : "Enter registered phone number"} autoComplete="tel" required />
-                  <label className="field-label" htmlFor="parent-class">{parentLanguage === "తెలుగు" ? "పిల్లల తరగతి" : "Child's Class"}</label>
-                  <input className="bridge-input" id="parent-class" type="text" placeholder={parentLanguage === "తెలుగు" ? "తరగతి నమోదు చేయండి" : "Enter class"} required />
-                  <label className="field-label" htmlFor="parent-type">{parentLanguage === "తెలుగు" ? "మీ సంబంధం" : "Parent Role"}</label>
-                  <select className="bridge-input" id="parent-type" value={parentType} onChange={(event) => setParentType(event.target.value)} required>
-                    <option value="">{parentLanguage === "తెలుగు" ? "తండ్రి / తల్లి / సంరక్షకులు ఎంచుకోండి" : "Select Father / Mother / Guardian"}</option>
-                    <option value="Father">{parentLanguage === "తెలుగు" ? "తండ్రి" : "Father"}</option>
-                    <option value="Mother">{parentLanguage === "తెలుగు" ? "తల్లి" : "Mother"}</option>
-                    <option value="Guardian">{parentLanguage === "తెలుగు" ? "సంరక్షకులు" : "Guardian"}</option>
-                  </select>
-                </>
+                <div className="parent-link-flow">
+                  <div className="parent-step-heading">Link your child to your parent account</div>
+                  <p className="parent-flow-note">Welcome, {profile?.name || "Parent"}. Add each child using the details provided by the school.</p>
+                  {linkedChildren.map((child, index) => <div className="linked-child-row" key={child.id || index}><strong>{child.name}</strong><span>Class {child.className} · Roll No. {child.roll}</span></div>)}
+                  <label className="field-label" htmlFor="parent-class">Child’s Class</label>
+                  <select className="bridge-input" id="parent-class" value={parentClass} onChange={(event) => setParentClass(event.target.value)} required><option value="">Select Class</option>{Array.from({ length: 10 }, (_, index) => <option key={index + 1} value={String(index + 1)}>Class {index + 1}</option>)}</select>
+                  <label className="field-label" htmlFor="parent-roll">Student Roll Number</label>
+                  <input className="bridge-input" id="parent-roll" value={parentRoll} onChange={(event) => setParentRoll(event.target.value)} placeholder="Enter roll number" required />
+                  <label className="field-label" htmlFor="student-name">Student Name</label>
+                  <input className="bridge-input" id="student-name" value={studentName} onChange={(event) => setStudentName(event.target.value)} placeholder="Will be matched with school records" required />
+                  <label className="field-label" htmlFor="parent-type">Your Relationship</label>
+                  <select className="bridge-input" id="parent-type" value={parentType} onChange={(event) => setParentType(event.target.value)} required><option value="">Select Father / Mother / Guardian</option><option value="Father">Father</option><option value="Mother">Mother</option><option value="Guardian">Guardian</option></select>
+                  <label className="field-label" htmlFor="student-dob">Student Date of Birth</label>
+                  <input className="bridge-input" id="student-dob" type="date" value={studentDob} onChange={(event) => setStudentDob(event.target.value)} required />
+                  <label className="field-label" htmlFor="parent-phone">Registered Parent Phone Number</label>
+                  <input className="bridge-input" id="parent-phone" type="tel" inputMode="numeric" value={parentPhone} onChange={(event) => setParentPhone(event.target.value)} placeholder="Enter registered phone number" required />
+                  <label className="field-label" htmlFor="parent-pin">School-Issued Parent PIN</label>
+                  <input className="bridge-input" id="parent-pin" type="password" inputMode="numeric" value={parentPin} onChange={(event) => setParentPin(event.target.value)} placeholder="Enter PIN given by school" required />
+                  <button className="primary-button" type="button" onClick={() => { if (!parentClass || !parentRoll.trim() || !studentName.trim() || !parentType || !studentDob || !parentPhone.trim() || !parentPin.trim()) return; const child = { id: Date.now(), className: parentClass, roll: parentRoll.trim(), name: studentName.trim(), relationship: parentType, dob: studentDob }; const next = [...linkedChildren, child]; setLinkedChildren(next); localStorage.setItem("bridge-parent-children", JSON.stringify(next)); setParentClass(""); setParentRoll(""); setStudentName(""); setStudentDob(""); setParentType(""); setParentPin(""); }}>Link Child & Add Another</button>
+                  <button className="secondary-action-button" type="button" onClick={() => setStage("daily-welcome")}>Finish for Now ({linkedChildren.length} linked)</button>
+                  <p className="login-setup-note">Student record matching and PIN verification will activate after the school database and secure authentication are connected. This screen currently saves a local preview only.</p>
+                </div>
               ) : (
                 <>
                   <label className="field-label" htmlFor="staff-phone">Phone Number</label>
@@ -259,8 +278,14 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
                   <input className="bridge-input" id="staff-pin" type="password" inputMode="numeric" placeholder="Enter your PIN" autoComplete="current-password" required />
                 </>
               )}
-              <button className="primary-button" type="submit">Login</button>
-              <p className="login-setup-note">Secure account verification will be connected in the authentication setup.</p>
+                            {selectedRole !== "Parents" && <>
+                <div className="attempt-status"><div className="attempt-dots">{Array.from({ length: 5 }, (_, index) => <span key={index} className="attempt-dot" />)}</div><span>{attemptsLeft} attempts remaining</span></div>
+                {loginError && <p className="form-error">{loginError}</p>}
+                <button className="primary-button" type="submit">Login Securely</button>
+                <button className="text-button forgot-password-button" type="button" onClick={() => setForgotPasswordOpen(!forgotPasswordOpen)}>Forgot Password / PIN?</button>
+                {forgotPasswordOpen && <div className="forgot-password-panel">For account recovery, please contact your school administrator. Secure password reset will be enabled with authentication setup.</div>}
+                <p className="login-setup-note">Login attempts and password verification become active after secure authentication is connected.</p>
+              </>}
             </form>
             <button className="text-button" type="button" onClick={() => setStage("daily-welcome")}>← Back to Welcome</button>
             <button className="text-button" type="button" onClick={onSwitchRole}>Switch Role</button>
