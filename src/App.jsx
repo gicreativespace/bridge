@@ -33,13 +33,14 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      {showSplash ? (
+      {showSplash && (
         <main className="splash-screen" aria-label={`${schoolConfig.schoolName} and BRIDGE`}>
           <img className="splash-school-logo" src={schoolConfig.schoolLogo} alt={`${schoolConfig.schoolName} logo`} />
           <img className="splash-building-image" src={schoolConfig.buildingImage} alt="Sri Viswa E.M. School building" />
           <img className="splash-bridge-logo" src={schoolConfig.bridgeLogo} alt={`${schoolConfig.appName} logo`} />
         </main>
-      ) : (
+      )}
+      {!showSplash && (
         <>
           <Header darkMode={darkMode} onThemeChange={() => setDarkMode(value => !value)} />
           <Welcome roles={roles} selectedRole={selectedRole} onChooseRole={chooseRole} onSwitchRole={switchRole} />
