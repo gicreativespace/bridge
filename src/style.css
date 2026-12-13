@@ -962,3 +962,11 @@ button { font:inherit; }
 :root[data-theme="dark"] .splash-school-logo {
   padding: 12px;
 }
+
+/* Keep the BRIDGE splash logo at its exact light-theme dimensions in dark mode. */
+:root[data-theme="dark"] .splash-bridge-logo {
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
