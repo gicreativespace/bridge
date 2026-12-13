@@ -3,7 +3,6 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import SocialRibbon from "./components/SocialRibbon";
 import Welcome from "./pages/Welcome";
-import Dashboard from "./pages/Dashboard";
 import schoolConfig from "./school.config";
 
 const roles = schoolConfig.roles.map((role) => role.id);
@@ -12,7 +11,6 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem("bridge-theme") === "dark");
   const [selectedRole, setSelectedRole] = useState(() => localStorage.getItem("bridge-role") || "");
   const [showSplash, setShowSplash] = useState(true);
-  const [showDashboardPreview, setShowDashboardPreview] = useState(false);
 
   useEffect(() => {
     document.documentElement.dataset.theme = darkMode ? "dark" : "light";
@@ -30,7 +28,6 @@ export default function App() {
   }
 
   function switchRole() {
-    setShowDashboardPreview(false);
     setSelectedRole("");
     localStorage.removeItem("bridge-role");
   }
@@ -68,12 +65,8 @@ export default function App() {
       {!showSplash && (
         <>
           <Header darkMode={darkMode} onThemeChange={() => setDarkMode(value => !value)} />
-          {showDashboardPreview && selectedRole ? (
-            <Dashboard role={selectedRole} onBack={() => setShowDashboardPreview(false)} onSwitchRole={switchRole} />
-          ) : (
-            <Welcome roles={roles} selectedRole={selectedRole} onChooseRole={chooseRole} onSwitchRole={switchRole} onPreviewDashboard={() => setShowDashboardPreview(true)} />
-          )}
-          {!showDashboardPreview && <SocialRibbon />}
+          <Welcome roles={roles} selectedRole={selectedRole} onChooseRole={chooseRole} onSwitchRole={switchRole} />
+          <SocialRibbon />
           <Footer />
         </>
       )}
