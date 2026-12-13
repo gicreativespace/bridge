@@ -74,6 +74,8 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
   const [parentLanguage, setParentLanguage] = useState(() => localStorage.getItem("bridge-parent-language") || "English");
   const [parentType, setParentType] = useState("");
   const [parentClass, setParentClass] = useState("");
+  const [parentLookupStarted, setParentLookupStarted] = useState(false);
+  const [parentLookupMessage, setParentLookupMessage] = useState("");
   const [parentRoll, setParentRoll] = useState("");
   const [studentName, setStudentName] = useState("");
   const [studentDob, setStudentDob] = useState("");
@@ -250,26 +252,40 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
                 </>
               ) : selectedRole === "Parents" ? (
                 <div className="parent-link-flow">
-                  <div className="parent-step-heading">Link your child to your parent account</div>
-                  <p className="parent-flow-note">Welcome, {profile?.name || "Parent"}. Add each child using the details provided by the school.</p>
-                  {linkedChildren.map((child, index) => <div className="linked-child-row" key={child.id || index}><strong>{child.name}</strong><span>Class {child.className} · Roll No. {child.roll}</span></div>)}
-                  <label className="field-label" htmlFor="parent-class">Child’s Class</label>
-                  <select className="bridge-input" id="parent-class" value={parentClass} onChange={(event) => setParentClass(event.target.value)} required><option value="">Select Class</option>{Array.from({ length: 10 }, (_, index) => <option key={index + 1} value={String(index + 1)}>Class {index + 1}</option>)}</select>
-                  <label className="field-label" htmlFor="parent-roll">Student Roll Number</label>
-                  <input className="bridge-input" id="parent-roll" value={parentRoll} onChange={(event) => setParentRoll(event.target.value)} placeholder="Enter roll number" required />
-                  <label className="field-label" htmlFor="student-name">Student Name</label>
-                  <input className="bridge-input" id="student-name" value={studentName} onChange={(event) => setStudentName(event.target.value)} placeholder="Will be matched with school records" required />
-                  <label className="field-label" htmlFor="parent-type">Your Relationship</label>
-                  <select className="bridge-input" id="parent-type" value={parentType} onChange={(event) => setParentType(event.target.value)} required><option value="">Select Father / Mother / Guardian</option><option value="Father">Father</option><option value="Mother">Mother</option><option value="Guardian">Guardian</option></select>
-                  <label className="field-label" htmlFor="student-dob">Student Date of Birth</label>
-                  <input className="bridge-input" id="student-dob" type="date" value={studentDob} onChange={(event) => setStudentDob(event.target.value)} required />
-                  <label className="field-label" htmlFor="parent-phone">Registered Parent Phone Number</label>
-                  <input className="bridge-input" id="parent-phone" type="tel" inputMode="numeric" value={parentPhone} onChange={(event) => setParentPhone(event.target.value)} placeholder="Enter registered phone number" required />
-                  <label className="field-label" htmlFor="parent-pin">School-Issued Parent PIN</label>
-                  <input className="bridge-input" id="parent-pin" type="password" inputMode="numeric" value={parentPin} onChange={(event) => setParentPin(event.target.value)} placeholder="Enter PIN given by school" required />
-                  <button className="primary-button" type="button" onClick={() => { if (!parentClass || !parentRoll.trim() || !studentName.trim() || !parentType || !studentDob || !parentPhone.trim() || !parentPin.trim()) return; const child = { id: Date.now(), className: parentClass, roll: parentRoll.trim(), name: studentName.trim(), relationship: parentType, dob: studentDob }; const next = [...linkedChildren, child]; setLinkedChildren(next); localStorage.setItem("bridge-parent-children", JSON.stringify(next)); setParentClass(""); setParentRoll(""); setStudentName(""); setStudentDob(""); setParentType(""); setParentPin(""); }}>Link Child & Add Another</button>
+                  <div className="parent-step-heading">Find & Link Your Child</div>
+                  <p className="parent-flow-note">Welcome, {profile?.name || "Parent"}. Start with your child’s class and roll number. We’ll show the matching school record before asking you to verify your details.</p>
+                  {linkedChildren.length > 0 && (
+                    <div className="linked-children-panel">
+                      <div className="linked-children-heading">Children linked to your profile <span>{linkedChildren.length}</span></div>
+                      {linkedChildren.map((child, index) => <div className="linked-child-row" key={child.id || index}><strong>{child.name}</strong><span>Class {child.className} · Roll No. {child.roll}</span></div>)}
+                    </div>
+                  )}
+                  <div className="parent-step-card">
+                    <span className="parent-step-number">STEP 01</span>
+                    <h3>Find your child in school records</h3>
+                    <label className="field-label" htmlFor="parent-class">Child’s Class</label>
+                    <select className="bridge-input" id="parent-class" value={parentClass} onChange={(event) => { setParentClass(event.target.value); setParentLookupStarted(false); setParentLookupMessage(""); }} required><option value="">Select Class</option>{Array.from({ length: 10 }, (_, index) => <option key={index + 1} value={String(index + 1)}>Class {index + 1}</option>)}</select>
+                    <label className="field-label" htmlFor="parent-roll">Student Roll Number</label>
+                    <input className="bridge-input" id="parent-roll" value={parentRoll} onChange={(event) => { setParentRoll(event.target.value); setParentLookupStarted(false); setParentLookupMessage(""); }} placeholder="Enter roll number" inputMode="numeric" required />
+                    <button className="primary-button" type="button" disabled={!parentClass || !parentRoll.trim()} onClick={() => { setParentLookupStarted(true); setParentLookupMessage("School student records are not connected yet. Once the school directory is connected, the matching student name and class details will appear here automatically."); }}>Find Student <span aria-hidden="true">→</span></button>
+                    {parentLookupStarted && <div className="student-lookup-pending"><span className="lookup-symbol">⌕</span><strong>Student record lookup is ready to connect</strong><p>{parentLookupMessage}</p><small>Class {parentClass} · Roll No. {parentRoll.trim()}</small></div>}
+                  </div>
+                  <div className={`parent-step-card parent-verify-card ${parentLookupStarted ? "is-pending" : "is-locked"}`}>
+                    <span className="parent-step-number">STEP 02</span>
+                    <h3>Verify your parent details</h3>
+                    <p className="parent-flow-note">After the student record is found, confirm the details registered with the school.</p>
+                    <label className="field-label" htmlFor="parent-type">Your Relationship</label>
+                    <select className="bridge-input" id="parent-type" value={parentType} onChange={(event) => setParentType(event.target.value)} disabled={!parentLookupStarted}><option value="">Select Father / Mother / Guardian</option><option value="Father">Father</option><option value="Mother">Mother</option><option value="Guardian">Guardian</option></select>
+                    <label className="field-label" htmlFor="student-dob">Student Date of Birth</label>
+                    <input className="bridge-input" id="student-dob" type="date" value={studentDob} onChange={(event) => setStudentDob(event.target.value)} disabled={!parentLookupStarted} />
+                    <label className="field-label" htmlFor="parent-phone">Registered Parent Phone Number</label>
+                    <input className="bridge-input" id="parent-phone" type="tel" inputMode="numeric" value={parentPhone} onChange={(event) => setParentPhone(event.target.value)} placeholder="Enter registered phone number" disabled={!parentLookupStarted} />
+                    <label className="field-label" htmlFor="parent-pin">School-Issued Parent PIN</label>
+                    <input className="bridge-input" id="parent-pin" type="password" inputMode="numeric" value={parentPin} onChange={(event) => setParentPin(event.target.value)} placeholder="Enter PIN given by school" disabled={!parentLookupStarted} />
+                    <button className="primary-button" type="button" disabled>Verify & Link Child</button>
+                    <p className="login-setup-note">Verification and linking will be enabled when the school record lookup and secure verification service are connected. No child is linked until those checks succeed.</p>
+                  </div>
                   <button className="secondary-action-button" type="button" onClick={() => setStage("daily-welcome")}>Finish for Now ({linkedChildren.length} linked)</button>
-                  <p className="login-setup-note">Student record matching and PIN verification will activate after the school database and secure authentication are connected. This screen currently saves a local preview only.</p>
                 </div>
               ) : (
                 <>
