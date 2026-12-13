@@ -215,3 +215,28 @@ button { font:inherit; }
 :root[data-theme="dark"] .linked-child-row span { color:#b4d0c5; }
 :root[data-theme="dark"] .secondary-action-button { color:#a9d9c5; border-color:#456d60; }
 @media(max-width:600px) { .role-profile-card h2,.daily-welcome-card h2,.login-form-card h2 { font-size:25px; } .flow-intro { font-size:14px; } }
+
+/* Parent child discovery: guided two-step premium flow */
+.parent-link-flow { gap:12px; }
+.linked-children-panel { display:flex; flex-direction:column; gap:8px; padding:12px; border:1px solid rgba(45,133,113,.18); border-radius:15px; background:rgba(239,248,244,.72); }
+.linked-children-heading { display:flex; justify-content:space-between; align-items:center; color:#315f56; font-size:12px; font-weight:900; }
+.linked-children-heading span { display:grid; place-items:center; min-width:24px; height:24px; padding:0 7px; border-radius:999px; background:#d9eee5; color:#267b68; }
+.parent-step-card { display:flex; flex-direction:column; gap:8px; padding:17px; border:1px solid rgba(63,139,126,.2); border-radius:18px; background:linear-gradient(150deg,#fbfefd,#f0f8f6); box-shadow:0 8px 22px rgba(43,104,95,.05); }
+.parent-step-number { align-self:flex-start; padding:5px 9px; border-radius:999px; background:#e1f1eb; color:#287b68; font-size:10px; font-weight:900; letter-spacing:.12em; }
+.parent-step-card h3 { margin:2px 0 4px; color:#245c68; font-size:17px; }
+.parent-step-card .field-label { margin-top:3px; }
+.parent-step-card .primary-button { margin-top:7px; }
+.primary-button:disabled { opacity:.48; cursor:not-allowed; box-shadow:none; }
+.student-lookup-pending { display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:5px; padding:15px 13px; border:1px dashed rgba(50,132,126,.35); border-radius:14px; background:#f2f8f8; text-align:center; }
+.lookup-symbol { display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:#deefeb; color:#287b80; font-size:24px; }
+.student-lookup-pending strong { color:#285e66; font-size:13px; }
+.student-lookup-pending p { margin:0; color:#648092; font-size:12px; line-height:1.5; }
+.student-lookup-pending small { color:#397b72; font-size:11px; font-weight:900; }
+.parent-verify-card.is-locked { opacity:.62; }
+.parent-verify-card.is-pending { border-color:rgba(63,139,126,.28); }
+:root[data-theme="dark"] .linked-children-panel,:root[data-theme="dark"] .parent-step-card { background:#1c3b40; border-color:#426b60; }
+:root[data-theme="dark"] .linked-children-heading,:root[data-theme="dark"] .parent-step-card h3 { color:#c5e6d9; }
+:root[data-theme="dark"] .linked-children-heading span,:root[data-theme="dark"] .parent-step-number,:root[data-theme="dark"] .lookup-symbol { background:#294e48; color:#c5e6d9; }
+:root[data-theme="dark"] .student-lookup-pending { background:#1b3942; border-color:#456d70; }
+:root[data-theme="dark"] .student-lookup-pending strong,:root[data-theme="dark"] .student-lookup-pending small { color:#c5e6df; }
+:root[data-theme="dark"] .student-lookup-pending p { color:#b4cbd6; }
