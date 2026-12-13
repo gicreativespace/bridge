@@ -3,13 +3,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Welcome from "./pages/Welcome";
 
-const roles = [
-  "Principal",
-  "Teachers",
-  "Incharges",
-  "Office Staff",
-  "Parents"
-];
+const roles = ["Principal", "Teachers", "Incharges", "Office Staff", "Parents"];
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(
@@ -26,7 +20,7 @@ export default function App() {
   }, [darkMode]);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setShowSplash(false), 1800);
+    const timer = window.setTimeout(() => setShowSplash(false), 2400);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -43,18 +37,13 @@ export default function App() {
   return (
     <div className="app-shell">
       {showSplash ? (
-        <main className="splash-screen">
-          <div className="bridge-mark" aria-hidden="true">B</div>
-          <p className="brand-name">BRIDGE <span>by GI</span></p>
-          <p className="brand-tagline">DIGITALLY CONNECTING</p>
-          <div className="splash-line" />
+        <main className="splash-screen" aria-label="Sri Viswa and BRIDGE">
+          <img className="splash-school-logo" src="./sri-viswa-logo.webp" alt="Sri Viswa Educational Institutions" />
+          <img className="splash-bridge-art" src="./bridge-splash.webp" alt="BRIDGE — Connecting Digitally by Godavari Creative Space" />
         </main>
       ) : (
         <>
-          <Header
-            darkMode={darkMode}
-            onThemeChange={() => setDarkMode((value) => !value)}
-          />
+          <Header darkMode={darkMode} onThemeChange={() => setDarkMode((value) => !value)} />
           <Welcome
             roles={roles}
             selectedRole={selectedRole}
