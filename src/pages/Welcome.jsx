@@ -121,7 +121,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
     const cleanName = fullName.trim();
     if (!cleanName || !gender || !prefix) return;
     const finalPhoto = photoSource ? await createCroppedPhoto(photoSource, cropZoom, cropX, cropY) : photo;
-    const nextProfile = { name: cleanName, gender, prefix: prefix === "None" ? "" : prefix, photo: finalPhoto || "", updatedAt: new Date().toISOString() };
+    const nextProfile = { name: cleanName, gender, prefix, photo: finalPhoto || "", updatedAt: new Date().toISOString() };
     try {
       localStorage.setItem(profileKey(selectedRole), JSON.stringify(nextProfile));
       setPhoto(finalPhoto || "");
@@ -201,7 +201,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
               {profile?.photo ? <img className="welcome-avatar" src={profile.photo} alt={profile.name} /> : <div className="welcome-avatar avatar-fallback">{profile?.name?.charAt(0)?.toUpperCase()}</div>}
               <div className="personal-welcome-copy">
                 <span className="flow-step-label">{selectedRole.toUpperCase()}</span>
-                <h2>{parentLanguage === "తెలుగు" && selectedRole === "Parents" ? `నమస్కారం, ${profile?.prefix ? profile.prefix + " " : ""}${profile?.name || ""} గారు!` : `Welcome, ${profile?.prefix ? profile.prefix + " " : ""}${profile?.name || ""}!`}</h2>
+                <h2>{parentLanguage === "తెలుగు" && selectedRole === "Parents" ? `నమస్కారం, ${profile?.prefix && profile.prefix !== "None" ? profile.prefix + " " : ""}${profile?.name || ""} గారు!` : `Welcome, ${profile?.prefix ? profile.prefix + " " : ""}${profile?.name || ""}!`}</h2>
                 <p>{greeting}</p>
               </div>
             </div>
