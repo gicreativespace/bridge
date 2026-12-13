@@ -761,3 +761,63 @@ button { font:inherit; }
 :root[data-theme="dark"] .role-selection-wrap .role-portrait {
   background:linear-gradient(145deg,#263f4b,#1b303b);
 }
+
+
+/* Accessible premium typography for all five shared role login screens.
+   Scoped to the sign-in card so profile, welcome, role selection and dashboard remain unchanged. */
+.login-form-card {
+  width: min(100%, 560px);
+  padding: clamp(22px, 3.8vw, 34px);
+  gap: 15px;
+}
+.login-form-card .login-school-name {
+  font-size: clamp(25px, 4.4vw, 32px);
+  line-height: 1.22;
+  letter-spacing: .035em;
+  padding-bottom: 13px;
+}
+.login-form-card h2 { font-size: clamp(24px, 4vw, 29px); line-height: 1.25; }
+.login-form-card .respectful-login {
+  font-size: clamp(15px, 2.5vw, 17px); line-height: 1.5; margin: 7px 0 2px;
+}
+.login-form-card .flow-intro {
+  max-width: 460px; font-size: 16px; line-height: 1.55; margin: 6px auto 12px;
+}
+.login-form-card .credential-form { gap: 10px; }
+.login-form-card .field-label {
+  margin-top: 7px; font-size: 15px; line-height: 1.4; font-weight: 800;
+}
+.login-form-card .bridge-input {
+  min-height: 56px; padding: 14px 16px; border-radius: 14px; font-size: 17px; line-height: 1.4;
+}
+.login-form-card .bridge-input::placeholder { font-size: 15px; opacity: .78; }
+.login-form-card .primary-button {
+  min-height: 56px; margin-top: 10px; border-radius: 15px; font-size: 17px; letter-spacing: .015em;
+}
+.login-form-card .text-button { margin-top: 8px; padding: 8px 10px; font-size: 14px; }
+.login-form-card .form-error,
+.login-form-card .login-setup-note,
+.login-form-card .parent-flow-note,
+.login-form-card .parent-step-card p { font-size: 14px; line-height: 1.55; }
+.login-form-card .parent-link-flow { gap: 11px; }
+.login-form-card .parent-step-card { gap: 9px; padding: 15px; }
+.login-form-card .parent-step-card h3 { font-size: 17px; line-height: 1.4; }
+.login-form-card .parent-step-card .bridge-input { min-height: 52px; }
+.login-form-card .parent-step-card .primary-button { min-height: 54px; }
+.login-form-card .language-toggle button { min-height: 42px; padding: 9px 19px; font-size: 14px; }
+@media (max-width: 600px) {
+  .login-form-card { width: 100%; padding: 21px 17px; gap: 12px; }
+  .login-form-card .login-school-name { font-size: clamp(23px, 6vw, 28px); }
+  .login-form-card h2 { font-size: 23px; }
+  .login-form-card .respectful-login { font-size: 15px; }
+  .login-form-card .flow-intro { font-size: 15px; line-height: 1.5; }
+  .login-form-card .field-label { font-size: 14px; }
+  .login-form-card .bridge-input { min-height: 53px; font-size: 16px; }
+  .login-form-card .bridge-input::placeholder { font-size: 14px; }
+  .login-form-card .primary-button { min-height: 54px; font-size: 16px; }
+  .login-form-card .text-button { font-size: 14px; }
+  .login-form-card .form-error,
+  .login-form-card .login-setup-note,
+  .login-form-card .parent-flow-note,
+  .login-form-card .parent-step-card p { font-size: 13px; }
+}
