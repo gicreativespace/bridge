@@ -873,3 +873,36 @@ button { font:inherit; }
   .social-ribbon-mark { width:20px; height:20px; }
   .site-footer { flex-basis:32px; min-height:32px; }
 }
+
+
+/* Match profile-filling controls to the generous, readable login-screen sizing. */
+.role-profile-card {
+  width:min(100%,560px);
+  padding:clamp(22px,3.8vw,34px);
+  gap:15px;
+}
+.role-profile-card .flow-step-label { font-size:12px; }
+.role-profile-card h2 { font-size:clamp(24px,4vw,29px); line-height:1.25; }
+.role-profile-card .flow-intro { max-width:460px; font-size:16px; line-height:1.55; }
+.role-profile-card .profile-form { gap:10px; }
+.role-profile-card .field-label { margin-top:7px; font-size:15px; line-height:1.4; }
+.role-profile-card .bridge-input {
+  min-height:56px;
+  padding:14px 16px;
+  border-radius:14px;
+  font-size:17px;
+  line-height:1.4;
+}
+.role-profile-card .primary-button {
+  min-height:56px;
+  border-radius:15px;
+  font-size:17px;
+}
+@media(max-width:600px) {
+  .role-profile-card { width:100%; padding:21px 17px; gap:12px; }
+  .role-profile-card h2 { font-size:23px; }
+  .role-profile-card .flow-intro { font-size:15px; line-height:1.5; }
+  .role-profile-card .field-label { font-size:14px; }
+  .role-profile-card .bridge-input { min-height:53px; font-size:16px; }
+  .role-profile-card .primary-button { min-height:54px; font-size:16px; }
+}
