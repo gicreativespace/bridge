@@ -295,3 +295,34 @@ button { font:inherit; }
  .splash-powered { margin-top:2px; }
 }
 @media (prefers-reduced-motion:reduce) { .splash-identity,.splash-building-frame,.splash-bottom,.splash-image-shine { animation:none !important; } }
+
+
+/* Splash building photo blends into the screen background without a visible card. */
+.splash-building-frame {
+  overflow:visible;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.splash-building-frame::after { display:none; }
+.splash-building-image {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  mix-blend-mode:multiply;
+  filter:saturate(.96) contrast(.98);
+  -webkit-mask-image:radial-gradient(ellipse 91% 84% at 50% 50%,#000 61%,rgba(0,0,0,.92) 75%,transparent 100%);
+  mask-image:radial-gradient(ellipse 91% 84% at 50% 50%,#000 61%,rgba(0,0,0,.92) 75%,transparent 100%);
+}
+.splash-image-shine { display:none; }
+:root[data-theme="dark"] .splash-building-image {
+  mix-blend-mode:screen;
+  filter:brightness(.88) saturate(.82);
+  -webkit-mask-image:radial-gradient(ellipse 91% 84% at 50% 50%,#000 61%,rgba(0,0,0,.92) 75%,transparent 100%);
+  mask-image:radial-gradient(ellipse 91% 84% at 50% 50%,#000 61%,rgba(0,0,0,.92) 75%,transparent 100%);
+}
+:root[data-theme="dark"] .splash-building-frame { background:transparent; }
