@@ -104,6 +104,10 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
     event.preventDefault();
     const cleanName = fullName.trim();
     if (!cleanName) return;
+    if (!photo) {
+      setPhotoError("Please add your profile photo to continue.");
+      return;
+    }
     const nextProfile = { name: cleanName, photo, updatedAt: new Date().toISOString() };
     try {
       localStorage.setItem(profileKey(selectedRole), JSON.stringify(nextProfile));
