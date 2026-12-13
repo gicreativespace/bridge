@@ -18,7 +18,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
       ) : (
         <section className="role-section" aria-label="Choose your role">
           <div className="role-section-heading">
-            <div className="eyebrow">WELCOME TO YOUR SCHOOL COMMUNITY</div>
+            <div className="eyebrow">WELCOME TO OUR SCHOOL COMMUNITY</div>
             <h2>Select Your Role</h2>
           </div>
           <div className="role-grid">
