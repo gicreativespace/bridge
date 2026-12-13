@@ -948,3 +948,17 @@ button { font:inherit; }
   .role-selection-wrap .role-grid { gap:6px; }
   .daily-welcome-screen { width:calc(100% - 18px); }
 }
+
+/* Dark-theme splash branding: keep original logo colours legible. */
+:root[data-theme="dark"] .splash-school-logo,
+:root[data-theme="dark"] .splash-bridge-logo {
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,.22));
+  background: rgba(255,255,255,.96);
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 18px;
+  padding: 10px 16px;
+}
+:root[data-theme="dark"] .splash-school-logo {
+  padding: 12px;
+}
