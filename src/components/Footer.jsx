@@ -7,21 +7,18 @@ export default function Footer() {
   return (
     <>
       <footer className="site-footer">
-        <div>
-          A work by{" "}
-          <button className="footer-button" onClick={() => setIsOpen(true)} type="button">
-            {schoolConfig.developer}
-          </button>
-        </div>
-        <div className="footer-note">Your Digital Needs, Our Creativity.</div>
+        <button className="footer-button" onClick={() => setIsOpen(true)} type="button" aria-label="About BRIDGE by GI">
+          BRIDGE by GI
+        </button>
       </footer>
 
       {isOpen && (
         <div className="modal-backdrop" role="presentation" onClick={() => setIsOpen(false)}>
           <section className="brand-modal" role="dialog" aria-modal="true" aria-label={`About ${schoolConfig.developer}`} onClick={event => event.stopPropagation()}>
-            <img className="footer-bridge-logo" src={schoolConfig.bridgeLogo} alt={`${schoolConfig.appName} — ${schoolConfig.tagline}`} />
+            <img className="footer-bridge-logo" src={schoolConfig.bridgeLogo} alt={schoolConfig.appName} />
             <h3>{schoolConfig.developer}</h3>
-            <p>Your Digital Needs, Our Creativity.</p>
+            <p className="brand-tagline">Your Digital Needs, Our Creativity.</p>
+            <p className="brand-contact-note">For your digital needs, contact us.</p>
             <div className="modal-actions">
               <a className="primary-link" href="https://wa.me/918985361991" target="_blank" rel="noreferrer">WhatsApp</a>
               <button className="back-button" onClick={() => setIsOpen(false)} type="button">Close</button>
