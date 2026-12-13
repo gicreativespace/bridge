@@ -10,6 +10,17 @@ const roleProfiles = {
   Parents: { name: "Dr. A. P. J. Abdul Kalam", image: "./assets/roles/parents-apj-kalam-family.webp", alt: "Dr. A. P. J. Abdul Kalam family" }
 };
 
+
+const parentTeluguQuotes = {
+  1: { heading: "నమ్మకంతో వారాన్ని ప్రారంభించండి", message: "మీ బిడ్డకు ప్రతి ప్రశ్నకు సమాధానం తెలిసి ఉండాల్సిన అవసరం లేదు. మీ నమ్మకం, శ్రద్ధ, ప్రోత్సాహం వారికి ప్రయత్నం కొనసాగించే ధైర్యాన్ని ఇస్తాయి.", quote: "తమ ప్రయత్నాన్ని ఎవరో నమ్మినప్పుడు పిల్లల్లో ఆత్మవిశ్వాసం పెరుగుతుంది." },
+  2: { heading: "మార్గనిర్దేశం చేసే ముందు వినండి", message: "మీ బిడ్డ తన ఆలోచనలు, ఆందోళనలు, కొత్త విషయాలను పంచుకునేందుకు సమయం ఇవ్వండి. ఓపికగా వినడం వారికి అర్థం చేసుకున్నారనే భావన కలిగిస్తుంది.", quote: "కొన్నిసార్లు గొప్ప సహాయం శ్రద్ధగా వినడం నుంచే మొదలవుతుంది." },
+  3: { heading: "కుటుంబంలో ఆసక్తిని పెంచండి", message: "మీ బిడ్డ ఏమి నేర్చుకున్నారో మాట్లాడండి, కలిసి చిన్న ప్రశ్నలను అన్వేషించండి, వారి ఆసక్తిని అభినందించండి. ఇంటి ప్రోత్సాహంతో అభ్యాసం మరింత బలపడుతుంది.", quote: "ప్రశ్నలను స్వాగతించే ప్రతి చోట ఆసక్తిగల మనసు వికసిస్తుంది." },
+  4: { heading: "అభివృద్ధికి సమయం ఇవ్వండి", message: "ప్రతి బిడ్డ ఎదుగుదల వేగం వేర్వేరుగా ఉంటుంది. ఇతరులతో పోల్చకుండా, తన గత పురోగతితో పోల్చి ప్రతి చిన్న ముందడుగును అభినందించండి.", quote: "ఎదుగుదలకు ఓపిక, ప్రోత్సాహం, సమయం అవసరం." },
+  5: { heading: "మీ ప్రవర్తనతో విలువలు నేర్పండి", message: "పిల్లలు ప్రతిరోజూ చూసే విషయాల నుంచే నేర్చుకుంటారు. దయ, నిజాయితీ, బాధ్యత, గౌరవం వంటి విలువలను ఇంట్లో ఆచరించి చూపండి.", quote: "పిల్లలు చూసి నేర్చుకున్న విలువలే జీవితాంతం వారితో ఉంటాయి." },
+  6: { heading: "పాఠశాలతో అనుసంధానంగా ఉండండి", message: "కుటుంబం మరియు పాఠశాల మధ్య మంచి భాగస్వామ్యం పిల్లలకు బలమైన తోడ్పాటునిస్తుంది. సమాచారం తెలుసుకుంటూ, బహిరంగంగా మాట్లాడుకుంటూ కలిసి ముందుకు సాగండి.", quote: "ఇల్లు, పాఠశాల కలిసి పనిచేస్తే పిల్లలకు మరింత బలమైన అండ లభిస్తుంది." },
+  7: { heading: "ఫలితాన్ని మాత్రమే కాదు, బిడ్డను అభినందించండి", message: "మార్కులు లేదా బహుమతులకే పరిమితం కాకుండా, కృషి, దయ, ధైర్యం, పురోగతిని కూడా అభినందించండి. ప్రతి దశలోనూ మీ ప్రేమ వారికి తెలియజేయండి.", quote: "ప్రతి ఫలితానికి అతీతంగా తాము ప్రేమించబడుతున్నామని పిల్లలు తెలుసుకోవాలి." }
+};
+
 const roleKeys = {
   Principal: "principal",
   Teachers: "teachers",
@@ -155,9 +166,9 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
             {quote && (
               <div className="daily-quote-panel">
                 <span className="quote-day">{new Intl.DateTimeFormat("en", { weekday: "long" }).format(new Date())} · {quote.theme}</span>
-                <h3>{quote.heading}</h3>
-                <p>{quote.message}</p>
-                <blockquote>“{quote.quote}”</blockquote>
+                <h3>{selectedRole === "Parents" && parentLanguage === "తెలుగు" ? parentTeluguQuotes[quote.day]?.heading : quote.heading}</h3>
+                <p>{selectedRole === "Parents" && parentLanguage === "తెలుగు" ? parentTeluguQuotes[quote.day]?.message : quote.message}</p>
+                <blockquote>“{selectedRole === "Parents" && parentLanguage === "తెలుగు" ? parentTeluguQuotes[quote.day]?.quote : quote.quote}”</blockquote>
               </div>
             )}
             <button className="primary-button" type="button" onClick={() => setStage("login")}>Continue to Login <span aria-hidden="true">→</span></button>
