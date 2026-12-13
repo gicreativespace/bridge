@@ -2,16 +2,13 @@ import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Welcome from "./pages/Welcome";
+import schoolConfig from "./school.config";
 
 const roles = ["Principal", "Teachers", "Incharges", "Office Staff", "Parents"];
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(
-    () => localStorage.getItem("bridge-theme") === "dark"
-  );
-  const [selectedRole, setSelectedRole] = useState(
-    () => localStorage.getItem("bridge-role") || ""
-  );
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("bridge-theme") === "dark");
+  const [selectedRole, setSelectedRole] = useState(() => localStorage.getItem("bridge-role") || "");
   const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
@@ -37,19 +34,14 @@ export default function App() {
   return (
     <div className="app-shell">
       {showSplash ? (
-        <main className="splash-screen" aria-label="Sri Viswa and BRIDGE">
-          <img className="splash-school-logo" src="./sri-viswa-logo.webp" alt="Sri Viswa Educational Institutions" />
-          <img className="splash-bridge-art" src="./bridge-splash.webp" alt="BRIDGE — Connecting Digitally by Godavari Creative Space" />
+        <main className="splash-screen" aria-label={`${schoolConfig.schoolName} and BRIDGE`}>
+          <img className="splash-school-logo" src={schoolConfig.schoolLogo} alt={schoolConfig.schoolName} />
+          <img className="splash-bridge-art" src={schoolConfig.splashArtwork} alt={`${schoolConfig.appName} — ${schoolConfig.tagline}`} />
         </main>
       ) : (
         <>
-          <Header darkMode={darkMode} onThemeChange={() => setDarkMode((value) => !value)} />
-          <Welcome
-            roles={roles}
-            selectedRole={selectedRole}
-            onChooseRole={chooseRole}
-            onSwitchRole={switchRole}
-          />
+          <Header darkMode={darkMode} onThemeChange={() => setDarkMode(value => !value)} />
+          <Welcome roles={roles} selectedRole={selectedRole} onChooseRole={chooseRole} onSwitchRole={switchRole} />
           <Footer />
         </>
       )}
