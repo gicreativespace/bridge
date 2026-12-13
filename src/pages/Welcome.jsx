@@ -40,25 +40,24 @@ function readProfile(role) {
   }
 }
 
-function compressPhoto(file) {
+function createCroppedPhoto(source, zoom, horizontal, vertical) {
   return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error("Unable to read this photo."));
-    reader.onload = () => {
-      const image = new Image();
-      image.onerror = () => reject(new Error("Please choose a valid image."));
-      image.onload = () => {
-        const max = 480;
-        const scale = Math.min(1, max / Math.max(image.width, image.height));
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.round(image.width * scale);
-        canvas.height = Math.round(image.height * scale);
-        canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL("image/jpeg", 0.78));
-      };
-      image.src = reader.result;
+    const image = new Image();
+    image.onerror = () => reject(new Error("Could not process this photo."));
+    image.onload = () => {
+      const side = Math.min(image.naturalWidth, image.naturalHeight) / zoom;
+      const maxLeft = image.naturalWidth - side;
+      const maxTop = image.naturalHeight - side;
+      const left = maxLeft * horizontal / 100;
+      const top = maxTop * vertical / 100;
+      const canvas = document.createElement("canvas");
+      canvas.width = 480;
+      canvas.height = 480;
+      const context = canvas.getContext("2d");
+      context.drawImage(image, left, top, side, side, 0, 0, 480, 480);
+      resolve(canvas.toDataURL("image/jpeg", 0.8));
     };
-    reader.readAsDataURL(file);
+    image.src = source;
   });
 }
 
@@ -67,7 +66,13 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
   const [profile, setProfile] = useState(null);
   const [fullName, setFullName] = useState("");
   const [photo, setPhoto] = useState("");
+  const [photoSource, setPhotoSource] = useState("");
   const [photoError, setPhotoError] = useState("");
+  const [cropZoom, setCropZoom] = useState(1);
+  const [cropX, setCropX] = useState(50);
+  const [cropY, setCropY] = useState(50);
+  const [gender, setGender] = useState("");
+  const [prefix, setPrefix] = useState("");
   const [parentLanguage, setParentLanguage] = useState(() => localStorage.getItem("bridge-parent-language") || "English");
   const [parentType, setParentType] = useState("");
   const quote = useMemo(() => selectedRole ? getRoleQuote(roleKeys[selectedRole]) : null, [selectedRole]);
@@ -82,7 +87,10 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
     setProfile(saved);
     setFullName(saved?.name || "");
     setPhoto(saved?.photo || "");
-    setStage(saved ? "daily-welcome" : "profile");
+    setPhotoSource("");
+    setGender(saved?.gender || "");
+    setPrefix(saved?.prefix || "");
+    setStage(saved?.gender && saved?.prefix ? "daily-welcome" : "profile");
   }, [selectedRole]);
 
   async function handlePhotoChange(event) {
@@ -94,7 +102,15 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
     }
     try {
       setPhotoError("");
-      setPhoto(await compressPhoto(file));
+      const reader = new FileReader();
+      reader.onload = () => {
+        setPhotoSource(String(reader.result || ""));
+        setCropZoom(1);
+        setCropX(50);
+        setCropY(50);
+      };
+      reader.onerror = () => setPhotoError("Unable to read this photo.");
+      reader.readAsDataURL(file);
     } catch (error) {
       setPhotoError(error.message || "Could not load the photo.");
     }
@@ -103,14 +119,13 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
   function saveProfile(event) {
     event.preventDefault();
     const cleanName = fullName.trim();
-    if (!cleanName) return;
-    if (!photo) {
-      setPhotoError("Please add your profile photo to continue.");
-      return;
-    }
-    const nextProfile = { name: cleanName, photo, updatedAt: new Date().toISOString() };
+    if (!cleanName || !gender || !prefix) return;
+    const finalPhoto = photoSource ? await createCroppedPhoto(photoSource, cropZoom, cropX, cropY) : photo;
+    const nextProfile = { name: cleanName, gender, prefix, photo: finalPhoto || "", updatedAt: new Date().toISOString() };
     try {
       localStorage.setItem(profileKey(selectedRole), JSON.stringify(nextProfile));
+      setPhoto(finalPhoto || "");
+      setPhotoSource("");
       setProfile(nextProfile);
       setStage("daily-welcome");
     } catch {
@@ -137,10 +152,39 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
             <p className="flow-intro">Let us know you. Add your name and a photo to personalise your school welcome screen.</p>
             <form className="profile-form" onSubmit={saveProfile}>
               <label className="photo-picker" htmlFor="role-profile-photo">
-                {photo ? <img src={photo} alt="Your profile preview" /> : <span className="photo-placeholder">＋</span>}
-                <span>{photo ? "Change Photo" : "Add Your Photo"}</span>
+                {photoSource || photo ? <img src={photoSource || photo} alt="Your profile preview" style={photoSource ? { objectFit: "cover", objectPosition: `${cropX}% ${cropY}%`, transform: `scale(${cropZoom})` } : undefined} /> : <span className="photo-placeholder">＋</span>}
+                <span>{photoSource || photo ? "Add / Change Photo" : "Add Photo (Optional)"}</span>
               </label>
               <input id="role-profile-photo" className="visually-hidden-input" type="file" accept="image/*" onChange={handlePhotoChange} />
+              {photoSource && (
+                <div className="photo-adjust-panel">
+                  <strong>Adjust Your Photo</strong>
+                  <label className="field-label">Zoom</label>
+                  <input type="range" min="1" max="3" step="0.05" value={cropZoom} onChange={(event) => setCropZoom(Number(event.target.value))} />
+                  <label className="field-label">Horizontal Position</label>
+                  <input type="range" min="0" max="100" value={cropX} onChange={(event) => setCropX(Number(event.target.value))} />
+                  <label className="field-label">Vertical Position</label>
+                  <input type="range" min="0" max="100" value={cropY} onChange={(event) => setCropY(Number(event.target.value))} />
+                  <button className="text-button" type="button" onClick={() => { setPhotoSource(""); setPhotoError(""); }}>Use Previous Photo</button>
+                </div>
+              )}
+              <label className="field-label" htmlFor="profile-gender">Gender</label>
+              <select id="profile-gender" className="bridge-input" value={gender} onChange={(event) => { setGender(event.target.value); setPrefix(""); }} required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+              </select>
+              <label className="field-label" htmlFor="profile-prefix">Name Prefix / Respect Title</label>
+              <select id="profile-prefix" className="bridge-input" value={prefix} onChange={(event) => setPrefix(event.target.value)} required disabled={!gender}>
+                <option value="">Select Prefix</option>
+                {gender === "Male" && <option value="Mr.">Mr.</option>}
+                {gender === "Female" && <><option value="Ms.">Ms.</option><option value="Mrs.">Mrs.</option></>}
+                {gender === "Prefer not to say" && <option value="Mx.">Mx.</option>}
+                <option value="Dr.">Dr.</option>
+                <option value="Prof.">Prof.</option>
+                <option value="">No Prefix</option>
+              </select>
               <label className="field-label" htmlFor="profile-full-name">Full Name</label>
               <input id="profile-full-name" className="bridge-input" value={fullName} onChange={(event) => setFullName(event.target.value)} placeholder="Enter your full name" autoComplete="name" required />
               {photoError && <p className="form-error">{photoError}</p>}
@@ -157,7 +201,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
               {profile?.photo ? <img className="welcome-avatar" src={profile.photo} alt={profile.name} /> : <div className="welcome-avatar avatar-fallback">{profile?.name?.charAt(0)?.toUpperCase()}</div>}
               <div className="personal-welcome-copy">
                 <span className="flow-step-label">{selectedRole.toUpperCase()}</span>
-                <h2>{parentLanguage === "తెలుగు" && selectedRole === "Parents" ? `నమస్కారం, ${profile?.name || ""} గారు!` : `Welcome, ${profile?.name || ""}!`}</h2>
+                <h2>{parentLanguage === "తెలుగు" && selectedRole === "Parents" ? `నమస్కారం, ${profile?.prefix ? profile.prefix + " " : ""}${profile?.name || ""} గారు!` : `Welcome, ${profile?.prefix ? profile.prefix + " " : ""}${profile?.name || ""}!`}</h2>
                 <p>{greeting}</p>
               </div>
             </div>
@@ -185,6 +229,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
           <section className="login-form-card">
             <div className="login-school-name">{schoolConfig.schoolName}</div>
             <span className="flow-step-label">SECURE SCHOOL ACCESS</span>
+            <p className="respectful-login">{parentLanguage === "తెలుగు" && selectedRole === "Parents" ? "గౌరవనీయులైన" : "Respected"} {profile?.prefix ? profile.prefix + " " : ""}{profile?.name || ""}</p>
             <h2>{selectedRole} Login</h2>
             <p className="flow-intro">Sign in to continue to your school.</p>
             <form className="credential-form" onSubmit={(event) => event.preventDefault()}>
