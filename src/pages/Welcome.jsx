@@ -1,29 +1,14 @@
-import schoolConfig from "../school.config";
-
 const roleProfiles = {
   Principal: { name: "Dr. Sarvepalli Radhakrishnan", image: "./assets/roles/principal.webp", alt: "Dr. Sarvepalli Radhakrishnan" },
   Teachers: { name: "Savitribai Phule", image: "./assets/roles/teacher.webp", alt: "Savitribai Phule" },
   Incharges: { name: "Durgabai Deshmukh", image: "./assets/roles/incharge.webp", alt: "Durgabai Deshmukh" },
   "Office Staff": { name: "Dr. K. Kasturirangan", image: "./assets/roles/office.webp", alt: "Dr. K. Kasturirangan" },
-  Parents: { name: "Dr. A. P. J. Abdul Kalam", image: "./assets/roles/parents-apj-kalam-family.webp", alt: "Dr. A. P. J. Abdul Kalam" }
+  Parents: { name: "Dr. A. P. J. Abdul Kalam", image: "./assets/roles/parents-apj-kalam-family.webp", alt: "Dr. A. P. J. Abdul Kalam family" }
 };
 
 export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRole }) {
   return (
     <main className="welcome-wrap">
-      {!selectedRole && (
-        <section className="school-hero" aria-label="Sri Viswa School">
-          <div className="school-hero-copy">
-            <div className="eyebrow">WELCOME TO</div>
-            <h1>SRI VISWA</h1>
-            <p className="welcome-message">Together We Learn, Grow and Achieve.</p>
-            <p className="welcome-subtitle">A digitally connected school community.</p>
-          </div>
-          <div className="school-hero-art">
-            <img src={schoolConfig.buildingImage} alt="Sri Viswa E.M. School, Palakol" />
-          </div>
-        </section>
-      )}
       {selectedRole ? (
         <section className="login-placeholder">
           <h2>{selectedRole} Login</h2>
@@ -39,13 +24,16 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
           <div className="role-grid">
             {roles.map((role) => {
               const profile = roleProfiles[role];
+              if (!profile) return null;
               return (
-                <button className="role-card" key={role} onClick={() => onChooseRole(role)} type="button">
+                <button className={`role-card${role === "Parents" ? " role-card-parent" : ""}`} key={role} onClick={() => onChooseRole(role)} type="button">
                   <span className="role-portrait">
                     <img src={profile.image} alt={profile.alt} loading="lazy" />
                   </span>
-                  <strong>{role}</strong>
-                  <span className="role-person-name">{profile.name}</span>
+                  <span className="role-card-copy">
+                    <strong>{role}</strong>
+                    <span className="role-person-name">{profile.name}</span>
+                  </span>
                 </button>
               );
             })}
