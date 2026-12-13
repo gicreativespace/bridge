@@ -12,7 +12,7 @@ const schoolConfig = {
     { id: "Principal", label: "Principal", personName: "Dr. Sarvepalli Radhakrishnan", image: "./assets/roles/principal.webp", alt: "Dr. Sarvepalli Radhakrishnan" },
     { id: "Teachers", label: "Teachers", personName: "Savitribai Phule", image: "./assets/roles/teacher.webp", alt: "Savitribai Phule" },
     { id: "Incharges", label: "Incharges", personName: "Durgabai Deshmukh", image: "./assets/roles/incharge.webp", alt: "Durgabai Deshmukh" },
-    { id: "Office Staff", label: "Office Staff", personName: "Dr. K. Kasturirangan", image: "./assets/roles/office.webp", alt: "Dr. K. Kasturirangan" },
+    { id: "Office Staff", label: "Office Staff", personName: "Swami Vivekananda", image: "./assets/roles/swami-vivekananda.webp", alt: "Swami Vivekananda" },
     { id: "Parents", label: "Parents", personName: "Dr. A. P. J. Abdul Kalam", image: "./assets/roles/parents-apj-kalam-family.webp", alt: "Dr. A. P. J. Abdul Kalam family" }
   ],
   // Update these URLs for each school installation. Leave empty to show an icon only.
