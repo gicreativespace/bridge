@@ -4,8 +4,8 @@ const roleProfiles = {
   Principal: { name: "Dr. Sarvepalli Radhakrishnan", image: "./assets/roles/principal.webp", alt: "Dr. Sarvepalli Radhakrishnan" },
   Teachers: { name: "Savitribai Phule", image: "./assets/roles/teacher.webp", alt: "Savitribai Phule" },
   Incharges: { name: "Durgabai Deshmukh", image: "./assets/roles/incharge.webp", alt: "Durgabai Deshmukh" },
-  "Office Staff": { name: "Dr. K. Kasturirangan", image: "./assets/roles/office.webp", alt: "Dr. K. Kasturirangan" },
-  Parents: { name: "Dr. A. P. J. Abdul Kalam", image: "https://commons.wikimedia.org/wiki/Special:FilePath/A._P._J._Abdul_Kalam.jpg", alt: "Dr. A. P. J. Abdul Kalam" }
+  "Office Staff": { name: "Dr. K. Kasturirangan", image: "./assets/roles/office-staff-k-kasturirangan.webp", alt: "Dr. K. Kasturirangan" },
+  Parents: { name: "Dr. A. P. J. Abdul Kalam", image: "./assets/roles/parents-apj-kalam-family.webp", alt: "Dr. A. P. J. Abdul Kalam" }
 };
 
 export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRole }) {
