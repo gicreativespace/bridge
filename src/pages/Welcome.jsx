@@ -54,7 +54,7 @@ function createCroppedPhoto(source, zoom, horizontal, vertical) {
   });
 }
 
-export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRole }) {
+export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRole, onPreviewDashboard }) {
   const [stage, setStage] = useState("profile");
   const [profile, setProfile] = useState(null);
   const [fullName, setFullName] = useState("");
@@ -227,6 +227,8 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
             <button className="primary-button" type="button" onClick={() => setStage("login")}>Continue to Login <span aria-hidden="true">→</span></button>
             <button className="text-button" type="button" onClick={() => setStage("profile")}>Edit My Details</button>
             <button className="text-button" type="button" onClick={onSwitchRole}>Switch Role</button>
+            <button className="text-button dashboard-preview-link" type="button" onClick={onPreviewDashboard}>Preview Role Home Screen</button>
+            <p className="login-setup-note">Home screen preview only. Secure sign-in will be connected after authentication is configured.</p>
           </section>
         )}
 
