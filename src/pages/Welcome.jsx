@@ -90,7 +90,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
     setPhotoSource("");
     setGender(saved?.gender || "");
     setPrefix(saved?.prefix || "");
-    setStage(saved?.gender && saved?.prefix ? "daily-welcome" : "profile");
+    setStage(saved?.gender && Object.prototype.hasOwnProperty.call(saved, "prefix") ? "daily-welcome" : "profile");
   }, [selectedRole]);
 
   async function handlePhotoChange(event) {
@@ -116,12 +116,12 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
     }
   }
 
-  function saveProfile(event) {
+  async function saveProfile(event) {
     event.preventDefault();
     const cleanName = fullName.trim();
     if (!cleanName || !gender || !prefix) return;
     const finalPhoto = photoSource ? await createCroppedPhoto(photoSource, cropZoom, cropX, cropY) : photo;
-    const nextProfile = { name: cleanName, gender, prefix, photo: finalPhoto || "", updatedAt: new Date().toISOString() };
+    const nextProfile = { name: cleanName, gender, prefix: prefix === "None" ? "" : prefix, photo: finalPhoto || "", updatedAt: new Date().toISOString() };
     try {
       localStorage.setItem(profileKey(selectedRole), JSON.stringify(nextProfile));
       setPhoto(finalPhoto || "");
@@ -183,7 +183,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
                 {gender === "Prefer not to say" && <option value="Mx.">Mx.</option>}
                 <option value="Dr.">Dr.</option>
                 <option value="Prof.">Prof.</option>
-                <option value="">No Prefix</option>
+                <option value="None">No Prefix</option>
               </select>
               <label className="field-label" htmlFor="profile-full-name">Full Name</label>
               <input id="profile-full-name" className="bridge-input" value={fullName} onChange={(event) => setFullName(event.target.value)} placeholder="Enter your full name" autoComplete="name" required />
