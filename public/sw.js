@@ -1,4 +1,4 @@
-const CACHE_NAME = "bridge-shell-v1";
+const CACHE_NAME = "bridge-shell-v2";
 const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./favicon.svg"];
 
 self.addEventListener("install", (event) => {
