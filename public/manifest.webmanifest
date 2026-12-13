@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "BRIDGE by GI - School Management",
-  "short_name": "BRIDGE",
-  "description": "A simple school management app connecting schools and parents.",
+  "name": "Sri Viswa - BRIDGE by GI",
+  "short_name": "Sri Viswa",
+  "description": "Sri Viswa School Management — BRIDGE by GI.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,10 +10,10 @@
   "theme_color": "#eaf5fa",
   "icons": [
     {
-      "src": "./favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "./sri-viswa-logo.webp",
+      "sizes": "180x180",
+      "type": "image/webp",
+      "purpose": "any"
     }
   ]
 }
