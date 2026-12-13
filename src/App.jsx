@@ -35,9 +35,30 @@ export default function App() {
     <div className="app-shell">
       {showSplash && (
         <main className="splash-screen" aria-label={`${schoolConfig.schoolName} and BRIDGE`}>
-          <img className="splash-school-logo" src={schoolConfig.schoolLogo} alt={`${schoolConfig.schoolName} logo`} />
-          <img className="splash-building-image" src={schoolConfig.buildingImage} alt="Sri Viswa E.M. School building" />
-          <img className="splash-bridge-logo" src={schoolConfig.bridgeLogo} alt={`${schoolConfig.appName} logo`} />
+          <div className="splash-glow splash-glow-one" />
+          <div className="splash-glow splash-glow-two" />
+          <div className="splash-topline">
+            <span className="splash-eyebrow">A SMART SCHOOL EXPERIENCE</span>
+            <span className="splash-live-dot" aria-hidden="true" />
+          </div>
+          <section className="splash-identity">
+            <div className="splash-crest-wrap">
+              <img className="splash-school-logo" src={schoolConfig.schoolLogo} alt={`${schoolConfig.schoolName} logo`} />
+            </div>
+            <p className="splash-welcome-label">WELCOME TO</p>
+            <h1 className="splash-school-name">{schoolConfig.schoolName}</h1>
+            <p className="splash-school-caption">A place to learn, grow & shine</p>
+          </section>
+          <div className="splash-building-frame">
+            <div className="splash-image-shine" />
+            <img className="splash-building-image" src={schoolConfig.buildingImage} alt="Sri Viswa E.M. School building" />
+          </div>
+          <div className="splash-bottom">
+            <div className="splash-divider"><span /></div>
+            <img className="splash-bridge-logo" src={schoolConfig.bridgeLogo} alt={`${schoolConfig.appName} logo`} />
+            <p className="splash-tagline">{schoolConfig.tagline}</p>
+            <span className="splash-powered">POWERED BY GODAVARI CREATIVE SPACE</span>
+          </div>
         </main>
       )}
       {!showSplash && (
