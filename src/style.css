@@ -171,7 +171,7 @@ button { font: inherit; }
 @media (max-width: 850px) {
   .role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .role-card:last-child { grid-column: 1 / -1; }
-}
+  }
 @media (max-width: 420px) {
   .topbar { min-height: 68px; padding: 10px 14px; }
   .brand-lockup strong { font-size: 15px; }
