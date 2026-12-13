@@ -3,7 +3,7 @@ const roleIcons = {
   Teachers: "T",
   Incharges: "I",
   "Office Staff": "O",
-  Parents: "家"
+  Parents: "Pa"
 };
 
 export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRole }) {
