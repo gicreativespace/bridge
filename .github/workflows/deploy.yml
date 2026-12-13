@@ -1,4 +1,4 @@
-name: Build and deploy BRIDGE PWA
+name: BRIDGE PWA - Vite build and deploy
 
 on:
   push:
