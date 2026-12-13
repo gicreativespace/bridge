@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import schoolConfig from "../school.config";
 import { getRoleQuote } from "../data/roleQuotes";
+import SocialRibbon from "../components/SocialRibbon";
 
 const roleProfiles = {
   Principal: { name: "Dr. Sarvepalli Radhakrishnan", image: "./assets/roles/principal.webp", alt: "Dr. Sarvepalli Radhakrishnan" },
@@ -308,6 +309,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
             <button className="text-button" type="button" onClick={onSwitchRole}>Switch Role</button>
           </section>
         )}
+        <SocialRibbon />
       </main>
     );
   }
@@ -337,6 +339,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
           })}
         </div>
       </section>
+      <SocialRibbon />
     </main>
   );
 }
