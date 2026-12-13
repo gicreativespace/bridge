@@ -1,3 +1,5 @@
+import schoolConfig from "../school.config";
+
 const roleProfiles = {
   Principal: { name: "Dr. Sarvepalli Radhakrishnan", image: "./assets/roles/principal.webp", alt: "Dr. Sarvepalli Radhakrishnan" },
   Teachers: { name: "Savitribai Phule", image: "./assets/roles/teacher.webp", alt: "Savitribai Phule" },
@@ -11,8 +13,9 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
     <main className="welcome-wrap">
       {selectedRole ? (
         <section className="login-placeholder">
+          <div className="login-school-name">{schoolConfig.schoolName}</div>
           <h2>{selectedRole} Login</h2>
-          <p>Secure sign-in is being prepared. Your school login will be enabled after the account and security setup.</p>
+          <p>Sign in to continue to your school.</p>
           <button className="back-button" onClick={onSwitchRole} type="button">← Switch Role</button>
         </section>
       ) : (
