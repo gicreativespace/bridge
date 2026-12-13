@@ -193,16 +193,16 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
                 </>
               ) : selectedRole === "Parents" ? (
                 <>
-                  <label className="field-label" htmlFor="parent-phone">Phone Number</label>
-                  <input className="bridge-input" id="parent-phone" type="tel" inputMode="numeric" placeholder="Enter registered phone number" autoComplete="tel" required />
-                  <label className="field-label" htmlFor="parent-class">Child's Class</label>
-                  <input className="bridge-input" id="parent-class" type="text" placeholder="Enter class" required />
-                  <label className="field-label" htmlFor="parent-type">Parent Role</label>
+                  <label className="field-label" htmlFor="parent-phone">{parentLanguage === "తెలుగు" ? "ఫోన్ నంబర్" : "Phone Number"}</label>
+                  <input className="bridge-input" id="parent-phone" type="tel" inputMode="numeric" placeholder={parentLanguage === "తెలుగు" ? "నమోదు చేసిన ఫోన్ నంబర్" : "Enter registered phone number"} autoComplete="tel" required />
+                  <label className="field-label" htmlFor="parent-class">{parentLanguage === "తెలుగు" ? "పిల్లల తరగతి" : "Child's Class"}</label>
+                  <input className="bridge-input" id="parent-class" type="text" placeholder={parentLanguage === "తెలుగు" ? "తరగతి నమోదు చేయండి" : "Enter class"} required />
+                  <label className="field-label" htmlFor="parent-type">{parentLanguage === "తెలుగు" ? "మీ సంబంధం" : "Parent Role"}</label>
                   <select className="bridge-input" id="parent-type" value={parentType} onChange={(event) => setParentType(event.target.value)} required>
-                    <option value="">Select Father / Mother / Guardian</option>
-                    <option value="Father">Father</option>
-                    <option value="Mother">Mother</option>
-                    <option value="Guardian">Guardian</option>
+                    <option value="">{parentLanguage === "తెలుగు" ? "తండ్రి / తల్లి / సంరక్షకులు ఎంచుకోండి" : "Select Father / Mother / Guardian"}</option>
+                    <option value="Father">{parentLanguage === "తెలుగు" ? "తండ్రి" : "Father"}</option>
+                    <option value="Mother">{parentLanguage === "తెలుగు" ? "తల్లి" : "Mother"}</option>
+                    <option value="Guardian">{parentLanguage === "తెలుగు" ? "సంరక్షకులు" : "Guardian"}</option>
                   </select>
                 </>
               ) : (
