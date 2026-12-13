@@ -7,7 +7,7 @@ export default function Header({ darkMode, onThemeChange }) {
         <img className="header-school-logo" src={schoolConfig.schoolLogo} alt={`${schoolConfig.schoolName} logo`} />
         <div className="school-heading">
           <strong>{schoolConfig.schoolName}</strong>
-          <small>{schoolConfig.appName} · {schoolConfig.tagline}</small>
+          <small>{schoolConfig.appName} · CONNECTING DIGITALLY</small>
         </div>
       </div>
       <button className="theme-button" onClick={onThemeChange} type="button" aria-label="Change colour theme">
