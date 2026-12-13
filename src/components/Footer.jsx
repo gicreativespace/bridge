@@ -18,7 +18,7 @@ export default function Footer() {
       {isOpen && (
         <div className="modal-backdrop" role="presentation" onClick={() => setIsOpen(false)}>
           <section className="brand-modal" role="dialog" aria-modal="true" aria-label="About Godavari Creative Space" onClick={(event) => event.stopPropagation()}>
-            <div className="brand-symbol" style={{ margin: "0 auto" }}>GI</div>
+            <img className="footer-bridge-logo" src="./bridge-logo.webp" alt="BRIDGE Connecting Digitally by Godavari Creative Space" />
             <h3>Godavari Creative Space</h3>
             <p>Your Digital Needs, Our Creativity.</p>
             <div className="modal-actions">
