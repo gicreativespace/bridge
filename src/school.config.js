@@ -17,10 +17,10 @@ const schoolConfig = {
   ],
   // Update these URLs for each school installation. Leave empty to show an icon only.
   socialLinks: [
-    { id: "whatsapp", label: "WhatsApp", url: "" },
+    { id: "whatsapp", label: "WhatsApp", url: "https://wa.me/918019033156" },
     { id: "youtube", label: "YouTube", url: "" },
-    { id: "website", label: "Website", url: "" },
-    { id: "instagram", label: "Instagram", url: "" },
+    { id: "website", label: "Website", url: "https://surendra233.github.io/viswaschool/index.html" },
+    { id: "instagram", label: "Instagram", url: "https://www.instagram.com/sri_viswa_co_school_palakol?knvt=MTJveDc2Y2hnb3JncQ==" },
     { id: "facebook", label: "Facebook", url: "" }
   ]
 };
