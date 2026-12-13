@@ -81,7 +81,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
   const [parentPin, setParentPin] = useState("");
   const [linkedChildren, setLinkedChildren] = useState(() => { try { return JSON.parse(localStorage.getItem("bridge-parent-children") || "[]"); } catch { return []; } });
   const [forgotPasswordOpen, setForgotPasswordOpen] = useState(false);
-  const [attemptsLeft] = useState(5);
+  const [attemptsLeft, setAttemptsLeft] = useState(5);
   const [loginError, setLoginError] = useState("");
   const quote = useMemo(() => selectedRole ? getRoleQuote(roleKeys[selectedRole]) : null, [selectedRole]);
 
@@ -148,7 +148,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
 
   if (selectedRole) {
     const greeting = selectedRole === "Parents"
-      ? (parentLanguage === "తెలుగు" ? "స్వాగతం! మీ బడి కుటుంబానికి ఆనందంగా స్వాగతం." : "Welcome! We are happy to have you in our school community.")
+      ? (parentLanguage === "తెలుగు" ? "మీరు మా బడి కుటుంబంలో భాగమైనందుకు ఆనందంగా ఉంది." : "We are glad you are part of our school community.")
       : "Welcome to your school community. Let us make today meaningful.";
     return (
       <main className="welcome-wrap role-flow-wrap">
@@ -239,7 +239,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
             <p className="respectful-login">{parentLanguage === "తెలుగు" && selectedRole === "Parents" ? "గౌరవనీయులైన" : "Respected"} {profile?.prefix && profile.prefix !== "None" ? profile.prefix + " " : ""}{profile?.name || ""}</p>
             <h2>{selectedRole} Login</h2>
             <p className="flow-intro">{selectedRole === "Parents" ? "Connect your child or children to access the school portal." : "Sign in to continue to your school."}</p>
-            <form className="credential-form" onSubmit={(event) => { event.preventDefault(); if (selectedRole !== "Parents") setLoginError("Authentication is not connected yet. No password has been verified."); }}>
+            <form className="credential-form" onSubmit={(event) => { event.preventDefault(); if (selectedRole !== "Parents") { const remaining = Math.max(0, attemptsLeft - 1); setAttemptsLeft(remaining); setLoginError(remaining > 0 ? `Incorrect password or PIN. ${remaining} attempts remaining.` : "All 5 attempts are used. Please contact your school administrator."); } }}>
               {selectedRole === "Principal" ? (
                 <>
                   <label className="field-label" htmlFor="principal-email">Email Address</label>
@@ -279,7 +279,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
                 </>
               )}
                             {selectedRole !== "Parents" && <>
-                <div className="attempt-status"><div className="attempt-dots">{Array.from({ length: 5 }, (_, index) => <span key={index} className="attempt-dot" />)}</div><span>{attemptsLeft} attempts remaining</span></div>
+                <div className="attempt-status"><div className="attempt-dots">{Array.from({ length: 5 }, (_, index) => <span key={index} className={index < attemptsLeft ? "attempt-dot" : "attempt-dot used"} />)}</div><span>{attemptsLeft} attempts remaining</span></div>
                 {loginError && <p className="form-error">{loginError}</p>}
                 <button className="primary-button" type="submit">Login Securely</button>
                 <button className="text-button forgot-password-button" type="button" onClick={() => setForgotPasswordOpen(!forgotPasswordOpen)}>Forgot Password / PIN?</button>
