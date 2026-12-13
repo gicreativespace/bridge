@@ -1,11 +1,5 @@
-const CACHE_NAME = "bridge-shell-v3";
-const APP_FILES = [
-  "./", "./index.html", "./manifest.webmanifest", "./favicon.svg",
-  "./sri-viswa-logo.webp", "./bridge-logo.webp",
-  "./assets/sri-viswa-building.webp",
-  "./assets/roles/principal.webp", "./assets/roles/teacher.webp",
-  "./assets/roles/incharge.webp", "./assets/roles/office.webp"
-];
+const CACHE_NAME = "bridge-shell-v4";
+const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./favicon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
