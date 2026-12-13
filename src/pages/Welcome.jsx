@@ -1,3 +1,5 @@
+import schoolConfig from "../school.config";
+
 const roleProfiles = {
   Principal: {
     name: "Dr. Sarvepalli Radhakrishnan",
@@ -38,7 +40,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
             <p className="welcome-subtitle">A digitally connected school community.</p>
           </div>
           <div className="school-hero-art">
-            <img src="./sri-viswa-building.webp" alt="Sri Viswa E.M. School, Palakol" />
+            <img src={schoolConfig.buildingImage} alt="Sri Viswa E.M. School, Palakol" />
           </div>
         </section>
       )}
