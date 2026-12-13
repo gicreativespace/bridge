@@ -35,7 +35,8 @@ export default function App() {
     <div className="app-shell">
       {showSplash ? (
         <main className="splash-screen" aria-label={`${schoolConfig.schoolName} and BRIDGE`}>
-          <img className="splash-school-logo" src={schoolConfig.schoolLogo} alt={schoolConfig.schoolName} />
+          <img className="splash-school-logo" src={schoolConfig.schoolLogo} alt={`${schoolConfig.schoolName} logo`} />
+          <img className="splash-bridge-logo" src={schoolConfig.bridgeLogo} alt={`${schoolConfig.appName} logo`} />
           <img className="splash-bridge-art" src={schoolConfig.splashArtwork} alt={`${schoolConfig.appName} — ${schoolConfig.tagline}`} />
         </main>
       ) : (
