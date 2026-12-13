@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "BRIDGE by GI - School Management",
+  "short_name": "BRIDGE",
+  "description": "A simple school management app connecting schools and parents.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f8fb",
+  "theme_color": "#eaf5fa",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
