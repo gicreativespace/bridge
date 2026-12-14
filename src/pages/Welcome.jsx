@@ -81,6 +81,15 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
   const [hasAttemptedLogin, setHasAttemptedLogin] = useState(false);
   const [loginError, setLoginError] = useState("");
   const quote = useMemo(() => selectedRole ? getRoleQuote(roleKeys[selectedRole]) : null, [selectedRole]);
+  const isTeluguParent = selectedRole === "Parents" && parentLanguage === "తెలుగు";
+  const tr = (english, telugu) => isTeluguParent ? telugu : english;
+  const parentTeluguThemes = { 1: "ప్రోత్సాహం", 2: "శ్రద్ధగా వినడం", 3: "నేర్చుకోవడం", 4: "ఓర్పు", 5: "మంచి విలువలు", 6: "భాగస్వామ్యం", 7: "ప్రేమ" };
+  const parentLanguageToggle = (
+    <div className="language-toggle" aria-label={tr("Parent language", "తల్లిదండ్రుల భాష")}>
+      <button type="button" className={parentLanguage === "English" ? "active" : ""} onClick={() => updateParentLanguage("English")}>English</button>
+      <button type="button" className={parentLanguage === "తెలుగు" ? "active" : ""} onClick={() => updateParentLanguage("తెలుగు")}>తెలుగు</button>
+    </div>
+  );
 
   useEffect(() => {
     if (!selectedRole) {
@@ -149,49 +158,50 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
         {stage === "profile" && (
           <section className="role-profile-card">
             <div className="login-school-name">{schoolConfig.schoolName}</div>
-            <span className="flow-step-label">FIRST-TIME PROFILE SETUP</span>
-            <h2>Let’s Set Up Your Profile</h2>
-            <p className="flow-intro">Let us know you. Add your name and a photo to personalise your school welcome screen.</p>
+            {selectedRole === "Parents" && parentLanguageToggle}
+            <span className="flow-step-label">{tr("FIRST-TIME PROFILE SETUP", "మొదటిసారి వివరాల నమోదు")}</span>
+            <h2>{tr("Let’s Set Up Your Profile", "మీ వివరాలను నమోదు చేసుకోండి")}</h2>
+            <p className="flow-intro">{tr("Let us know you. Add your name and a photo to personalise your school welcome screen.", "మీ పేరు, ఫోటోను జోడించి పాఠశాల స్వాగత పేజీని మీకు అనుగుణంగా మార్చుకోండి.")}</p>
             <form className="profile-form" onSubmit={saveProfile}>
               <label className="photo-picker" htmlFor="role-profile-photo">
                 {photoSource || photo ? <img src={photoSource || photo} alt="Your profile preview" style={photoSource ? { objectFit: "cover", objectPosition: `${cropX}% ${cropY}%`, transform: `scale(${cropZoom})` } : undefined} /> : <span className="photo-placeholder">＋</span>}
-                <span>{photoSource || photo ? "Add / Change Photo" : "Add Photo (Optional)"}</span>
+                <span>{photoSource || photo ? tr("Add / Change Photo", "ఫోటోను జోడించండి / మార్చండి") : tr("Add Photo (Optional)", "ఫోటో జోడించండి (ఐచ్ఛికం)")}</span>
               </label>
               <input id="role-profile-photo" className="visually-hidden-input" type="file" accept="image/*" onChange={handlePhotoChange} />
               {photoSource && (
                 <div className="photo-adjust-panel">
-                  <strong>Adjust Your Photo Before Saving</strong>
+                  <strong>{tr("Adjust Your Photo Before Saving", "సేవ్ చేయడానికి ముందు ఫోటోను సర్దుబాటు చేయండి")}</strong>
                   <div className="crop-preview-frame"><img src={photoSource} alt="Crop preview" style={{ objectFit: "cover", objectPosition: `${cropX}% ${cropY}%`, transform: `scale(${cropZoom})` }} /></div>
-                  <label className="field-label">Zoom In / Out</label>
+                  <label className="field-label">{tr("Zoom In / Out", "ఫోటో పరిమాణం పెంచండి / తగ్గించండి")}</label>
                   <input type="range" min="1" max="3" step="0.05" value={cropZoom} onChange={(event) => setCropZoom(Number(event.target.value))} />
-                  <label className="field-label">Move Photo Left / Right</label>
+                  <label className="field-label">{tr("Move Photo Left / Right", "ఫోటోను ఎడమకు / కుడికి జరపండి")}</label>
                   <input type="range" min="0" max="100" value={cropX} onChange={(event) => setCropX(Number(event.target.value))} />
-                  <label className="field-label">Move Photo Up / Down</label>
+                  <label className="field-label">{tr("Move Photo Up / Down", "ఫోటోను పైకి / కిందికి జరపండి")}</label>
                   <input type="range" min="0" max="100" value={cropY} onChange={(event) => setCropY(Number(event.target.value))} />
-                  <button className="text-button" type="button" onClick={() => { setPhotoSource(""); setPhotoError(""); setCropZoom(1); setCropX(50); setCropY(50); }}>Use Previous Photo</button>
+                  <button className="text-button" type="button" onClick={() => { setPhotoSource(""); setPhotoError(""); setCropZoom(1); setCropX(50); setCropY(50); }}>{tr("Use Previous Photo", "మునుపటి ఫోటోను ఉపయోగించండి")}</button>
                 </div>
               )}
-              <label className="field-label" htmlFor="profile-gender">Gender</label>
+              <label className="field-label" htmlFor="profile-gender">{tr("Gender", "లింగం")}</label>
               <select id="profile-gender" className="bridge-input" value={gender} onChange={(event) => { setGender(event.target.value); setPrefix(""); }} required>
-                <option value="">Select Gender</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-                <option value="Prefer not to say">Prefer not to say</option>
+                <option value="">{tr("Select Gender", "లింగాన్ని ఎంచుకోండి")}</option>
+                <option value="Male">{tr("Male", "పురుషుడు")}</option>
+                <option value="Female">{tr("Female", "స్త్రీ")}</option>
+                <option value="Prefer not to say">{tr("Prefer not to say", "చెప్పదలచుకోలేదు")}</option>
               </select>
-              <label className="field-label" htmlFor="profile-prefix">Name Prefix / Respect Title</label>
+              <label className="field-label" htmlFor="profile-prefix">{tr("Name Prefix / Respect Title", "పేరు ముందు గౌరవ సూచక పదం")}</label>
               <select id="profile-prefix" className="bridge-input" value={prefix} onChange={(event) => setPrefix(event.target.value)} required disabled={!gender}>
-                <option value="">Select Prefix</option>
+                <option value="">{tr("Select Prefix", "గౌరవ సూచక పదాన్ని ఎంచుకోండి")}</option>
                 {gender === "Male" && <><option value="Mr.">Mr.</option><option value="Shri">Shri</option><option value="Dr.">Dr.</option><option value="Prof.">Prof.</option><option value="Rev.">Rev.</option></>}
                 {gender === "Female" && <><option value="Mrs.">Mrs.</option><option value="Miss">Miss</option><option value="Ms.">Ms.</option><option value="Smt.">Smt.</option><option value="Dr.">Dr.</option><option value="Prof.">Prof.</option><option value="Rev.">Rev.</option></>}
                 {gender === "Prefer not to say" && <><option value="Mx.">Mx.</option><option value="Dr.">Dr.</option><option value="Prof.">Prof.</option><option value="Rev.">Rev.</option></>}
-                <option value="None">No Prefix</option>
+                <option value="None">{tr("No Prefix", "గౌరవ సూచకం వద్దు")}</option>
               </select>
-              <label className="field-label" htmlFor="profile-full-name">Full Name</label>
-              <input id="profile-full-name" className="bridge-input" value={fullName} onChange={(event) => setFullName(event.target.value)} placeholder="Enter your full name" autoComplete="name" required />
+              <label className="field-label" htmlFor="profile-full-name">{tr("Full Name", "పూర్తి పేరు")}</label>
+              <input id="profile-full-name" className="bridge-input" value={fullName} onChange={(event) => setFullName(event.target.value)} placeholder={tr("Enter your full name", "మీ పూర్తి పేరు నమోదు చేయండి")} autoComplete="name" required />
               {photoError && <p className="form-error">{photoError}</p>}
-              <button className="primary-button" type="submit">Save & Continue</button>
+              <button className="primary-button" type="submit">{tr("Save & Continue", "సేవ్ చేసి కొనసాగండి")}</button>
             </form>
-            <button className="text-button" type="button" onClick={onSwitchRole}>← Switch Role</button>
+            <button className="text-button" type="button" onClick={onSwitchRole}>← {tr("Switch Role", "పాత్రను మార్చండి")}</button>
           </section>
         )}
 
@@ -202,29 +212,26 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
               {profile?.photo ? <img className="welcome-avatar" src={profile.photo} alt={profile.name} /> : <div className="welcome-avatar avatar-fallback">{profile?.name?.charAt(0)?.toUpperCase()}</div>}
               <div className="personal-welcome-copy">
                 <span className="flow-step-label">{selectedRole.toUpperCase()}</span>
-                <h2>Namaste!</h2>
-                <p className="welcome-respected-name">Respected {profile?.prefix && profile.prefix !== "None" ? profile.prefix + " " : ""}{profile?.name || ""}</p>
-                <p className="welcome-school-message">Welcome to {schoolConfig.schoolName}</p>
-                <p className="welcome-tagline">Leading with vision, inspiring with values.</p>
+                <h2>{tr("Namaste!", "నమస్కారం!")}</h2>
+                <p className="welcome-respected-name">{tr("Respected", "గౌరవనీయులైన")} {profile?.prefix && profile.prefix !== "None" ? profile.prefix + " " : ""}{profile?.name || ""}</p>
+                <p className="welcome-school-message">{tr("Welcome to", "స్వాగతం")} {schoolConfig.schoolName}</p>
+                <p className="welcome-tagline">{tr("Leading with vision, inspiring with values.", "దూరదృష్టితో నడిపిస్తూ, విలువలతో స్ఫూర్తినిస్తూ.")}</p>
               </div>
             </div>
             {selectedRole === "Parents" && (
-              <div className="language-toggle" aria-label="Parent language">
-                <button type="button" className={parentLanguage === "English" ? "active" : ""} onClick={() => updateParentLanguage("English")}>English</button>
-                <button type="button" className={parentLanguage === "తెలుగు" ? "active" : ""} onClick={() => updateParentLanguage("తెలుగు")}>తెలుగు</button>
-              </div>
+              {parentLanguageToggle}
             )}
             {quote && (
               <div className="daily-quote-panel">
-                <span className="quote-thought-label">TODAY'S THOUGHT</span>
-                <h3 className="quote-theme">{quote.theme}</h3>
-                <h3 className="quote-weekday">{new Intl.DateTimeFormat("en", { weekday: "long" }).format(new Date())}</h3>
-                <p className="quote-date">{new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "long", year: "numeric" }).format(new Date())}</p>
+                <span className="quote-thought-label">{tr("TODAY'S THOUGHT", "నేటి ఆలోచన")}</span>
+                <h3 className="quote-theme">{isTeluguParent ? parentTeluguThemes[quote.day] : quote.theme}</h3>
+                <h3 className="quote-weekday">{new Intl.DateTimeFormat(isTeluguParent ? "te-IN" : "en", { weekday: "long" }).format(new Date())}</h3>
+                <p className="quote-date">{new Intl.DateTimeFormat(isTeluguParent ? "te-IN" : "en-GB", { day: "2-digit", month: "long", year: "numeric" }).format(new Date())}</p>
                 <blockquote>“{selectedRole === "Parents" && parentLanguage === "తెలుగు" ? parentTeluguQuotes[quote.day]?.quote : quote.quote}”</blockquote>
               </div>
             )}
-            <button className="primary-button" type="button" onClick={() => setStage("login")}>Continue to Login <span aria-hidden="true">→</span></button>
-            <button className="text-button" type="button" onClick={() => setStage("profile")}>Edit My Details</button>
+            <button className="primary-button" type="button" onClick={() => setStage("login")}>{tr("Continue to Login", "ప్రవేశానికి కొనసాగండి")} <span aria-hidden="true">→</span></button>
+            <button className="text-button" type="button" onClick={() => setStage("profile")}>{tr("Edit My Details", "నా వివరాలను సవరించండి")}</button>
             <button className="text-button" type="button" onClick={onSwitchRole}>Switch Role</button>
           </section>
         )}
@@ -232,10 +239,11 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
         {stage === "login" && (
           <section className="login-form-card">
             <div className="login-school-name">{schoolConfig.schoolName}</div>
-            <span className="flow-step-label">SECURE SCHOOL ACCESS</span>
+            {selectedRole === "Parents" && parentLanguageToggle}
+            <span className="flow-step-label">{tr("SECURE SCHOOL ACCESS", "సురక్షిత పాఠశాల ప్రవేశం")}</span>
             <p className="respectful-login">{parentLanguage === "తెలుగు" && selectedRole === "Parents" ? "గౌరవనీయులైన" : "Respected"} {profile?.prefix && profile.prefix !== "None" ? profile.prefix + " " : ""}{profile?.name || ""}</p>
-            <h2>{selectedRole} Login</h2>
-            <p className="flow-intro">{selectedRole === "Parents" ? "Connect your child or children to access the school portal." : "Sign in to continue to your school."}</p>
+            <h2>{selectedRole === "Parents" ? tr("Parents Login", "తల్లిదండ్రుల ప్రవేశం") : `${selectedRole} Login`}</h2>
+            <p className="flow-intro">{selectedRole === "Parents" ? "{tr("Connect your child or children to access the school portal.", "పాఠశాల వివరాలను చూడటానికి మీ పిల్లలను మీ ఖాతాతో అనుసంధానించండి.")}" : "Sign in to continue to your school."}</p>
             <form className="credential-form" onSubmit={(event) => { event.preventDefault(); if (selectedRole !== "Parents") { setHasAttemptedLogin(true); const remaining = Math.max(0, attemptsLeft - 1); setAttemptsLeft(remaining); setLoginError(remaining > 0 ? `Incorrect password or PIN. ${remaining} attempts remaining.` : "All 5 attempts are used. Please contact your school administrator."); } }}>
               {selectedRole === "Principal" ? (
                 <>
@@ -246,40 +254,40 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
                 </>
               ) : selectedRole === "Parents" ? (
                 <div className="parent-link-flow">
-                  <div className="parent-step-heading">Find & Link Your Child</div>
-                  <p className="parent-flow-note">Welcome, {profile?.name || "Parent"}. Start with your child’s class and roll number. We’ll show the matching school record before asking you to verify your details.</p>
+                  <div className="parent-step-heading">{tr("Find & Link Your Child", "మీ బిడ్డ వివరాలను కనుగొని అనుసంధానించండి")}</div>
+                  <p className="parent-flow-note">{tr("Welcome", "స్వాగతం")}, {profile?.name || tr("Parent", "తల్లిదండ్రి")}. {tr("Start with your child’s class and roll number. We’ll show the matching school record before asking you to verify your details.", "ముందుగా మీ బిడ్డ చదువుతున్న తరగతి, రోల్ నంబరు నమోదు చేయండి. మీ వివరాల నిర్ధారణకు ముందు సరిపోలిన విద్యార్థి రికార్డును చూపిస్తాము.")}</p>
                   {linkedChildren.length > 0 && (
                     <div className="linked-children-panel">
-                      <div className="linked-children-heading">Children linked to your profile <span>{linkedChildren.length}</span></div>
-                      {linkedChildren.map((child, index) => <div className="linked-child-row" key={child.id || index}><strong>{child.name}</strong><span>Class {child.className} · Roll No. {child.roll}</span></div>)}
+                      <div className="linked-children-heading">{tr("Children linked to your profile", "మీ ఖాతాకు అనుసంధానమైన పిల్లలు")} <span>{linkedChildren.length}</span></div>
+                      {linkedChildren.map((child, index) => <div className="linked-child-row" key={child.id || index}><strong>{child.name}</strong><span>{tr("Class", "తరగతి")} {child.className} · {tr("Roll No.", "రోల్ నంబరు")} {child.roll}</span></div>)}
                     </div>
                   )}
                   <div className="parent-step-card">
-                    <span className="parent-step-number">STEP 01</span>
-                    <h3>Find your child in school records</h3>
-                    <label className="field-label" htmlFor="parent-class">Child’s Class</label>
-                    <select className="bridge-input" id="parent-class" value={parentClass} onChange={(event) => { setParentClass(event.target.value); setParentLookupStarted(false); setParentLookupMessage(""); }} required><option value="">Select Class</option>{Array.from({ length: 10 }, (_, index) => <option key={index + 1} value={String(index + 1)}>Class {index + 1}</option>)}</select>
-                    <label className="field-label" htmlFor="parent-roll">Student Roll Number</label>
-                    <input className="bridge-input" id="parent-roll" value={parentRoll} onChange={(event) => { setParentRoll(event.target.value); setParentLookupStarted(false); setParentLookupMessage(""); }} placeholder="Enter roll number" inputMode="numeric" required />
-                    <button className="primary-button" type="button" disabled={!parentClass || !parentRoll.trim()} onClick={() => { setParentLookupStarted(true); setParentLookupMessage("School student records are not connected yet. Once the school directory is connected, the matching student name and class details will appear here automatically."); }}>Find Student <span aria-hidden="true">→</span></button>
-                    {parentLookupStarted && <div className="student-lookup-pending"><span className="lookup-symbol">⌕</span><strong>Student record lookup is ready to connect</strong><p>{parentLookupMessage}</p><small>Class {parentClass} · Roll No. {parentRoll.trim()}</small></div>}
+                    <span className="parent-step-number">{tr("STEP 01", "దశ 01")}</span>
+                    <h3>{tr("Find your child in school records", "పాఠశాల రికార్డుల్లో మీ బిడ్డ వివరాలను కనుగొనండి")}</h3>
+                    <label className="field-label" htmlFor="parent-class">{tr("Child’s Class", "బిడ్డ చదువుతున్న తరగతి")}</label>
+                    <select className="bridge-input" id="parent-class" value={parentClass} onChange={(event) => { setParentClass(event.target.value); setParentLookupStarted(false); setParentLookupMessage(""); }} required><option value="">{tr("Select Class", "తరగతిని ఎంచుకోండి")}</option>{Array.from({ length: 10 }, (_, index) => <option key={index + 1} value={String(index + 1)}>{tr("Class", "తరగతి")} {index + 1}</option>)}</select>
+                    <label className="field-label" htmlFor="parent-roll">{tr("Student Roll Number", "విద్యార్థి రోల్ నంబరు")}</label>
+                    <input className="bridge-input" id="parent-roll" value={parentRoll} onChange={(event) => { setParentRoll(event.target.value); setParentLookupStarted(false); setParentLookupMessage(""); }} placeholder={tr("Enter roll number", "రోల్ నంబరు నమోదు చేయండి")} inputMode="numeric" required />
+                    <button className="primary-button" type="button" disabled={!parentClass || !parentRoll.trim()} onClick={() => { setParentLookupStarted(true); setParentLookupMessage("School student records are not connected yet. Once the school directory is connected, the matching student name and class details will appear here automatically."); }}>{tr("Find Student", "విద్యార్థిని కనుగొనండి")} <span aria-hidden="true">→</span></button>
+                    {parentLookupStarted && <div className="student-lookup-pending"><span className="lookup-symbol">⌕</span><strong>{tr("Student record lookup is ready to connect", "విద్యార్థి వివరాల అన్వేషణ సేవ అనుసంధానానికి సిద్ధంగా ఉంది")}</strong><p>{isTeluguParent ? "పాఠశాల విద్యార్థుల రికార్డులు ఇంకా అనుసంధానించబడలేదు. పాఠశాల డైరెక్టరీ అనుసంధానమైన తర్వాత సరిపోలిన విద్యార్థి పేరు, తరగతి వివరాలు ఇక్కడ కనిపిస్తాయి." : parentLookupMessage}</p><small>{tr("Class", "తరగతి")} {parentClass} · {tr("Roll No.", "రోల్ నంబరు")} {parentRoll.trim()}</small></div>}
                   </div>
                   <div className={`parent-step-card parent-verify-card ${parentLookupStarted ? "is-pending" : "is-locked"}`}>
-                    <span className="parent-step-number">STEP 02</span>
-                    <h3>Verify your parent details</h3>
-                    <p className="parent-flow-note">After the student record is found, confirm the details registered with the school.</p>
-                    <label className="field-label" htmlFor="parent-type">Your Relationship</label>
-                    <select className="bridge-input" id="parent-type" value={parentType} onChange={(event) => setParentType(event.target.value)} disabled={!parentLookupStarted}><option value="">Select Father / Mother / Guardian</option><option value="Father">Father</option><option value="Mother">Mother</option><option value="Guardian">Guardian</option></select>
-                    <label className="field-label" htmlFor="student-dob">Student Date of Birth</label>
+                    <span className="parent-step-number">{tr("STEP 02", "దశ 02")}</span>
+                    <h3>{tr("Verify your parent details", "తల్లిదండ్రుల వివరాలను నిర్ధారించండి")}</h3>
+                    <p className="parent-flow-note">{tr("After the student record is found, confirm the details registered with the school.", "విద్యార్థి వివరాలు గుర్తించిన తర్వాత పాఠశాలలో నమోదు చేసిన మీ వివరాలను నిర్ధారించండి.")}</p>
+                    <label className="field-label" htmlFor="parent-type">{tr("Your Relationship", "మీ సంబంధం")}</label>
+                    <select className="bridge-input" id="parent-type" value={parentType} onChange={(event) => setParentType(event.target.value)} disabled={!parentLookupStarted}><option value="">{tr("Select Father / Mother / Guardian", "తండ్రి / తల్లి / సంరక్షకులు ఎంచుకోండి")}</option><option value="Father">{tr("Father", "తండ్రి")}</option><option value="Mother">{tr("Mother", "తల్లి")}</option><option value="Guardian">{tr("Guardian", "సంరక్షకులు")}</option></select>
+                    <label className="field-label" htmlFor="student-dob">{tr("Student Date of Birth", "విద్యార్థి పుట్టిన తేదీ")}</label>
                     <input className="bridge-input" id="student-dob" type="date" value={studentDob} onChange={(event) => setStudentDob(event.target.value)} disabled={!parentLookupStarted} />
-                    <label className="field-label" htmlFor="parent-phone">Registered Parent Phone Number</label>
-                    <input className="bridge-input" id="parent-phone" type="tel" inputMode="numeric" value={parentPhone} onChange={(event) => setParentPhone(event.target.value)} placeholder="Enter registered phone number" disabled={!parentLookupStarted} />
-                    <label className="field-label" htmlFor="parent-pin">School-Issued Parent PIN</label>
-                    <input className="bridge-input" id="parent-pin" type="password" inputMode="numeric" value={parentPin} onChange={(event) => setParentPin(event.target.value)} placeholder="Enter PIN given by school" disabled={!parentLookupStarted} />
-                    <button className="primary-button" type="button" disabled>Verify & Link Child</button>
-                    <p className="login-setup-note">Verification and linking will be enabled when the school record lookup and secure verification service are connected. No child is linked until those checks succeed.</p>
+                    <label className="field-label" htmlFor="parent-phone">{tr("Registered Parent Phone Number", "నమోదు చేసిన తల్లిదండ్రుల ఫోన్ నంబరు")}</label>
+                    <input className="bridge-input" id="parent-phone" type="tel" inputMode="numeric" value={parentPhone} onChange={(event) => setParentPhone(event.target.value)} placeholder={tr("Enter registered phone number", "నమోదు చేసిన ఫోన్ నంబరు నమోదు చేయండి")} disabled={!parentLookupStarted} />
+                    <label className="field-label" htmlFor="parent-pin">{tr("School-Issued Parent PIN", "పాఠశాల అందించిన తల్లిదండ్రుల PIN")}</label>
+                    <input className="bridge-input" id="parent-pin" type="password" inputMode="numeric" value={parentPin} onChange={(event) => setParentPin(event.target.value)} placeholder={tr("Enter PIN given by school", "పాఠశాల ఇచ్చిన PIN నమోదు చేయండి")} disabled={!parentLookupStarted} />
+                    <button className="primary-button" type="button" disabled>{tr("Verify & Link Child", "నిర్ధారించి బిడ్డను అనుసంధానించండి")}</button>
+                    <p className="login-setup-note">{tr("Verification and linking will be enabled when the school record lookup and secure verification service are connected. No child is linked until those checks succeed.", "పాఠశాల రికార్డుల అన్వేషణ, సురక్షిత నిర్ధారణ సేవలు అనుసంధానమైన తర్వాత ఈ ప్రక్రియ అందుబాటులోకి వస్తుంది. నిర్ధారణ పూర్తయ్యే వరకు ఏ బిడ్డా అనుసంధానించబడరు.")}</p>
                   </div>
-                  <button className="secondary-action-button" type="button" onClick={() => setStage("daily-welcome")}>Finish for Now ({linkedChildren.length} linked)</button>
+                  <button className="secondary-action-button" type="button" onClick={() => setStage("daily-welcome")}>{tr("Finish for Now", "ప్రస్తుతానికి ముగించండి")} ({linkedChildren.length} {tr("linked", "అనుసంధానమయ్యారు")})</button>
                 </div>
               ) : (
                 <>
@@ -298,7 +306,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
                 <p className="login-setup-note">Login attempts and password verification become active after secure authentication is connected.</p>
               </>}
             </form>
-            <button className="text-button" type="button" onClick={() => setStage("daily-welcome")}>← Back to Welcome</button>
+            <button className="text-button" type="button" onClick={() => setStage("daily-welcome")}>← {tr("Back to Welcome", "స్వాగత పేజీకి తిరిగి వెళ్లండి")}</button>
             <button className="text-button" type="button" onClick={onSwitchRole}>Switch Role</button>
           </section>
         )}
