@@ -14,7 +14,7 @@ export default function Footer({ isTeluguParent }) {
 
       {isOpen && (
         <div className="modal-backdrop" role="presentation" onClick={() => setIsOpen(false)}>
-          <section className="brand-modal" role="dialog" aria-modal="true" aria-label={`About ${schoolConfig.developer}`} onClick={event => event.stopPropagation()}>
+          <section className="brand-modal" role="dialog" aria-modal="true" aria-label={isTeluguParent ? "గోదావరి క్రియేటివ్ స్పేస్ గురించి" : `About ${schoolConfig.developer}`} onClick={event => event.stopPropagation()}>
             <img className="footer-bridge-logo" src={schoolConfig.bridgeLogo} alt={schoolConfig.appName} />
             <h3>{schoolConfig.developer}</h3>
             <p className="brand-tagline">{isTeluguParent ? "మీ డిజిటల్ అవసరాలకు మా సృజనాత్మకత." : "Your Digital Needs, Our Creativity."}</p>
