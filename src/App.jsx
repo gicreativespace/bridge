@@ -54,7 +54,7 @@ export default function App() {
           </section>
           <div className="splash-building-frame">
             <div className="splash-image-shine" />
-            <img className="splash-building-image" src={schoolConfig.buildingImage} alt="Sri Viswa E.M. School building" />
+            <img className="splash-building-image" src={schoolConfig.buildingImage} alt={`${schoolConfig.schoolName} school building`} />
           </div>
           <div className="splash-bottom">
             <div className="splash-divider"><span /></div>
