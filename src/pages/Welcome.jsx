@@ -216,9 +216,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
                 <p className="welcome-tagline">{tr("Leading with vision, inspiring with values.", "దూరదృష్టితో నడిపిస్తూ, విలువలతో స్ఫూర్తినిస్తూ.")}</p>
               </div>
             </div>
-            {selectedRole === "Parents" && (
-              {parentLanguageToggle}
-            )}
+            {selectedRole === "Parents" && parentLanguageToggle}
             {quote && (
               <div className="daily-quote-panel">
                 <span className="quote-thought-label">{tr("TODAY'S THOUGHT", "నేటి ఆలోచన")}</span>
