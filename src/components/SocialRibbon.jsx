@@ -8,11 +8,11 @@ const marks = [
   { name: "Facebook", path: "M13.5 22v-8.2h2.76l.41-3.2H13.5V8.56c0-.93.26-1.56 1.6-1.56h1.7V4.14c-.3-.04-1.34-.14-2.55-.14-2.53 0-4.26 1.54-4.26 4.38v2.22H7.13v3.2h2.86V22h3.51Z" }
 ];
 
-export default function SocialRibbon() {
+export default function SocialRibbon({ isTeluguParent }) {
   return (
     <div className="social-ribbon-block">
-      <div className="social-ribbon-heading">CONNECT WITH US</div>
-      <nav className="social-ribbon" aria-label="Social media">
+      <div className="social-ribbon-heading">{isTeluguParent ? "మాతో అనుసంధానమవ్వండి" : "CONNECT WITH US"}</div>
+      <nav className="social-ribbon" aria-label={isTeluguParent ? "సామాజిక మాధ్యమాలు" : "Social media"}>
       {schoolConfig.socialLinks.map((item) => {
         const mark = marks.find((entry) => entry.name.toLowerCase() === item.id);
         if (!mark) return null;
