@@ -970,3 +970,50 @@ button { font:inherit; }
   border-radius:0;
   background:transparent;
 }
+
+
+/* Daily welcome wording: shared Namaste salutation and school message for every role. */
+.daily-welcome-card .personal-welcome-copy h2 { margin:2px 0 4px; }
+.daily-welcome-card .personal-welcome-copy .welcome-respected-name {
+  margin:0;
+  color:#315c72;
+  font-size:clamp(15px,2.6vw,18px);
+  font-weight:800;
+  line-height:1.4;
+}
+.daily-welcome-card .personal-welcome-copy .welcome-school-message {
+  margin:7px 0 0;
+  color:#214b63;
+  font-size:clamp(15px,2.7vw,18px);
+  font-weight:900;
+  line-height:1.35;
+}
+.daily-welcome-card .personal-welcome-copy .welcome-tagline {
+  margin:3px 0 0;
+  font-size:13px;
+  line-height:1.4;
+}
+.daily-quote-panel .quote-thought-label {
+  display:block;
+  color:#398875;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.13em;
+}
+.daily-quote-panel .quote-weekday {
+  margin:8px 0 0;
+  color:#214b63;
+  font-size:clamp(18px,3vw,21px);
+  line-height:1.25;
+}
+.daily-quote-panel .quote-date {
+  margin:3px 0 0;
+  color:#668195;
+  font-size:13px;
+  line-height:1.4;
+}
+.daily-quote-panel blockquote { margin-top:10px; }
+:root[data-theme="dark"] .daily-welcome-card .personal-welcome-copy .welcome-respected-name,
+:root[data-theme="dark"] .daily-welcome-card .personal-welcome-copy .welcome-school-message,
+:root[data-theme="dark"] .daily-quote-panel .quote-weekday { color:#e2f2f8; }
+:root[data-theme="dark"] .daily-quote-panel .quote-date { color:#b4cbd6; }
