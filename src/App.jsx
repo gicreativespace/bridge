@@ -35,7 +35,7 @@ export default function App() {
   }
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" lang={isTeluguParent ? "te" : "en"}>
       {showSplash && (
         <main className="splash-screen" aria-label={`${schoolConfig.schoolName} and BRIDGE`}>
           <div className="splash-glow splash-glow-one" />
