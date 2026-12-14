@@ -222,9 +222,10 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
             {quote && (
               <div className="daily-quote-panel">
                 <span className="quote-thought-label">{tr("TODAY'S THOUGHT", "నేటి ఆలోచన")}</span>
-                <h3 className="quote-theme">{isTeluguParent ? parentTeluguThemes[quote.day] : quote.theme}</h3>
                 <h3 className="quote-weekday">{new Intl.DateTimeFormat(isTeluguParent ? "te-IN" : "en", { weekday: "long" }).format(new Date())}</h3>
                 <p className="quote-date">{new Intl.DateTimeFormat(isTeluguParent ? "te-IN" : "en-GB", { day: "2-digit", month: "long", year: "numeric" }).format(new Date())}</p>
+                <h3 className="quote-theme">{isTeluguParent ? parentTeluguThemes[quote.day] : quote.theme}</h3>
+                <span className="quote-inspiration-label">{tr("INSPIRATIONAL QUOTE", "స్ఫూర్తిదాయక సూక్తి")}</span>
                 <blockquote>“{selectedRole === "Parents" && parentLanguage === "తెలుగు" ? parentTeluguQuotes[quote.day]?.quote : quote.quote}”</blockquote>
               </div>
             )}
