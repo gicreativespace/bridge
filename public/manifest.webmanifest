@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Sri Viswa - BRIDGE by GI",
-  "short_name": "Sri Viswa",
-  "description": "Sri Viswa School Management — BRIDGE by GI.",
+  "name": "BRIDGE by GI",
+  "short_name": "BRIDGE",
+  "description": "BRIDGE by GI — Digitally Connecting School Communities.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
