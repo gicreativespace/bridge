@@ -217,6 +217,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
             {quote && (
               <div className="daily-quote-panel">
                 <span className="quote-thought-label">TODAY'S THOUGHT</span>
+                <h3 className="quote-theme">{quote.theme}</h3>
                 <h3 className="quote-weekday">{new Intl.DateTimeFormat("en", { weekday: "long" }).format(new Date())}</h3>
                 <p className="quote-date">{new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "long", year: "numeric" }).format(new Date())}</p>
                 <blockquote>“{selectedRole === "Parents" && parentLanguage === "తెలుగు" ? parentTeluguQuotes[quote.day]?.quote : quote.quote}”</blockquote>
