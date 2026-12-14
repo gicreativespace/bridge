@@ -1,6 +1,6 @@
 import schoolConfig from "../school.config";
 
-export default function Header({ darkMode, onThemeChange }) {
+export default function Header({ darkMode, onThemeChange, isTeluguParent }) {
   return (
     <header className="topbar">
       <div className="school-lockup">
@@ -10,8 +10,8 @@ export default function Header({ darkMode, onThemeChange }) {
           <small>{schoolConfig.appName} · CONNECTING DIGITALLY</small>
         </div>
       </div>
-      <button className="theme-button" onClick={onThemeChange} type="button" aria-label="Change colour theme">
-        {darkMode ? "☀ Light" : "☾ Dark"}
+      <button className="theme-button" onClick={onThemeChange} type="button" aria-label={isTeluguParent ? "రంగుల రూపాన్ని మార్చండి" : "Change colour theme"}>
+        {darkMode ? (isTeluguParent ? "☀ వెలుగు" : "☀ Light") : (isTeluguParent ? "☾ చీకటి" : "☾ Dark")}
       </button>
     </header>
   );
