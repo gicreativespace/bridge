@@ -10,6 +10,8 @@ const roles = schoolConfig.roles.map((role) => role.id);
 export default function App() {
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem("bridge-theme") === "dark");
   const [selectedRole, setSelectedRole] = useState(() => localStorage.getItem("bridge-role") || "");
+  const [parentLanguage, setParentLanguage] = useState(() => localStorage.getItem("bridge-parent-language") || "English");
+  const isTeluguParent = selectedRole === "Parents" && parentLanguage === "తెలుగు";
   const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
@@ -64,10 +66,10 @@ export default function App() {
       )}
       {!showSplash && (
         <>
-          <Header darkMode={darkMode} onThemeChange={() => setDarkMode(value => !value)} />
-          <Welcome roles={roles} selectedRole={selectedRole} onChooseRole={chooseRole} onSwitchRole={switchRole} />
-          <SocialRibbon />
-          <Footer />
+          <Header darkMode={darkMode} onThemeChange={() => setDarkMode(value => !value)} isTeluguParent={isTeluguParent} />
+          <Welcome roles={roles} selectedRole={selectedRole} onChooseRole={chooseRole} onSwitchRole={switchRole} parentLanguage={parentLanguage} onParentLanguageChange={(language) => { setParentLanguage(language); localStorage.setItem("bridge-parent-language", language); }} />
+          <SocialRibbon isTeluguParent={isTeluguParent} />
+          <Footer isTeluguParent={isTeluguParent} />
         </>
       )}
     </div>
