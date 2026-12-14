@@ -241,7 +241,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
             <span className="flow-step-label">{tr("SECURE SCHOOL ACCESS", "సురక్షిత పాఠశాల ప్రవేశం")}</span>
             <p className="respectful-login">{parentLanguage === "తెలుగు" && selectedRole === "Parents" ? "గౌరవనీయులైన" : "Respected"} {profile?.prefix && profile.prefix !== "None" ? profile.prefix + " " : ""}{profile?.name || ""}</p>
             <h2>{selectedRole === "Parents" ? tr("Parents Login", "తల్లిదండ్రుల ప్రవేశం") : `${selectedRole} Login`}</h2>
-            <p className="flow-intro">{selectedRole === "Parents" ? "{tr("Connect your child or children to access the school portal.", "పాఠశాల వివరాలను చూడటానికి మీ పిల్లలను మీ ఖాతాతో అనుసంధానించండి.")}" : "Sign in to continue to your school."}</p>
+            <p className="flow-intro">{selectedRole === "Parents" ? tr("Connect your child or children to access the school portal.", "పాఠశాల వివరాలను చూడటానికి మీ పిల్లలను మీ ఖాతాతో అనుసంధానించండి.") : "Sign in to continue to your school."}</p>
             <form className="credential-form" onSubmit={(event) => { event.preventDefault(); if (selectedRole !== "Parents") { setHasAttemptedLogin(true); const remaining = Math.max(0, attemptsLeft - 1); setAttemptsLeft(remaining); setLoginError(remaining > 0 ? `Incorrect password or PIN. ${remaining} attempts remaining.` : "All 5 attempts are used. Please contact your school administrator."); } }}>
               {selectedRole === "Principal" ? (
                 <>
