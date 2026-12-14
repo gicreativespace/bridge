@@ -53,7 +53,7 @@ function createCroppedPhoto(source, zoom, horizontal, vertical) {
   });
 }
 
-export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRole }) {
+export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRole, parentLanguage, onParentLanguageChange }) {
   const [stage, setStage] = useState("profile");
   const [profile, setProfile] = useState(null);
   const [fullName, setFullName] = useState("");
@@ -65,7 +65,6 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
   const [cropY, setCropY] = useState(50);
   const [gender, setGender] = useState("");
   const [prefix, setPrefix] = useState("");
-  const [parentLanguage, setParentLanguage] = useState(() => localStorage.getItem("bridge-parent-language") || "English");
   const [parentType, setParentType] = useState("");
   const [parentClass, setParentClass] = useState("");
   const [parentLookupStarted, setParentLookupStarted] = useState(false);
@@ -148,13 +147,12 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
   }
 
   function updateParentLanguage(language) {
-    setParentLanguage(language);
-    localStorage.setItem("bridge-parent-language", language);
+    onParentLanguageChange(language);
   }
 
   if (selectedRole) {
     return (
-      <main className={`welcome-wrap role-flow-wrap${stage === "daily-welcome" ? " daily-welcome-screen" : ""}`}>
+      <main lang={isTeluguParent ? "te" : "en"} className={`welcome-wrap role-flow-wrap${stage === "daily-welcome" ? " daily-welcome-screen" : ""}`}>
         {stage === "profile" && (
           <section className="role-profile-card">
             <div className="login-school-name">{schoolConfig.schoolName}</div>
@@ -198,7 +196,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
               </select>
               <label className="field-label" htmlFor="profile-full-name">{tr("Full Name", "పూర్తి పేరు")}</label>
               <input id="profile-full-name" className="bridge-input" value={fullName} onChange={(event) => setFullName(event.target.value)} placeholder={tr("Enter your full name", "మీ పూర్తి పేరు నమోదు చేయండి")} autoComplete="name" required />
-              {photoError && <p className="form-error">{photoError}</p>}
+              {photoError && <p className="form-error">{isTeluguParent ? "ఫోటోను జోడించడంలో సమస్య ఏర్పడింది. దయచేసి మరో ఫోటోను ఎంచుకోండి." : photoError}</p>}
               <button className="primary-button" type="submit">{tr("Save & Continue", "సేవ్ చేసి కొనసాగండి")}</button>
             </form>
             <button className="text-button" type="button" onClick={onSwitchRole}>← {tr("Switch Role", "పాత్రను మార్చండి")}</button>
@@ -211,7 +209,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
             <div className="personal-welcome">
               {profile?.photo ? <img className="welcome-avatar" src={profile.photo} alt={profile.name} /> : <div className="welcome-avatar avatar-fallback">{profile?.name?.charAt(0)?.toUpperCase()}</div>}
               <div className="personal-welcome-copy">
-                <span className="flow-step-label">{selectedRole.toUpperCase()}</span>
+                <span className="flow-step-label">{selectedRole === "Parents" ? tr("PARENTS", "తల్లిదండ్రులు") : selectedRole.toUpperCase()}</span>
                 <h2>{tr("Namaste!", "నమస్కారం!")}</h2>
                 <p className="welcome-respected-name">{tr("Respected", "గౌరవనీయులైన")} {profile?.prefix && profile.prefix !== "None" ? profile.prefix + " " : ""}{profile?.name || ""}</p>
                 <p className="welcome-school-message">{tr("Welcome to", "స్వాగతం")} {schoolConfig.schoolName}</p>
