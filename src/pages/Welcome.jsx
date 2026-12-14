@@ -144,9 +144,6 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
   }
 
   if (selectedRole) {
-    const greeting = selectedRole === "Parents"
-      ? (parentLanguage === "తెలుగు" ? "మీరు మా బడి కుటుంబంలో భాగమైనందుకు ఆనందంగా ఉంది." : "We are glad you are part of our school community.")
-      : "Welcome to your school community. Let us make today meaningful.";
     return (
       <main className={`welcome-wrap role-flow-wrap${stage === "daily-welcome" ? " daily-welcome-screen" : ""}`}>
         {stage === "profile" && (
@@ -205,8 +202,10 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
               {profile?.photo ? <img className="welcome-avatar" src={profile.photo} alt={profile.name} /> : <div className="welcome-avatar avatar-fallback">{profile?.name?.charAt(0)?.toUpperCase()}</div>}
               <div className="personal-welcome-copy">
                 <span className="flow-step-label">{selectedRole.toUpperCase()}</span>
-                <h2>{parentLanguage === "తెలుగు" && selectedRole === "Parents" ? `నమస్కారం, ${profile?.prefix && profile.prefix !== "None" ? profile.prefix + " " : ""}${profile?.name || ""} గారు!` : `Welcome, ${profile?.prefix && profile.prefix !== "None" ? profile.prefix + " " : ""}${profile?.name || ""}!`}</h2>
-                <p>{greeting}</p>
+                <h2>Namaste!</h2>
+                <p className="welcome-respected-name">Respected {profile?.prefix && profile.prefix !== "None" ? profile.prefix + " " : ""}{profile?.name || ""}</p>
+                <p className="welcome-school-message">Welcome to {schoolConfig.schoolName}</p>
+                <p className="welcome-tagline">Leading with vision, inspiring with values.</p>
               </div>
             </div>
             {selectedRole === "Parents" && (
@@ -217,9 +216,9 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
             )}
             {quote && (
               <div className="daily-quote-panel">
-                <span className="quote-day">{new Intl.DateTimeFormat("en", { weekday: "long" }).format(new Date())} · {quote.theme}</span>
-                <h3>{selectedRole === "Parents" && parentLanguage === "తెలుగు" ? parentTeluguQuotes[quote.day]?.heading : quote.heading}</h3>
-                <p>{selectedRole === "Parents" && parentLanguage === "తెలుగు" ? parentTeluguQuotes[quote.day]?.message : quote.message}</p>
+                <span className="quote-thought-label">TODAY'S THOUGHT</span>
+                <h3 className="quote-weekday">{new Intl.DateTimeFormat("en", { weekday: "long" }).format(new Date())}</h3>
+                <p className="quote-date">{new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "long", year: "numeric" }).format(new Date())}</p>
                 <blockquote>“{selectedRole === "Parents" && parentLanguage === "తెలుగు" ? parentTeluguQuotes[quote.day]?.quote : quote.quote}”</blockquote>
               </div>
             )}
