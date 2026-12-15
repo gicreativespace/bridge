@@ -13,6 +13,40 @@ export default function App() {
   const [parentLanguage, setParentLanguage] = useState(() => localStorage.getItem("bridge-parent-language") || "English");
   const isTeluguParent = selectedRole === "Parents" && parentLanguage === "తెలుగు";
   const [showSplash, setShowSplash] = useState(true);
+  const [installPrompt, setInstallPrompt] = useState(null);
+  const [isAppInstalled, setIsAppInstalled] = useState(false);
+
+  useEffect(() => {
+    document.title = schoolConfig.appName;
+  }, []);
+
+  useEffect(() => {
+    const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    setIsAppInstalled(standalone);
+    const handleBeforeInstallPrompt = (event) => {
+      event.preventDefault();
+      setInstallPrompt(event);
+    };
+    const handleAppInstalled = () => {
+      setIsAppInstalled(true);
+      setInstallPrompt(null);
+    };
+    window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+    window.addEventListener("appinstalled", handleAppInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+      window.removeEventListener("appinstalled", handleAppInstalled);
+    };
+  }, []);
+
+  async function handleInstallApp() {
+    if (!installPrompt) return;
+    const promptEvent = installPrompt;
+    setInstallPrompt(null);
+    await promptEvent.prompt();
+    const choice = await promptEvent.userChoice;
+    if (choice?.outcome === "accepted") setIsAppInstalled(true);
+  }
 
   useEffect(() => {
     document.documentElement.dataset.theme = darkMode ? "dark" : "light";
@@ -66,7 +100,7 @@ export default function App() {
       )}
       {!showSplash && (
         <>
-          <Header darkMode={darkMode} onThemeChange={() => setDarkMode(value => !value)} isTeluguParent={isTeluguParent} />
+          <Header darkMode={darkMode} onThemeChange={() => setDarkMode(value => !value)} isTeluguParent={isTeluguParent} canInstall={!isAppInstalled && Boolean(installPrompt)} onInstall={handleInstallApp} />
           <Welcome roles={roles} selectedRole={selectedRole} onChooseRole={chooseRole} onSwitchRole={switchRole} parentLanguage={parentLanguage} onParentLanguageChange={(language) => { setParentLanguage(language); localStorage.setItem("bridge-parent-language", language); }} />
           <SocialRibbon isTeluguParent={isTeluguParent} />
           <Footer isTeluguParent={isTeluguParent} />
