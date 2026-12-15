@@ -1030,3 +1030,18 @@ button { font:inherit; }
   text-transform:uppercase;
 }
 :root[data-theme="dark"] .daily-quote-panel .quote-theme { color:#8ed9bd; }
+
+
+/* Header install action: shown only when the browser provides an install prompt. */
+.install-button {
+  flex:0 0 auto; min-height:38px; padding:8px 13px; border:1px solid rgba(39,125,111,.28);
+  border-radius:999px; background:linear-gradient(110deg,#267b68,#2e8c9a); color:#fff;
+  font:inherit; font-size:12px; font-weight:900; cursor:pointer; white-space:nowrap;
+  box-shadow:0 5px 13px rgba(39,125,111,.16);
+}
+.install-button span { margin-right:3px; font-size:15px; }
+@media(max-width:600px) {
+  .topbar { gap:7px; }
+  .install-button { min-height:34px; padding:7px 9px; font-size:11px; }
+}
+:root[data-theme="dark"] .install-button { border-color:rgba(142,214,178,.32); }
