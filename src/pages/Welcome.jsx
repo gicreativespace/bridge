@@ -213,7 +213,7 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
                 <h2>{tr("Namaste!", "నమస్కారం!")}</h2>
                 <p className="welcome-respected-name">{tr("Respected", "గౌరవనీయులైన")} {profile?.prefix && profile.prefix !== "None" ? profile.prefix + " " : ""}{profile?.name || ""}</p>
                 <p className="welcome-school-message">{tr("Welcome to", "స్వాగతం")} {schoolConfig.schoolName}</p>
-                <p className="welcome-tagline">{tr("Leading with vision, inspiring with values.", "దూరదృష్టితో నడిపిస్తూ, విలువలతో స్ఫూర్తినిస్తూ.")}</p>
+                <p className="welcome-tagline">{tr(schoolConfig.welcomeTagline, schoolConfig.welcomeTaglineTelugu)}</p>
               </div>
             </div>
             {selectedRole === "Parents" && parentLanguageToggle}
