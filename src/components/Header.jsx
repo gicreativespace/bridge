@@ -7,7 +7,7 @@ export default function Header({ darkMode, onThemeChange, isTeluguParent, canIns
         <img className="header-school-logo" src={schoolConfig.schoolLogo} alt={`${schoolConfig.schoolName} logo`} />
         <div className="school-heading">
           <strong>{schoolConfig.schoolName}</strong>
-          <small>{schoolConfig.appName} · {isTeluguParent ? "డిజిటల్ అనుసంధానం" : schoolConfig.tagline}</small>
+          <small>{schoolConfig.headerTagline}</small>
         </div>
       </div>
       {canInstall && <button className="install-button" onClick={onInstall} type="button" aria-label={isTeluguParent ? "యాప్‌ను ఇన్‌స్టాల్ చేయండి" : "Install app"}><span aria-hidden="true">↓</span> {isTeluguParent ? "ఇన్‌స్టాల్" : "Install"}</button>}
