@@ -1,11 +1,15 @@
 // School-specific details for this BRIDGE installation.
+const schoolName = "SRI VISWA";
+
 const schoolConfig = {
-  schoolName: "SRI VISWA",
+  schoolName,
   schoolLogo: "./sri-viswa-logo.webp",
   buildingImage: "./assets/sri-viswa-building.webp",
   bridgeLogo: "./bridge-logo.webp",
-  appName: "BRIDGE by GI",
+  appName: schoolName,
   tagline: "CONNECTING DIGITALLY",
+  welcomeTagline: "Leading with vision, inspiring with values.",
+  welcomeTaglineTelugu: "దూరదృష్టితో నడిపిస్తూ, విలువలతో స్ఫూర్తినిస్తూ.",
   developer: "Godavari Creative Space",
   // Edit role labels, inspirational names and image paths here for each school.
   roles: [
