@@ -8,6 +8,7 @@ const schoolConfig = {
   bridgeLogo: "./bridge-logo.webp",
   appName: schoolName,
   tagline: "CONNECTING DIGITALLY",
+  headerTagline: "BRIDGE · CONNECTING DIGITALLY",
   welcomeTagline: "Leading with vision, inspiring with values.",
   welcomeTaglineTelugu: "దూరదృష్టితో నడిపిస్తూ, విలువలతో స్ఫూర్తినిస్తూ.",
   developer: "Godavari Creative Space",
