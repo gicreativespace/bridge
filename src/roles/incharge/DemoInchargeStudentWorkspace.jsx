@@ -4,6 +4,7 @@ import { CLASS_NAMES } from "../../data/classSubjectCatalog";
 
 const HEADERS = ["Roll No", "Student Name", "Gender", "Section", "Parent Name", "Relation", "DOB of Kid"];
 const SECTION_OPTIONS = ["A", "B", "C", "D"];
+const ACADEMIC_YEAR_PREFIX = "2026"; // Demo academic-year prefix for 2026–27. Move to School Settings later.
 
 function clean(value) {
   return String(value ?? "").trim();
@@ -31,7 +32,7 @@ function formatDobCode(isoDate) {
 
 function createStudentId(classNumber, rollNumber) {
   const roll = String(rollNumber).trim().replace(/\.0$/, "");
-  return `2027${String(classNumber).padStart(2, "0")}${roll.padStart(2, "0")}`;
+  return `${ACADEMIC_YEAR_PREFIX}${String(classNumber).padStart(2, "0")}${roll.padStart(2, "0")}`;
 }
 
 function getInitialPin(isoDate) {
@@ -230,7 +231,7 @@ export default function DemoInchargeStudentWorkspace() {
           </article>
         )) : <div className="bridge-workspace-empty">No student records imported yet. Upload the class-wise Excel workbook to begin.</div>}
       </div>
-      <p className="bridge-workspace-footnote">Demo only: imported records stay in this page session and are not saved to a database. Student IDs use the demo format 2027 + class number + roll number. The DOB-based initial PIN is not displayed or used for real authentication; secure Parent login will be implemented later.</p>
+      <p className="bridge-workspace-footnote">Demo only: imported records stay in this page session and are not saved to a database. Student IDs use the demo format 2026 + class number + roll number. The DOB-based initial PIN is not displayed or used for real authentication; secure Parent login will be implemented later.</p>
     </section>
   );
 }
