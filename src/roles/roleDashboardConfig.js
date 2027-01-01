@@ -25,7 +25,6 @@ const roleDashboardConfig = {
     ],
     modules: [
       ["🗓️", "My Timetable", "View your teaching schedule", ["View assigned periods and class timings"]],
-      ["🏫", "My Classes", "View your assigned classes and subjects", ["View assigned classes", "View assigned subjects"]],
       ["📖", "Homework", "Share homework with your assigned classes", ["Create and share homework", "View previously shared homework"]],
       ["📢", "Notices", "Read school announcements and updates", ["Read school notices and important updates"]]
     ]
