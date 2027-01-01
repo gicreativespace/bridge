@@ -4,6 +4,7 @@ import { getRoleQuote } from "../data/roleQuotes";
 import ActionCard from "../shared/components/ActionCard";
 import PageHeading from "../shared/components/PageHeading";
 import roleDashboardConfig from "../roles/roleDashboardConfig";
+import SocialRibbon from "../components/SocialRibbon";
 
 const roleKeys = { Principal:"principal", Teachers:"teachers", Incharges:"incharges", "Office Staff":"officeStaff", Parents:"parents" };
 const profileKey = (role) => `bridge-profile-${role.toLowerCase().replace(/[^a-z]+/g, "-")}`;
@@ -25,6 +26,7 @@ export default function Dashboard({ role, onBack }) {
   const profile = useMemo(() => readProfile(role), [role]);
   const quote = useMemo(() => getRoleQuote(roleKeys[role]), [role]);
   const [activeModule, setActiveModule] = useState(null);
+  const isTeluguParent = role === "Parents" && localStorage.getItem("bridge-parent-language") === "తెలుగు";
   const roleLabel = schoolConfig.roles.find((item) => item.id === role)?.label || role;
   const prefix = profile?.prefix && profile.prefix !== "None" ? `${profile.prefix} ` : "";
   const today = new Intl.DateTimeFormat("en-IN", { weekday:"long", day:"numeric", month:"long", year:"numeric" }).format(new Date());
@@ -110,6 +112,7 @@ export default function Dashboard({ role, onBack }) {
         </section>}
 
         <p className="bridge-dashboard-demo-note">DEMO MODE · Sample interface only. No school data is loaded, saved or changed.</p>
+        {!activeModule && <SocialRibbon isTeluguParent={isTeluguParent} />}
       </section>
     </main>
   );
