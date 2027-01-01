@@ -29,6 +29,7 @@ export default function DemoTeacherWorkspace({ moduleTitle, staffId }) {
   const [homework, setHomework] = useState(() => readList(HOMEWORK_KEY));
   const [notices] = useState(() => readList(NOTICES_KEY));
   const [showForm, setShowForm] = useState(false);
+  const [editingId, setEditingId] = useState("");
   const [message, setMessage] = useState("");
   const [form, setForm] = useState({ className: assignments[0]?.className || "", subject: assignments[0]?.subjects?.[0] || "", title: "", details: "", dueDate: "" });
 
@@ -41,14 +42,27 @@ export default function DemoTeacherWorkspace({ moduleTitle, staffId }) {
     setForm((current) => ({ ...current, className, subject: next?.subjects?.[0] || "" }));
   }
 
+  function resetHomeworkForm() {
+    setForm({ className: assignments[0]?.className || "", subject: assignments[0]?.subjects?.[0] || "", title: "", details: "", dueDate: "" });
+    setEditingId("");
+    setShowForm(false);
+  }
+
   function createHomework(event) {
     event.preventDefault();
     if (!form.className || !form.subject || !form.title.trim()) {
       setMessage("Choose a class and subject, then enter a homework title.");
       return;
     }
+    const existing = homework.find((item) => item.id === editingId && item.teacherId === staffId);
+    if (editingId && !existing) {
+      setMessage("This homework item is no longer available to edit.");
+      resetHomeworkForm();
+      return;
+    }
     const next = {
-      id: `HW-${Date.now()}`,
+      ...(existing || {}),
+      id: existing?.id || `HW-${Date.now()}`,
       className: form.className,
       subject: form.subject,
       title: form.title.trim(),
@@ -56,14 +70,32 @@ export default function DemoTeacherWorkspace({ moduleTitle, staffId }) {
       dueDate: form.dueDate,
       teacherId: staffId,
       teacherName: teacher?.name || "",
-      createdAt: new Date().toISOString()
+      createdAt: existing?.createdAt || new Date().toISOString(),
+      updatedAt: existing ? new Date().toISOString() : undefined
     };
-    const updated = [next, ...homework];
+    const updated = existing ? homework.map((item) => item.id === existing.id ? next : item) : [next, ...homework];
     setHomework(updated);
     saveList(HOMEWORK_KEY, updated);
-    setForm({ className: assignments[0]?.className || "", subject: assignments[0]?.subjects?.[0] || "", title: "", details: "", dueDate: "" });
-    setShowForm(false);
-    setMessage("Homework saved in this demo and shown in the teacher's shared list.");
+    resetHomeworkForm();
+    setMessage(existing ? "Homework updated in this demo." : "Homework saved in this demo and shown in the teacher shared list.");
+  }
+
+  function editHomework(item) {
+    if (item.teacherId !== staffId) return;
+    setForm({ className: item.className, subject: item.subject, title: item.title || "", details: item.details || "", dueDate: item.dueDate || "" });
+    setEditingId(item.id);
+    setShowForm(true);
+    setMessage("");
+  }
+
+  function deleteHomework(item) {
+    if (item.teacherId !== staffId) return;
+    if (!window.confirm("Delete this homework item?")) return;
+    const updated = homework.filter((row) => row.id !== item.id);
+    setHomework(updated);
+    saveList(HOMEWORK_KEY, updated);
+    if (editingId === item.id) resetHomeworkForm();
+    setMessage("Homework deleted from this demo.");
   }
 
   if (!teacher) {
@@ -91,16 +123,16 @@ export default function DemoTeacherWorkspace({ moduleTitle, staffId }) {
       {moduleTitle === "Homework" && (
         <>
           {showForm && <form className="bridge-workspace-form bridge-teacher-form" onSubmit={createHomework}>
-            <div className="bridge-workspace-form-heading"><h3>Create Homework</h3><button type="button" className="bridge-workspace-text-button" onClick={() => setShowForm(false)}>Cancel</button></div>
+            <div className="bridge-workspace-form-heading"><h3>{editingId ? "Edit Homework" : "Create Homework"}</h3><button type="button" className="bridge-workspace-text-button" onClick={resetHomeworkForm}>Cancel</button></div>
             <label>Assigned Class<select value={form.className} onChange={(event) => changeClass(event.target.value)} required>{assignments.map((item) => <option key={item.className} value={item.className}>{item.className}</option>)}</select></label>
             <label>Subject<select value={form.subject} onChange={(event) => setForm({ ...form, subject: event.target.value })} required>{subjects.map((subject) => <option key={subject}>{subject}</option>)}</select></label>
             <label className="bridge-teacher-full">Homework Title<input value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} placeholder="Enter homework title" required /></label>
             <label className="bridge-teacher-full">Instructions / Details<textarea value={form.details} onChange={(event) => setForm({ ...form, details: event.target.value })} rows="3" placeholder="Add learning task details (optional)" /></label>
             <label>Due Date<input type="date" min={todayValue()} value={form.dueDate} onChange={(event) => setForm({ ...form, dueDate: event.target.value })} /></label>
-            <button className="bridge-workspace-primary bridge-teacher-full" type="submit">Save Homework</button>
+            <button className="bridge-workspace-primary bridge-teacher-full" type="submit">{editingId ? "Update Homework" : "Save Homework"}</button>
           </form>}
           <div className="bridge-teacher-section-title"><h3>Shared Homework</h3><span>{visibleHomework.length} items</span></div>
-          {visibleHomework.length ? <div className="bridge-teacher-list">{visibleHomework.map((item) => <article className="bridge-teacher-list-item" key={item.id}><div><strong>{item.title}</strong><span>{item.className} · {item.subject}{item.dueDate ? ` · Due ${item.dueDate}` : ""}</span>{item.details && <p>{item.details}</p>}</div><small>{item.teacherName || "Teacher"}</small></article>)}</div> : <div className="bridge-workspace-empty">No homework has been created for your assigned classes yet.</div>}
+          {visibleHomework.length ? <div className="bridge-teacher-list">{visibleHomework.map((item) => <article className="bridge-teacher-list-item" key={item.id}><div><strong>{item.title}</strong><span>{item.className} · {item.subject}{item.dueDate ? ` · Due ${item.dueDate}` : ""}</span>{item.details && <p>{item.details}</p>}</div><div className="bridge-teacher-homework-actions"><small>{item.teacherName || "Teacher"}</small>{item.teacherId === staffId && <div className="bridge-staff-actions"><button type="button" onClick={() => editHomework(item)}>Edit</button><button type="button" className="danger" onClick={() => deleteHomework(item)}>Delete</button></div>}</div></article>)}</div> : <div className="bridge-workspace-empty">No homework has been created for your assigned classes yet.</div>}
         </>
       )}
 
@@ -111,7 +143,7 @@ export default function DemoTeacherWorkspace({ moduleTitle, staffId }) {
         </>
       )}
 
-      <p className="bridge-workspace-footnote">Demo only: homework is stored in this browser. Timetable and notices are view-only until the school administration workflows are connected. Teacher access is limited in this interface to the active Staff ID assignments.</p>
+      <p className="bridge-workspace-footnote">Demo only: homework is stored in this browser. Teachers can edit or delete only homework they created. Timetable and notices remain view-only until connected to school administration workflows. Teacher access is limited in this interface to the active Staff ID assignments.</p>
     </section>
   );
 }
