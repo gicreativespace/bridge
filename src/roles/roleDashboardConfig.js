@@ -30,16 +30,16 @@ const roleDashboardConfig = {
     ]
   },
   Incharges: {
-    subtitle: "Create class groups, organise sections and maintain class-wise student records",
+    subtitle: "Manage your assigned classes, student records and daily attendance",
     overview: [
-      ["🏫", "Class Setup", "Create classes and sections"],
-      ["📄", "Excel Import", "Upload class-wise student lists"],
-      ["👨‍👩‍👧", "Parent Linking", "Prepare student-based parent access"]
+      ["🏫", "Assigned Classes", "View your assigned classes"],
+      ["👥", "Student Records", "Maintain assigned student records"],
+      ["📝", "Attendance", "Submit daily class attendance"]
     ],
     modules: [
-      ["🏫", "Assigned Classes", "Create and organise class and section setup", ["Create class setup", "Add sections when needed", "Review class-wise student counts"]],
+      ["🏫", "Assigned Classes", "View your assigned classes and sections", ["View assigned classes and sections", "Review class-wise student counts"]],
       ["👥", "Student Records", "Import and maintain class-wise student lists", ["Upload one Excel workbook with one sheet per class", "Review student IDs and class details", "Prepare parent linking using each Student ID"], { count: 0, tone: "new", label: "student records" }],
-      ["📝", "Attendance Review", "Review class attendance status", ["Check daily attendance submissions", "Identify missing submissions", "Follow up with class teachers"], { count: 3, tone: "urgent", label: "pending reviews" }],
+      ["📝", "Attendance", "Mark and submit daily attendance for assigned classes", ["Select an assigned class and section", "Record daily student attendance", "Submit and review attendance history"]],
       ["📚", "Academic Coordination", "Class activities and academic follow-up", ["Coordinate academic activities", "Review class progress", "Share follow-up notes"]],
       ["📢", "Notices", "Important school and class updates", ["Read school notices", "View assigned-class updates", "Review coordination messages"], { count: 2, tone: "new", label: "new notices" }]
     ]
