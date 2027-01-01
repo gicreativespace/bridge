@@ -61,7 +61,7 @@ export default function Dashboard({ role, onBack }) {
           <>
             <PageHeading
               eyebrow={`${schoolConfig.schoolName} · ${roleLabel.toUpperCase()}`}
-              title="Your Dashboard"
+              title={role === "Principal" ? "Principal Dashboard" : "Your Dashboard"}
               description={dashboard.subtitle}
             />
             <section className="bridge-dashboard-overview" aria-label="Role overview">
