@@ -9,6 +9,7 @@ import DemoStaffWorkspace from "../roles/principal/DemoStaffWorkspace";
 import DemoClassesSubjectsWorkspace from "../roles/principal/DemoClassesSubjectsWorkspace";
 import DemoStudentManagementWorkspace from "../roles/principal/DemoStudentManagementWorkspace";
 import DemoPrincipalNoticesWorkspace from "../roles/principal/DemoPrincipalNoticesWorkspace";
+import DemoReportsWorkspace from "../roles/principal/DemoReportsWorkspace";
 import DemoInchargeStudentWorkspace from "../roles/incharge/DemoInchargeStudentWorkspace";
 import DemoAttendanceWorkspace from "../roles/incharge/DemoAttendanceWorkspace";
 import DemoTeacherWorkspace from "../roles/teacher/DemoTeacherWorkspace";
@@ -92,6 +93,8 @@ export default function Dashboard({ role, onBack }) {
                       ? <DemoStudentManagementWorkspace />
                       : role === "Principal" && activeModule.title === "Notices & Circulars"
                         ? <DemoPrincipalNoticesWorkspace />
+                        : role === "Principal" && activeModule.title === "Reports & Insights"
+                          ? <DemoReportsWorkspace />
                         : role === "Teachers" && activeModule.title === "My Timetable"
                         ? <DemoTimetableWorkspace mode="teacher" staffId={profile?.staffId || ""} />
                         : role === "Teachers" && ["Homework", "Notices"].includes(activeModule.title)
