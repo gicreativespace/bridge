@@ -63,7 +63,7 @@ export default function Dashboard({ role, onBack }) {
             </div>
           </div>
           <p className="bridge-dashboard-message">{welcomeMessages[role] || "Together, let us make every school day meaningful."}</p>
-          {role === "Incharges" && <div className="bridge-dashboard-staff-id">Staff ID · <strong>{inchargeStaff?.id || "Not linked"}</strong>{!inchargeStaff && <span> · Return to login and select an active Incharge ID.</span>}</div>}
+          {["Incharges", "Teachers"].includes(role) && <div className="bridge-dashboard-staff-id">Staff ID · <strong>{profile?.staffId || "Not linked"}</strong></div>}
         </section>
 
         {!activeModule ? (
