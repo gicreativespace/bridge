@@ -118,3 +118,34 @@
   .bridge-staff-info { flex-basis:calc(100% - 55px); }
   .bridge-staff-actions { width:100%; justify-content:flex-end; }
 }
+
+
+/* Role-specific staff creation fields and assignment selectors. */
+.bridge-workspace-generated-id,.bridge-workspace-password {
+  display:flex; flex-direction:column; justify-content:center; gap:5px; min-width:0;
+  padding:11px 13px; border:1px solid var(--bridge-border); border-radius:11px;
+  background:var(--bridge-surface); color:var(--bridge-text);
+}
+.bridge-workspace-generated-id span,.bridge-workspace-password span,
+.bridge-workspace-password small { color:var(--bridge-text-muted); font-size:11px; line-height:1.4; }
+.bridge-workspace-generated-id strong,.bridge-workspace-password strong {
+  color:var(--bridge-primary-strong); font-size:18px; letter-spacing:.04em;
+}
+.bridge-workspace-assignment-group { display:flex; flex-direction:column; gap:10px; grid-column:1/-1; min-width:0; }
+.bridge-workspace-assignment-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.bridge-workspace-assignment-heading strong { color:var(--bridge-text); font-size:13px; }
+.bridge-workspace-assignment { display:grid; grid-template-columns:1fr; gap:10px; padding:12px; border:1px solid var(--bridge-border); border-radius:12px; background:var(--bridge-surface); }
+.bridge-workspace-assignment > label { max-width:100%; }
+.bridge-workspace-field-label { color:var(--bridge-text-muted); font-size:12px; font-weight:800; }
+.bridge-workspace-choice-grid { display:flex; flex-wrap:wrap; gap:8px; }
+.bridge-workspace-choice {
+  display:inline-flex !important; flex-direction:row !important; align-items:center; gap:7px !important;
+  min-height:36px; padding:7px 10px; border:1px solid var(--bridge-border); border-radius:9px;
+  background:var(--bridge-surface-soft); color:var(--bridge-text) !important; font-size:12px !important; font-weight:700 !important;
+}
+.bridge-workspace-choice input { width:16px !important; min-width:16px !important; min-height:16px !important; margin:0; accent-color:var(--bridge-primary); }
+.bridge-workspace-password { grid-column:1/-1; }
+@media(max-width:560px) {
+  .bridge-workspace-generated-id,.bridge-workspace-password { grid-column:1/-1; }
+  .bridge-workspace-assignment-heading { align-items:flex-start; }
+}
