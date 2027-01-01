@@ -2,25 +2,28 @@ import { useMemo, useState } from "react";
 import { CLASS_NAMES, getSubjectsForClass } from "../../data/classSubjectCatalog";
 import { readDemoCollection } from "../data/demoSchoolStore";
 
-function makeClassRows(role) {
+function makeClassRows(role, staffId = "") {
   const students = readDemoCollection("students", []);
   const inchargeSetup = readDemoCollection("inchargeClasses", []);
   const principalSetup = readDemoCollection("principalClasses", []);
   const setup = role === "Principal" ? principalSetup : inchargeSetup;
-  const names = role === "Principal" ? CLASS_NAMES : [...new Set([
+  const incharge = role === "Incharges" ? readDemoCollection("staff", []).find((person) => person.id === staffId && person.role === "Incharge" && person.status === "Active") : null;
+  const assignments = incharge?.assignments || [];
+  const names = role === "Principal" ? CLASS_NAMES : role === "Incharges" ? assignments.map((item) => item.className) : [...new Set([
     ...inchargeSetup.map((item) => item.name),
     ...students.map((item) => item.className)
   ])];
   return names.map((name) => {
     const configured = setup.find((item) => item.name === name);
-    const classStudents = students.filter((student) => student.className === name && student.status !== "Inactive");
+    const assignment = role === "Incharges" ? assignments.find((item) => item.className === name) : null;
+    const classStudents = students.filter((student) => student.className === name && student.status !== "Inactive" && (role !== "Incharges" || (assignment?.sections || []).includes(student.section)));
     const sections = [...new Set([
       ...(configured?.sections || []),
       ...classStudents.map((student) => student.section).filter(Boolean)
     ])];
     return {
       name,
-      sections,
+      sections: role === "Incharges" ? (assignment?.sections || []) : sections,
       subjects: configured?.subjects || getSubjectsForClass(name),
       students: classStudents,
       count: classStudents.length
@@ -28,10 +31,10 @@ function makeClassRows(role) {
   });
 }
 
-export default function DemoClassHub({ role, profileName = "" }) {
+export default function DemoClassHub({ role, profileName = "", staffId = "" }) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(null);
-  const rows = useMemo(() => makeClassRows(role), [role]);
+  const rows = useMemo(() => makeClassRows(role, staffId), [role, staffId]);
   const filtered = rows.filter((item) => item.name.toLowerCase().includes(query.toLowerCase()));
   const canSeeStudents = role === "Principal" || role === "Incharges";
   const isParent = role === "Parents";
@@ -81,9 +84,9 @@ export default function DemoClassHub({ role, profileName = "" }) {
   }
 
   return <section className="bridge-class-hub">
-    <div className="bridge-class-hub-intro"><span className="bridge-workspace-kicker">{role.toUpperCase()} · DEMO VIEW</span><h2>{role === "Principal" ? "School Classes" : role === "Incharges" ? "Managed Classes" : "Class Directory"}</h2><p>{role === "Principal" ? "School-wide class overview, sections, subjects and student records." : role === "Incharges" ? "Classes available in the current demo setup and imported student workbook." : "Class directory and high-level student strength for office administration."}</p></div>
+    <div className="bridge-class-hub-intro"><span className="bridge-workspace-kicker">{role.toUpperCase()} · DEMO VIEW</span><h2>{role === "Principal" ? "School Classes" : role === "Incharges" ? "Managed Classes" : "Class Directory"}</h2><p>{role === "Principal" ? "School-wide class overview, sections, subjects and student records." : role === "Incharges" ? "Only the classes and sections assigned to your selected Incharge Staff ID." : "Class directory and high-level student strength for office administration."}</p></div>
     <label className="bridge-class-search"><span>⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search class…" aria-label="Search classes" /></label>
-    {rows.length === 0 ? <div className="bridge-class-empty"><span>🏫</span><strong>No classes added yet</strong><p>Use Assigned Classes to create class setup or upload the class-wise Excel workbook. Imported classes will appear here automatically.</p></div> : <>
+    {rows.length === 0 ? <div className="bridge-class-empty"><span>🏫</span><strong>No classes added yet</strong><p>Ask the Principal to assign classes and sections to your Incharge Staff ID. Only assigned records will appear here.</p></div> : <>
       <div className="bridge-class-hub-summary"><strong>{filtered.length}</strong><span>classes {query ? "found" : "available"}</span><span className="bridge-class-total">{rows.reduce((sum, item) => sum + item.count, 0)} active students in demo</span></div>
       <div className="bridge-class-grid">
         {filtered.map((item, index) => <button type="button" className={selected?.name === item.name ? "bridge-class-card is-selected" : "bridge-class-card"} key={item.name} onClick={() => setSelected(item)}>
