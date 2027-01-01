@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { CLASS_NAMES, getSubjectsForClass } from "../../data/classSubjectCatalog";
+import { readDemoCollection, writeDemoCollection } from "../../shared/data/demoSchoolStore";
 
 const SECTIONS = ["A", "B", "C", "D"];
 const STORAGE_KEY = "bridge-demo-principal-classes-v1";
@@ -10,8 +11,8 @@ const initialClasses = CLASS_NAMES.map((name) => ({
 }));
 
 export default function DemoClassesSubjectsWorkspace() {
-  const [classes, setClasses] = useState(() => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || initialClasses; } catch { return initialClasses; } });
-  useEffect(() => { localStorage.setItem(STORAGE_KEY, JSON.stringify(classes)); }, [classes]);
+  const [classes, setClasses] = useState(() => { try { return readDemoCollection("principalClasses", JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || initialClasses); } catch { return initialClasses; } });
+  useEffect(() => { writeDemoCollection("principalClasses", classes); }, [classes]);
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState(null);
   const [query, setQuery] = useState("");
