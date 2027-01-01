@@ -10,6 +10,7 @@ import DemoClassesSubjectsWorkspace from "../roles/principal/DemoClassesSubjects
 import DemoStudentManagementWorkspace from "../roles/principal/DemoStudentManagementWorkspace";
 import DemoInchargeStudentWorkspace from "../roles/incharge/DemoInchargeStudentWorkspace";
 import DemoTeacherWorkspace from "../roles/teacher/DemoTeacherWorkspace";
+import DemoTimetableWorkspace from "../shared/components/DemoTimetableWorkspace";
 import DemoClassHub from "../shared/components/DemoClassHub";
 import { readDemoCollection } from "../shared/data/demoSchoolStore";
 
@@ -39,7 +40,6 @@ export default function Dashboard({ role, onBack }) {
   const today = new Intl.DateTimeFormat("en-IN", { weekday:"long", day:"numeric", month:"long", year:"numeric" }).format(new Date());
   const dashboard = roleDashboardConfig[role] || { subtitle:"School workspace", overview:[], modules:[] };
   const modules = [["🏫", "Classes", "Explore class details based on your role", ["View available classes", "Open sections and subjects", "See permitted class information"]], ...dashboard.modules];
-  const inchargeStaff = role === "Incharges" ? readDemoCollection("staff", []).find((person) => person.id === profile?.staffId && person.role === "Incharge" && person.status === "Active") : null;
 
   return (
     <main className="welcome-wrap dashboard-wrap">
@@ -48,15 +48,10 @@ export default function Dashboard({ role, onBack }) {
           <button className="bridge-dashboard-back" type="button" onClick={onBack}>← Back</button>
           <span className="bridge-dashboard-date">{today}</span>
         </div>
-        <div className="bridge-dashboard-brand">
-          <div className="bridge-dashboard-school">{schoolConfig.schoolName}</div>
-        </div>
-
+        <div className="bridge-dashboard-brand"><div className="bridge-dashboard-school">{schoolConfig.schoolName}</div></div>
         <section className="bridge-dashboard-hero" aria-label="Dashboard welcome">
           <div className="bridge-dashboard-identity">
-            {profile?.photo
-              ? <img className="dashboard-avatar" src={profile.photo} alt={profile.name || "Profile"} />
-              : <div className="dashboard-avatar dashboard-avatar-fallback">{profile?.name?.charAt(0)?.toUpperCase() || roleLabel.charAt(0)}</div>}
+            {profile?.photo ? <img className="dashboard-avatar" src={profile.photo} alt={profile.name || "Profile"} /> : <div className="dashboard-avatar dashboard-avatar-fallback">{profile?.name?.charAt(0)?.toUpperCase() || roleLabel.charAt(0)}</div>}
             <div className="dashboard-welcome-copy">
               <span className="dashboard-namaste">నమస్తే! <span>Namaste!</span></span>
               <h1>{prefix}{profile?.name || roleLabel}</h1>
@@ -66,38 +61,16 @@ export default function Dashboard({ role, onBack }) {
           <p className="bridge-dashboard-message">{welcomeMessages[role] || "Together, let us make every school day meaningful."}</p>
           {["Incharges", "Teachers"].includes(role) && <div className="bridge-dashboard-staff-id">Staff ID · <strong>{profile?.staffId || "Not linked"}</strong></div>}
         </section>
-
         {!activeModule ? (
           <>
-            <PageHeading
-              eyebrow={`${schoolConfig.schoolName} · ${roleLabel.toUpperCase()}`}
-              title={role === "Principal" ? "Principal Dashboard" : "Your Dashboard"}
-              description={dashboard.subtitle}
-            />
+            <PageHeading eyebrow={`${schoolConfig.schoolName} · ${roleLabel.toUpperCase()}`} title={role === "Principal" ? "Principal Dashboard" : "Your Dashboard"} description={dashboard.subtitle} />
             <section className="bridge-dashboard-overview" aria-label="Role overview">
-              {dashboard.overview.map(([icon, title, description]) => (
-                <div className="bridge-overview-tile" key={title}>
-                  <span aria-hidden="true">{icon}</span>
-                  <div><strong>{title}</strong><small>{description}</small></div>
-                </div>
-              ))}
+              {dashboard.overview.map(([icon, title, description]) => <div className="bridge-overview-tile" key={title}><span aria-hidden="true">{icon}</span><div><strong>{title}</strong><small>{description}</small></div></div>)}
             </section>
             <section className="bridge-dashboard-modules" aria-label={`${roleLabel} dashboard sections`}>
-              <div className="bridge-dashboard-section-heading">
-                <h2>Quick Access</h2>
-                <span>{modules.length} sections</span>
-              </div>
+              <div className="bridge-dashboard-section-heading"><h2>Quick Access</h2><span>{modules.length} sections</span></div>
               <div className="bridge-card-grid">
-                {modules.map(([icon, title, description, items, badge]) => (
-                  <ActionCard
-                    key={title}
-                    icon={icon}
-                    title={title}
-                    description={description}
-                    badge={badge}
-                    onClick={() => setActiveModule({ icon, title, description, items })}
-                  />
-                ))}
+                {modules.map(([icon, title, description, items, badge]) => <ActionCard key={title} icon={icon} title={title} description={description} badge={badge} onClick={() => setActiveModule({ icon, title, description, items })} />)}
               </div>
             </section>
           </>
@@ -108,31 +81,23 @@ export default function Dashboard({ role, onBack }) {
             {activeModule.title === "Classes"
               ? <DemoClassHub role={role} profileName={profile?.name || ""} staffId={profile?.staffId || ""} />
               : role === "Principal" && activeModule.title === "Staff & Roles"
-              ? <DemoStaffWorkspace />
-              : role === "Principal" && activeModule.title === "Classes & Subjects"
-                ? <DemoClassesSubjectsWorkspace />
-                : role === "Principal" && activeModule.title === "Student Management"
-                  ? <DemoStudentManagementWorkspace />
-                : role === "Teachers" && ["My Timetable", "Homework", "Notices"].includes(activeModule.title)
-                ? <DemoTeacherWorkspace moduleTitle={activeModule.title} staffId={profile?.staffId || ""} />
-              : role === "Incharges" && ["Assigned Classes", "Student Records"].includes(activeModule.title)
-                  ? <DemoInchargeStudentWorkspace assignedStaffId={profile?.staffId || ""} />
-                  : <div className="bridge-preview-panel">
-                    <span className="bridge-preview-label">DEMO MODULE PREVIEW</span>
-                    <h2>What this section will include</h2>
-                    <ul>{activeModule.items.map((item) => <li key={item}>{item}</li>)}</ul>
-                    <p>Sample preview only. School records and actions will be enabled after secure authentication and database setup.</p>
-                  </div>}
+                ? <DemoStaffWorkspace />
+                : role === "Principal" && activeModule.title === "Classes & Subjects"
+                  ? <DemoClassesSubjectsWorkspace />
+                  : role === "Principal" && activeModule.title === "Timetable Setup"
+                    ? <DemoTimetableWorkspace mode="principal" />
+                    : role === "Principal" && activeModule.title === "Student Management"
+                      ? <DemoStudentManagementWorkspace />
+                      : role === "Teachers" && activeModule.title === "My Timetable"
+                        ? <DemoTimetableWorkspace mode="teacher" staffId={profile?.staffId || ""} />
+                        : role === "Teachers" && ["Homework", "Notices"].includes(activeModule.title)
+                          ? <DemoTeacherWorkspace moduleTitle={activeModule.title} staffId={profile?.staffId || ""} />
+                          : role === "Incharges" && ["Assigned Classes", "Student Records"].includes(activeModule.title)
+                            ? <DemoInchargeStudentWorkspace assignedStaffId={profile?.staffId || ""} />
+                            : <div className="bridge-preview-panel"><span className="bridge-preview-label">DEMO MODULE PREVIEW</span><h2>What this section will include</h2><ul>{activeModule.items.map((item) => <li key={item}>{item}</li>)}</ul><p>Sample preview only. School records and actions will be enabled after secure authentication and database setup.</p></div>}
           </section>
         )}
-
-        {quote && !activeModule && <section className="daily-quote-panel dashboard-thought">
-          <span className="quote-day">{new Intl.DateTimeFormat("en", { weekday: "long" }).format(new Date())} · TODAY'S THOUGHT</span>
-          <h3>{quote.heading}</h3>
-          <p>{quote.message}</p>
-          <blockquote>“{quote.quote}”</blockquote>
-        </section>}
-
+        {quote && !activeModule && <section className="daily-quote-panel dashboard-thought"><span className="quote-day">{new Intl.DateTimeFormat("en", { weekday: "long" }).format(new Date())} · TODAY'S THOUGHT</span><h3>{quote.heading}</h3><p>{quote.message}</p><blockquote>“{quote.quote}”</blockquote></section>}
         <p className="bridge-dashboard-demo-note">DEMO MODE · Sample interface only. No school data is loaded, saved or changed.</p>
         {!activeModule && <SocialRibbon isTeluguParent={isTeluguParent} />}
       </section>
