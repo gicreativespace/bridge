@@ -9,6 +9,7 @@ import DemoStaffWorkspace from "../roles/principal/DemoStaffWorkspace";
 import DemoClassesSubjectsWorkspace from "../roles/principal/DemoClassesSubjectsWorkspace";
 import DemoStudentManagementWorkspace from "../roles/principal/DemoStudentManagementWorkspace";
 import DemoInchargeStudentWorkspace from "../roles/incharge/DemoInchargeStudentWorkspace";
+import DemoTeacherWorkspace from "../roles/teacher/DemoTeacherWorkspace";
 import DemoClassHub from "../shared/components/DemoClassHub";
 import { readDemoCollection } from "../shared/data/demoSchoolStore";
 
@@ -112,7 +113,9 @@ export default function Dashboard({ role, onBack }) {
                 ? <DemoClassesSubjectsWorkspace />
                 : role === "Principal" && activeModule.title === "Student Management"
                   ? <DemoStudentManagementWorkspace />
-                : role === "Incharges" && ["Assigned Classes", "Student Records"].includes(activeModule.title)
+                : role === "Teachers" && ["My Timetable", "Homework", "Notices"].includes(activeModule.title)
+                ? <DemoTeacherWorkspace moduleTitle={activeModule.title} staffId={profile?.staffId || ""} />
+              : role === "Incharges" && ["Assigned Classes", "Student Records"].includes(activeModule.title)
                   ? <DemoInchargeStudentWorkspace assignedStaffId={profile?.staffId || ""} />
                   : <div className="bridge-preview-panel">
                     <span className="bridge-preview-label">DEMO MODULE PREVIEW</span>
