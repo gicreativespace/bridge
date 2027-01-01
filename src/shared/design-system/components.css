@@ -278,3 +278,9 @@
   .bridge-teacher-list-item { flex-direction:column; }
   .bridge-teacher-full { grid-column:1; }
 }
+
+
+/* Teacher-owned homework actions. */
+.bridge-teacher-homework-actions { display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+.bridge-teacher-homework-actions > small { color:var(--bridge-text-muted); font-size:10px; }
+@media(max-width:560px) { .bridge-teacher-homework-actions { width:100%; align-items:flex-start; } }
