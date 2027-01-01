@@ -1,12 +1,55 @@
 import { useMemo, useState } from "react";
 
+const ROLES = ["Teacher", "Incharge", "Office Staff"];
+const PREFIX = { Teacher: "Teacher", Incharge: "Incharge", "Office Staff": "Office" };
+const CLASSES = Array.from({ length: 10 }, (_, index) => `Class ${index + 1}`);
+const SECTIONS = ["A", "B", "C", "D"];
+const SUBJECTS = ["Telugu", "English", "Maths", "EVS", "Science", "Social Studies", "Hindi"];
+const OFFICE_RESPONSIBILITIES = ["School Office", "Admissions & Student Records", "Certificates & Documents", "Fee Records", "General Administration"];
+
 const initialStaff = [
-  { id: "Teacher01", name: "Sample Teacher", role: "Teacher", assignment: "Class 1 · Telugu", status: "Active" },
-  { id: "Incharge01", name: "Sample Incharge", role: "Incharge", assignment: "Class 1 · Section A", status: "Active" },
-  { id: "Office01", name: "Sample Office Staff", role: "Office Staff", assignment: "School Office", status: "Active" }
+  { id: "Teacher01", name: "Sample Teacher", role: "Teacher", gender: "Female", dob: "1990-08-15", assignments: [{ className: "Class 1", subjects: ["Telugu", "English"] }], responsibility: "", status: "Active" },
+  { id: "Incharge01", name: "Sample Incharge", role: "Incharge", gender: "Male", dob: "1988-05-12", assignments: [{ className: "Class 1", sections: ["A"] }], responsibility: "", status: "Active" },
+  { id: "Office01", name: "Sample Office Staff", role: "Office Staff", gender: "Female", dob: "1992-11-03", assignments: [], responsibility: "School Office", status: "Active" }
 ];
 
-const emptyForm = { id: "", name: "", role: "Teacher", assignment: "", status: "Active" };
+const emptyForm = {
+  name: "", role: "Teacher", gender: "", dob: "", assignments: [],
+  responsibility: "", status: "Active"
+};
+
+function formatDobCode(dob) {
+  if (!dob) return "";
+  const [year, month, day] = dob.split("-");
+  if (!year || !month || !day) return "";
+  return `${day}${month}${year.slice(-2)}`;
+}
+
+function getInitialPassword(dob) {
+  const code = formatDobCode(dob);
+  if (!code) return "";
+  return String(919720 - Number(code)).padStart(6, "0");
+}
+
+function nextStaffId(role, staff) {
+  const prefix = PREFIX[role];
+  const highest = staff.reduce((max, person) => {
+    if (person.role !== role) return max;
+    const match = person.id.match(new RegExp(`^${prefix}(\\d+)$`));
+    return match ? Math.max(max, Number(match[1])) : max;
+  }, 0);
+  return `${prefix}${String(highest + 1).padStart(2, "0")}`;
+}
+
+function assignmentSummary(person) {
+  if (person.role === "Teacher") {
+    return (person.assignments || []).map((item) => `${item.className}: ${(item.subjects || []).join(", ")}`).join(" · ");
+  }
+  if (person.role === "Incharge") {
+    return (person.assignments || []).map((item) => `${item.className} · Section ${(item.sections || []).join(", ")}`).join(" · ");
+  }
+  return person.responsibility || "No responsibility selected";
+}
 
 export default function DemoStaffWorkspace() {
   const [staff, setStaff] = useState(initialStaff);
@@ -17,43 +60,100 @@ export default function DemoStaffWorkspace() {
   const [showForm, setShowForm] = useState(false);
   const [message, setMessage] = useState("");
 
+  const generatedId = editingId || nextStaffId(form.role, staff);
+  const initialPassword = getInitialPassword(form.dob);
+
   const filtered = useMemo(() => staff.filter((person) => {
-    const matchesQuery = [person.id, person.name, person.role, person.assignment].join(" ").toLowerCase().includes(query.toLowerCase());
-    return matchesQuery && (roleFilter === "All" || person.role === roleFilter);
+    const searchable = [person.id, person.name, person.role, assignmentSummary(person)].join(" ").toLowerCase();
+    return searchable.includes(query.toLowerCase()) && (roleFilter === "All" || person.role === roleFilter);
   }), [staff, query, roleFilter]);
 
   function startAdd() {
-    setForm(emptyForm);
+    setForm({ ...emptyForm, role: "Teacher" });
     setEditingId("");
     setMessage("");
     setShowForm(true);
   }
 
   function startEdit(person) {
-    setForm({ ...person });
+    setForm({
+      ...emptyForm,
+      ...person,
+      assignments: (person.assignments || []).map((item) => ({ ...item, subjects: [...(item.subjects || [])], sections: [...(item.sections || [])] }))
+    });
     setEditingId(person.id);
     setMessage("");
     setShowForm(true);
   }
 
+  function updateRole(role) {
+    setForm({ ...emptyForm, role, status: form.status });
+  }
+
+  function updateAssignment(index, changes) {
+    setForm((current) => ({
+      ...current,
+      assignments: current.assignments.map((item, itemIndex) => itemIndex === index ? { ...item, ...changes } : item)
+    }));
+  }
+
+  function addAssignment() {
+    setForm((current) => ({
+      ...current,
+      assignments: [...current.assignments, current.role === "Teacher"
+        ? { className: CLASSES[0], subjects: [] }
+        : { className: CLASSES[0], sections: [] }]
+    }));
+  }
+
+  function removeAssignment(index) {
+    setForm((current) => ({ ...current, assignments: current.assignments.filter((_, itemIndex) => itemIndex !== index) }));
+  }
+
+  function toggleListValue(index, field, value) {
+    const currentValues = form.assignments[index][field] || [];
+    updateAssignment(index, { [field]: currentValues.includes(value)
+      ? currentValues.filter((item) => item !== value)
+      : [...currentValues, value] });
+  }
+
   function saveStaff(event) {
     event.preventDefault();
-    const next = { ...form, id: form.id.trim(), name: form.name.trim(), assignment: form.assignment.trim() };
-    if (!next.id || !next.name) {
-      setMessage("Staff ID and name are required.");
+    const name = form.name.trim();
+    if (!name || !form.gender || !form.dob) {
+      setMessage("Please complete the name, gender and date of birth.");
       return;
     }
-    if (staff.some((person) => person.id.toLowerCase() === next.id.toLowerCase() && person.id !== editingId)) {
-      setMessage("This Staff ID is already used. Please enter a unique ID.");
+    if (form.role !== "Office Staff" && !form.assignments.length) {
+      setMessage("Add at least one class assignment for this role.");
       return;
     }
+    if (form.role === "Teacher" && form.assignments.some((item) => !item.subjects?.length)) {
+      setMessage("Choose at least one subject for every Teacher class assignment.");
+      return;
+    }
+    if (form.role === "Incharge" && form.assignments.some((item) => !item.sections?.length)) {
+      setMessage("Choose at least one section for every Incharge class assignment.");
+      return;
+    }
+    if (form.role === "Office Staff" && !form.responsibility) {
+      setMessage("Choose an office responsibility.");
+      return;
+    }
+
+    const next = {
+      ...form,
+      id: generatedId,
+      name,
+      assignments: form.assignments.map((item) => ({ ...item, subjects: [...(item.subjects || [])], sections: [...(item.sections || [])] }))
+    };
     setStaff((current) => editingId
       ? current.map((person) => person.id === editingId ? next : person)
       : [...current, next]);
     setShowForm(false);
     setForm(emptyForm);
     setEditingId("");
-    setMessage(editingId ? "Staff details updated in this demo." : "Staff profile added in this demo.");
+    setMessage(editingId ? "Staff details updated in this demo." : `Staff profile ${generatedId} created in this demo.`);
   }
 
   function removeStaff(person) {
@@ -65,7 +165,7 @@ export default function DemoStaffWorkspace() {
   return (
     <section className="bridge-workspace">
       <div className="bridge-workspace-toolbar">
-        <div><span className="bridge-workspace-kicker">DEMO DATA</span><h2>Staff Directory</h2><p>Create and maintain staff profiles and role assignments.</p></div>
+        <div><span className="bridge-workspace-kicker">DEMO DATA</span><h2>Staff Directory</h2><p>Create and maintain Teacher, Incharge and Office Staff profiles.</p></div>
         <button className="bridge-workspace-primary" type="button" onClick={startAdd}>＋ Add Staff</button>
       </div>
 
@@ -74,10 +174,51 @@ export default function DemoStaffWorkspace() {
       {showForm && (
         <form className="bridge-workspace-form" onSubmit={saveStaff}>
           <div className="bridge-workspace-form-heading"><h3>{editingId ? "Edit Staff Profile" : "Add Staff Profile"}</h3><button type="button" className="bridge-workspace-text-button" onClick={() => { setShowForm(false); setMessage(""); }}>Cancel</button></div>
-          <label>Staff ID<input value={form.id} onChange={(event) => setForm({ ...form, id: event.target.value })} placeholder="e.g. Teacher02" disabled={Boolean(editingId)} required /></label>
-          <label>Full Name<input value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder="Enter staff name" required /></label>
-          <label>Role<select value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value })}><option>Teacher</option><option>Incharge</option><option>Office Staff</option></select></label>
-          <label>Class / Subject / Responsibility<input value={form.assignment} onChange={(event) => setForm({ ...form, assignment: event.target.value })} placeholder="e.g. Class 2 · Maths" /></label>
+
+          <label>Staff Role
+            <select value={form.role} onChange={(event) => updateRole(event.target.value)} disabled={Boolean(editingId)}>
+              {ROLES.map((role) => <option key={role}>{role}</option>)}
+            </select>
+          </label>
+          <div className="bridge-workspace-generated-id"><span>Automatically generated Staff ID</span><strong>{generatedId}</strong></div>
+
+          <label>Full Name<input value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder="Enter full name" required /></label>
+          <label>Gender<select value={form.gender} onChange={(event) => setForm({ ...form, gender: event.target.value })} required><option value="">Select gender</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+          <label>Date of Birth<input type="date" value={form.dob} onChange={(event) => setForm({ ...form, dob: event.target.value })} required /></label>
+
+          {form.role === "Teacher" && (
+            <div className="bridge-workspace-assignment-group">
+              <div className="bridge-workspace-assignment-heading"><strong>Class & Subject Assignments</strong><button type="button" className="bridge-workspace-text-button" onClick={addAssignment}>＋ Add Class</button></div>
+              {form.assignments.map((item, index) => (
+                <div className="bridge-workspace-assignment" key={index}>
+                  <div className="bridge-workspace-assignment-heading"><strong>{`Class Assignment ${index + 1}`}</strong><button type="button" className="bridge-workspace-text-button" onClick={() => removeAssignment(index)}>Remove</button></div>
+                  <label>Class<select value={item.className} onChange={(event) => updateAssignment(index, { className: event.target.value })}>{CLASSES.map((className) => <option key={className}>{className}</option>)}</select></label>
+                  <span className="bridge-workspace-field-label">Subjects for this class</span>
+                  <div className="bridge-workspace-choice-grid">{SUBJECTS.map((subject) => <label className="bridge-workspace-choice" key={subject}><input type="checkbox" checked={(item.subjects || []).includes(subject)} onChange={() => toggleListValue(index, "subjects", subject)} />{subject}</label>)}</div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {form.role === "Incharge" && (
+            <div className="bridge-workspace-assignment-group">
+              <div className="bridge-workspace-assignment-heading"><strong>Class & Section Assignments</strong><button type="button" className="bridge-workspace-text-button" onClick={addAssignment}>＋ Add Class</button></div>
+              {form.assignments.map((item, index) => (
+                <div className="bridge-workspace-assignment" key={index}>
+                  <div className="bridge-workspace-assignment-heading"><strong>{`Class Assignment ${index + 1}`}</strong><button type="button" className="bridge-workspace-text-button" onClick={() => removeAssignment(index)}>Remove</button></div>
+                  <label>Class<select value={item.className} onChange={(event) => updateAssignment(index, { className: event.target.value })}>{CLASSES.map((className) => <option key={className}>{className}</option>)}</select></label>
+                  <span className="bridge-workspace-field-label">Sections handled</span>
+                  <div className="bridge-workspace-choice-grid">{SECTIONS.map((section) => <label className="bridge-workspace-choice" key={section}><input type="checkbox" checked={(item.sections || []).includes(section)} onChange={() => toggleListValue(index, "sections", section)} />Section {section}</label>)}</div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {form.role === "Office Staff" && (
+            <label>Office Responsibility<select value={form.responsibility} onChange={(event) => setForm({ ...form, responsibility: event.target.value })}><option value="">Select responsibility</option>{OFFICE_RESPONSIBILITIES.map((item) => <option key={item}>{item}</option>)}</select></label>
+          )}
+
+          <div className="bridge-workspace-password"><span>Initial Login Password · 919720 − DDMMYY</span><strong>{initialPassword || "Enter date of birth to generate"}</strong><small>Demo preview of the agreed password formula. This is not connected to authentication.</small></div>
           <label>Status<select value={form.status} onChange={(event) => setForm({ ...form, status: event.target.value })}><option>Active</option><option>Inactive</option></select></label>
           <button className="bridge-workspace-primary" type="submit">{editingId ? "Save Changes" : "Create Staff Profile"}</button>
         </form>
@@ -85,7 +226,7 @@ export default function DemoStaffWorkspace() {
 
       <div className="bridge-workspace-filters">
         <input aria-label="Search staff" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name, ID or assignment…" />
-        <select aria-label="Filter by role" value={roleFilter} onChange={(event) => setRoleFilter(event.target.value)}><option>All</option><option>Teacher</option><option>Incharge</option><option>Office Staff</option></select>
+        <select aria-label="Filter by role" value={roleFilter} onChange={(event) => setRoleFilter(event.target.value)}><option>All</option>{ROLES.map((role) => <option key={role}>{role}</option>)}</select>
       </div>
 
       <div className="bridge-workspace-summary"><strong>{filtered.length}</strong> staff profiles <span>·</span> {staff.filter((person) => person.status === "Active").length} active</div>
@@ -93,12 +234,12 @@ export default function DemoStaffWorkspace() {
         {filtered.length ? filtered.map((person) => (
           <article className="bridge-staff-row" key={person.id}>
             <div className="bridge-staff-avatar" aria-hidden="true">{person.name.charAt(0).toUpperCase()}</div>
-            <div className="bridge-staff-info"><strong>{person.name}</strong><span>{person.id} · {person.role}</span><small>{person.assignment || "No assignment added"} · {person.status}</small></div>
+            <div className="bridge-staff-info"><strong>{person.name}</strong><span>{person.id} · {person.role}</span><small>{assignmentSummary(person)} · {person.status}</small></div>
             <div className="bridge-staff-actions"><button type="button" onClick={() => startEdit(person)}>Edit</button><button type="button" className="danger" onClick={() => removeStaff(person)}>Delete</button></div>
           </article>
         )) : <div className="bridge-workspace-empty">No staff profiles match your search.</div>}
       </div>
-      <p className="bridge-workspace-footnote">Demo only: changes stay in this page session and are not saved to a database.</p>
+      <p className="bridge-workspace-footnote">Demo only: changes stay in this page session and are not saved to a database. Real login and secure verification will be added after the role workflows are complete.</p>
     </section>
   );
 }
