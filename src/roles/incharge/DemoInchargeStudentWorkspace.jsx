@@ -124,7 +124,7 @@ function parseWorkbook(workbook) {
   return { imported, errors };
 }
 
-export default function DemoInchargeStudentWorkspace() {
+export default function DemoInchargeStudentWorkspace({ assignedStaffId = "" }) {
   const [students, setStudents] = useState(() => readDemoCollection("students", readStored(STORAGE_KEY, [])));
   const [classes, setClasses] = useState(() => readDemoCollection("inchargeClasses", readStored(CLASS_STORAGE_KEY, [])));
   const [history, setHistory] = useState(() => readStored(HISTORY_STORAGE_KEY, []));
@@ -138,15 +138,21 @@ export default function DemoInchargeStudentWorkspace() {
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState(null);
   const [editing, setEditing] = useState(null);
+  const assignedProfile = readDemoCollection("staff", []).find((person) => person.id === assignedStaffId && person.role === "Incharge" && person.status === "Active");
+  const assignedScopes = assignedProfile?.assignments || [];
+  const isScoped = Boolean(assignedStaffId && assignedProfile);
+  const scopeAllows = (student) => !isScoped || assignedScopes.some((item) => item.className === student.className && (item.sections || []).includes(student.section));
+  const scopedClasses = isScoped ? classes.filter((item) => assignedScopes.some((assignment) => assignment.className === item.name)) : classes;
+
 
   useEffect(() => { writeDemoCollection("students", students); }, [students]);
   useEffect(() => { writeDemoCollection("inchargeClasses", classes); }, [classes]);
   useEffect(() => { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(history)); }, [history]);
 
-  const visibleStudents = useMemo(() => students.filter((student) => {
+  const visibleStudents = useMemo(() => students.filter((student) => scopeAllows(student)).filter((student) => {
     const text = [student.id, student.studentName, student.parentName, student.className, student.section, student.rollNumber].join(" ").toLowerCase();
     return text.includes(search.toLowerCase()) && (statusFilter === "All" || student.status === statusFilter);
-  }), [students, search, statusFilter]);
+  }), [students, search, statusFilter, assignedStaffId, assignedScopes]);
 
   function toggleSection(section) {
     setSections((current) => current.includes(section) ? current.filter((item) => item !== section) : [...current, section]);
@@ -269,7 +275,7 @@ export default function DemoInchargeStudentWorkspace() {
       </div>
       {message && <p className="bridge-workspace-message" role="status">{message}</p>}
 
-      <div className="bridge-workspace-form bridge-incharge-class-form">
+      {!isScoped && <div className="bridge-workspace-form bridge-incharge-class-form">
         <div className="bridge-workspace-form-heading"><h3>Class Setup</h3></div>
         <label>Class<select value={selectedClass} onChange={(event) => { setSelectedClass(event.target.value); setSections(classes.find((item) => item.name === event.target.value)?.sections || []); }}>{CLASS_NAMES.map((name) => <option key={name}>{name}</option>)}</select></label>
         <div className="bridge-workspace-assignment-group">
@@ -281,14 +287,18 @@ export default function DemoInchargeStudentWorkspace() {
         <p className="bridge-workspace-footnote">Section names are flexible and optional. Student rows may leave Section blank.</p>
       </div>
 
-      <div className="bridge-incharge-upload">
+      </div>}
+
+      {!isScoped && <div className="bridge-incharge-upload">
         <div><strong>Upload Class-wise Student Excel</strong><p>One workbook · Sheets named Class 1 to Class 10 · Same columns in every sheet.</p></div>
         <label className="bridge-workspace-primary bridge-incharge-upload-button">{busy ? "Reading workbook…" : "Choose Excel File"}<input type="file" accept=".xlsx,.xls" onChange={handleFile} disabled={busy} /></label>
         {fileName && <small>Selected: {fileName}</small>}
         <small>Required columns: Roll No, Student Name, Gender, Parent Name, Relation, DOB of Kid. Section is optional.</small>
       </div>
 
-      {preview && <div className="bridge-workspace-import-preview">
+      </div>}
+
+      {!isScoped && preview && <div className="bridge-workspace-import-preview">
         <div className="bridge-workspace-form-heading"><h3>Review Import · {preview.source}</h3><button type="button" className="bridge-workspace-text-button" onClick={() => setPreview(null)}>Cancel</button></div>
         <p>{preview.items.length} valid row(s) ready. Existing Student IDs need a decision. Invalid rows will not be imported.</p>
         {preview.items.some((item) => item.duplicate) && <div className="bridge-incharge-duplicate-tools"><strong>Duplicate handling</strong><button type="button" onClick={() => setAllDuplicateDecisions("update")}>Update all duplicates</button><button type="button" onClick={() => setAllDuplicateDecisions("skip")}>Skip all duplicates</button></div>}
@@ -312,8 +322,10 @@ export default function DemoInchargeStudentWorkspace() {
         <input aria-label="Search students" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search Student ID, name, parent or class…" />
         <select aria-label="Filter student status" value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}><option>All</option><option>Active</option><option>Inactive</option></select>
       </div>
-      <div className="bridge-workspace-summary"><strong>{classes.length}</strong> class setups <span>·</span> <strong>{students.length}</strong> student records</div>
-      {classes.length > 0 && <div className="bridge-incharge-class-chips">{classes.map((item) => <span key={item.name}>{item.name} · {item.sections?.length ? item.sections.join(", ") : "Section not set"}</span>)}</div>}
+      <div className="bridge-workspace-summary"><strong>{scopedClasses.length}</strong> assigned classes <span>·</span> <strong>{visibleStudents.length}</strong> visible student records</div>
+      {scopedClasses.length > 0 && <div className="bridge-incharge-class-chips">{scopedClasses.map((item) => { const assignment = assignedScopes.find((entry) => entry.className === item.name); return <span key={item.name}>{item.name} · {isScoped ? (assignment?.sections || []).join(", ") : (item.sections?.length ? item.sections.join(", ") : "Section not set")}</span>; })}</div>}
+      {isScoped && <p className="bridge-workspace-footnote">Showing only classes and sections assigned to {assignedProfile.name} ({assignedProfile.id}). Class setup and bulk Excel import are managed outside this scoped view.</p>}
+      {assignedStaffId && !assignedProfile && <p className="bridge-workspace-message" role="alert">This Incharge ID is not active or could not be found. Please return to login and select a valid ID.</p>}}
       <div className="bridge-staff-list">
         {visibleStudents.length ? visibleStudents.map((student) => <article className="bridge-staff-row" key={student.id}>
           <div className="bridge-staff-avatar" aria-hidden="true">{student.rollNumber}</div>
