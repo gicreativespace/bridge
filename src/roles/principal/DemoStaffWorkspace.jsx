@@ -1,9 +1,16 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CLASS_NAMES, getSubjectsForClass } from "../../data/classSubjectCatalog";
 
 const ROLES = ["Teacher", "Incharge", "Office Staff"];
 const PREFIX = { Teacher: "Teacher", Incharge: "Incharge", "Office Staff": "Office" };
 const CLASSES = CLASS_NAMES;
+const STAFF_STORAGE_KEY = "bridge-demo-staff-v1";
+const COUNTER_STORAGE_KEY = "bridge-demo-staff-id-counters-v1";
+
+function readStored(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; }
+  catch { return fallback; }
+}
 const SECTIONS = ["A", "B", "C", "D"];
 const OFFICE_RESPONSIBILITIES = ["School Office", "Admissions & Student Records", "Certificates & Documents", "Fee Records", "General Administration"];
 
@@ -31,7 +38,7 @@ function getInitialPassword(dob) {
   return String(919720 - Number(code)).padStart(6, "0");
 }
 
-function getInitialIdCounters(staff) {
+function getInitialIdCounters(staff, saved = {}) {
   return Object.fromEntries(ROLES.map((role) => {
     const prefix = PREFIX[role];
     const highest = staff.reduce((max, person) => {
@@ -39,7 +46,7 @@ function getInitialIdCounters(staff) {
       const suffix = person.id.startsWith(prefix) ? Number(person.id.slice(prefix.length)) : 0;
       return Number.isFinite(suffix) ? Math.max(max, suffix) : max;
     }, 0);
-    return [role, highest + 1];
+    return [role, Math.max(highest + 1, Number(saved?.[role]) || 1)];
   }));
 }
 function assignmentSummary(person) {
@@ -53,8 +60,11 @@ function assignmentSummary(person) {
 }
 
 export default function DemoStaffWorkspace() {
-  const [staff, setStaff] = useState(initialStaff);
-  const [idCounters, setIdCounters] = useState(() => getInitialIdCounters(initialStaff));
+  const [staff, setStaff] = useState(() => readStored(STAFF_STORAGE_KEY, initialStaff));
+  const [idCounters, setIdCounters] = useState(() => getInitialIdCounters(readStored(STAFF_STORAGE_KEY, initialStaff), readStored(COUNTER_STORAGE_KEY, {})));
+
+  useEffect(() => { localStorage.setItem(STAFF_STORAGE_KEY, JSON.stringify(staff)); }, [staff]);
+  useEffect(() => { localStorage.setItem(COUNTER_STORAGE_KEY, JSON.stringify(idCounters)); }, [idCounters]);
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState("");
   const [query, setQuery] = useState("");
@@ -100,12 +110,16 @@ export default function DemoStaffWorkspace() {
   }
 
   function addAssignment() {
+    const assigned = new Set(form.assignments.map((item) => item.className));
+    const nextClass = CLASSES.find((className) => !assigned.has(className));
+    if (!nextClass) { setMessage("All available classes are already assigned to this staff profile."); return; }
     setForm((current) => ({
       ...current,
       assignments: [...current.assignments, current.role === "Teacher"
-        ? { className: CLASSES[0], subjects: [] }
-        : { className: CLASSES[0], sections: [] }]
+        ? { className: nextClass, subjects: [] }
+        : { className: nextClass, sections: [] }]
     }));
+    setMessage("");
   }
 
   function removeAssignment(index) {
@@ -152,6 +166,7 @@ export default function DemoStaffWorkspace() {
     setStaff((current) => editingId
       ? current.map((person) => person.id === editingId ? next : person)
       : [...current, next]);
+    if (!editingId) setIdCounters((current) => ({ ...current, [form.role]: (current[form.role] || 1) + 1 }));
     setShowForm(false);
     setForm(emptyForm);
     setEditingId("");
@@ -194,7 +209,7 @@ export default function DemoStaffWorkspace() {
               {form.assignments.map((item, index) => (
                 <div className="bridge-workspace-assignment" key={index}>
                   <div className="bridge-workspace-assignment-heading"><strong>{`Class Assignment ${index + 1}`}</strong><button type="button" className="bridge-workspace-text-button" onClick={() => removeAssignment(index)}>Remove</button></div>
-                  <label>Class<select value={item.className} onChange={(event) => updateAssignment(index, { className: event.target.value, subjects: [] })}>{CLASSES.map((className) => <option key={className}>{className}</option>)}</select></label>
+                  <label>Class<select value={item.className} onChange={(event) => updateAssignment(index, { className: event.target.value, subjects: [] })}>{CLASSES.filter((className) => className === item.className || !form.assignments.some((other, otherIndex) => otherIndex !== index && other.className === className)).map((className) => <option key={className}>{className}</option>)}</select></label>
                   <span className="bridge-workspace-field-label">Subjects for this class</span>
                   <div className="bridge-workspace-choice-grid">{getSubjectsForClass(item.className).map((subject) => <label className="bridge-workspace-choice" key={subject}><input type="checkbox" checked={(item.subjects || []).includes(subject)} onChange={() => toggleListValue(index, "subjects", subject)} />{subject}</label>)}</div>
                 </div>
@@ -241,7 +256,7 @@ export default function DemoStaffWorkspace() {
           </article>
         )) : <div className="bridge-workspace-empty">No staff profiles match your search.</div>}
       </div>
-      <p className="bridge-workspace-footnote">Demo only: changes stay in this page session and are not saved to a database. Real login and secure verification will be added after the role workflows are complete.</p>
+      <p className="bridge-workspace-footnote">Demo only: staff profiles and assignments are saved in this browser on this device, not in a database. The same demo assignments are shared with the Teacher Classes view. Secure login and server-enforced permissions will be added after role workflows are complete.</p>
     </section>
   );
 }
