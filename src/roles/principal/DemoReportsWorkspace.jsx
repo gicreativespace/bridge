@@ -61,7 +61,7 @@ export default function DemoReportsWorkspace() {
     const classRecords = monthlyRecords.filter((record) => record.className === name);
     const counts = countStatuses(classRecords);
     return { name, students: classStudents.length, sections: sections.length, submissions: classRecords.length, ...counts };
-  }), [classNames.join("|"), activeStudents.length, monthlyRecords.length]);
+  }), [classNames.join("|"), activeStudents.length, monthlyRecords.length, month]);
 
   const reportRows = classRows.map((row) => [
     row.name, row.sections, row.students, row.submissions, row.total, row.present, row.absent, row.halfDay, row.permission
