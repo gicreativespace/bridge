@@ -31,16 +31,17 @@ function getInitialPassword(dob) {
   return String(919720 - Number(code)).padStart(6, "0");
 }
 
-function nextStaffId(role, staff) {
-  const prefix = PREFIX[role];
-  const highest = staff.reduce((max, person) => {
-    if (person.role !== role) return max;
-    const match = person.id.match(new RegExp(`^${prefix}(\\d+)$`));
-    return match ? Math.max(max, Number(match[1])) : max;
-  }, 0);
-  return `${prefix}${String(highest + 1).padStart(2, "0")}`;
+function getInitialIdCounters(staff) {
+  return Object.fromEntries(ROLES.map((role) => {
+    const prefix = PREFIX[role];
+    const highest = staff.reduce((max, person) => {
+      if (person.role !== role) return max;
+      const match = person.id.match(new RegExp(`^${prefix}(\\\\d+)$`));
+      return match ? Math.max(max, Number(match[1])) : max;
+    }, 0);
+    return [role, highest + 1];
+  }));
 }
-
 function assignmentSummary(person) {
   if (person.role === "Teacher") {
     return (person.assignments || []).map((item) => `${item.className}: ${(item.subjects || []).join(", ")}`).join(" · ");
@@ -53,6 +54,7 @@ function assignmentSummary(person) {
 
 export default function DemoStaffWorkspace() {
   const [staff, setStaff] = useState(initialStaff);
+  const [idCounters, setIdCounters] = useState(() => getInitialIdCounters(initialStaff));
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState("");
   const [query, setQuery] = useState("");
