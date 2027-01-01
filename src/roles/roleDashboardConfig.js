@@ -1,18 +1,19 @@
 const roleDashboardConfig = {
   Principal: {
-    subtitle: "School leadership and administration",
+    subtitle: "A clear overview of school operations, people and academic activity",
     overview: [
-      ["🏫", "School Overview", "A central view of school operations"],
-      ["👥", "People & Roles", "Manage staff responsibilities and access"],
-      ["📊", "Reports", "Review school-wide information"]
+      ["🏫", "School Overview", "Daily school operations and key information"],
+      ["👥", "Staff & Roles", "People, responsibilities and access"],
+      ["🎓", "Students", "Admissions, class lists and student records"]
     ],
     modules: [
-      ["🏫", "School Overview", "School profile, daily activity and key updates", ["School profile and academic year", "Daily school summary", "Important pending updates"], { count: 2, tone: "new", label: "new updates" }],
-      ["👥", "Staff & Roles", "Staff directory, role access and responsibilities", ["Create and update staff profiles", "Assign teacher and incharge roles", "Review staff access"], { count: 1, tone: "urgent", label: "pending items" }],
-      ["📚", "Classes & Subjects", "Class structure, sections and subject setup", ["Create classes and sections", "Assign class incharges", "Map subjects and teachers"]],
-      ["📊", "Reports & Insights", "Attendance, academics and school summaries", ["Attendance summaries", "Academic progress overview", "School reports"]],
-      ["📢", "Notices & Circulars", "School-wide announcements and communication", ["Create school notices", "Share circulars", "Review published notices"], { count: 3, tone: "new", label: "new notices" }],
-      ["⚙️", "School Settings", "School configuration and preferences", ["School information", "Academic year settings", "App preferences"]]
+      ["🏫", "School Overview", "A quick view of the school's daily operations", ["Review the school profile and academic year", "See important school updates", "Track pending administrative tasks"], { count: 2, tone: "new", label: "new updates" }],
+      ["👥", "Staff & Roles", "Create staff profiles and organise responsibilities", ["Add and update teacher, incharge and office staff profiles", "Assign staff IDs and role access", "Assign teachers to classes and subjects", "Review staff responsibilities"], { count: 1, tone: "urgent", label: "pending items" }],
+      ["📚", "Classes & Subjects", "Set up classes, sections and subject allocations", ["Create classes and sections", "Assign an incharge to each class or section", "Set up subjects for each class", "Assign subject teachers and review allocations"]],
+      ["🎓", "Student Management", "Manage admissions and student information", ["Register new student admissions", "Create student IDs using the school ID format", "Assign class, section and roll number", "View and update student profiles", "Maintain parent and guardian contact details"]],
+      ["📊", "Reports & Insights", "Understand attendance and academic progress", ["Review class-wise attendance summaries", "View student and class progress", "Review staff and school activity summaries", "Prepare school reports"]],
+      ["📢", "Notices & Circulars", "Share important information with the school community", ["Create notices for the whole school or selected classes", "Publish circulars and important dates", "Review and manage published announcements"], { count: 3, tone: "new", label: "new notices" }],
+      ["⚙️", "School Settings", "Manage school identity and academic preferences", ["Update school profile and contact information", "Set academic year and school calendar", "Review app preferences and school configuration"]]
     ]
   },
   Teachers: {
