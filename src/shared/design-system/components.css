@@ -284,3 +284,10 @@
 .bridge-teacher-homework-actions { display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
 .bridge-teacher-homework-actions > small { color:var(--bridge-text-muted); font-size:10px; }
 @media(max-width:560px) { .bridge-teacher-homework-actions { width:100%; align-items:flex-start; } }
+
+
+/* Principal notices and circulars workspace. */
+.bridge-notice-full { grid-column:1/-1; }
+.bridge-workspace-form textarea { width:100%; min-height:100px; padding:10px 11px; border:1px solid var(--bridge-border); border-radius:10px; background:var(--bridge-surface); color:var(--bridge-text); font:inherit; font-size:13px; resize:vertical; }
+.bridge-notice-published-tag { align-self:flex-start; padding:5px 8px; border-radius:999px; background:var(--bridge-surface-soft); color:var(--bridge-primary-strong) !important; font-size:10px !important; font-weight:800; }
+@media(max-width:560px) { .bridge-notice-full { grid-column:1; } }
