@@ -149,3 +149,28 @@
   .bridge-workspace-generated-id,.bridge-workspace-password { grid-column:1/-1; }
   .bridge-workspace-assignment-heading { align-items:flex-start; }
 }
+
+
+/* Incharge class setup and Excel import workspace */
+.bridge-workspace-secondary {
+  min-height:42px; padding:9px 13px; border:1px solid var(--bridge-border); border-radius:11px;
+  background:var(--bridge-surface); color:var(--bridge-primary-strong); font:inherit; font-size:12px; font-weight:800; cursor:pointer;
+}
+.bridge-incharge-class-form { margin-top:2px; }
+.bridge-incharge-upload {
+  display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:16px;
+  border:1px dashed var(--bridge-primary); border-radius:15px; background:var(--bridge-surface-soft);
+}
+.bridge-incharge-upload > div strong { color:var(--bridge-text); font-size:14px; }
+.bridge-incharge-upload p { margin:4px 0 0; color:var(--bridge-text-muted); font-size:12px; line-height:1.45; }
+.bridge-incharge-upload small { color:var(--bridge-text-muted); font-size:11px; line-height:1.45; }
+.bridge-incharge-upload-button { display:inline-flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+.bridge-incharge-upload-button input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.bridge-workspace-import-errors { padding:13px; border:1px solid #e6c6a4; border-radius:12px; background:#fff8ef; color:#754a20; font-size:12px; }
+.bridge-workspace-import-errors ul { display:grid; gap:5px; margin:8px 0 0; padding-left:20px; }
+.bridge-incharge-class-chips { display:flex; flex-wrap:wrap; gap:7px; }
+.bridge-incharge-class-chips span { padding:7px 10px; border:1px solid var(--bridge-border); border-radius:9px; background:var(--bridge-surface-soft); color:var(--bridge-text-muted); font-size:11px; font-weight:700; }
+@media(max-width:560px) {
+  .bridge-workspace-secondary { width:100%; }
+  .bridge-incharge-upload { padding:13px; }
+}
