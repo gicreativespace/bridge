@@ -9,6 +9,7 @@ import DemoStaffWorkspace from "../roles/principal/DemoStaffWorkspace";
 import DemoClassesSubjectsWorkspace from "../roles/principal/DemoClassesSubjectsWorkspace";
 import DemoInchargeStudentWorkspace from "../roles/incharge/DemoInchargeStudentWorkspace";
 import DemoClassHub from "../shared/components/DemoClassHub";
+import { readDemoCollection } from "../shared/data/demoSchoolStore";
 
 const roleKeys = { Principal:"principal", Teachers:"teachers", Incharges:"incharges", "Office Staff":"officeStaff", Parents:"parents" };
 const profileKey = (role) => `bridge-profile-${role.toLowerCase().replace(/[^a-z]+/g, "-")}`;
@@ -36,6 +37,7 @@ export default function Dashboard({ role, onBack }) {
   const today = new Intl.DateTimeFormat("en-IN", { weekday:"long", day:"numeric", month:"long", year:"numeric" }).format(new Date());
   const dashboard = roleDashboardConfig[role] || { subtitle:"School workspace", overview:[], modules:[] };
   const modules = [["🏫", "Classes", "Explore class details based on your role", ["View available classes", "Open sections and subjects", "See permitted class information"]], ...dashboard.modules];
+  const inchargeStaff = role === "Incharges" ? readDemoCollection("staff", []).find((person) => person.id === profile?.staffId && person.role === "Incharge" && person.status === "Active") : null;
 
   return (
     <main className="welcome-wrap dashboard-wrap">
@@ -60,6 +62,7 @@ export default function Dashboard({ role, onBack }) {
             </div>
           </div>
           <p className="bridge-dashboard-message">{welcomeMessages[role] || "Together, let us make every school day meaningful."}</p>
+          {role === "Incharges" && <div className="bridge-dashboard-staff-id">Staff ID · <strong>{inchargeStaff?.id || "Not linked"}</strong>{!inchargeStaff && <span> · Return to login and select an active Incharge ID.</span>}</div>}
         </section>
 
         {!activeModule ? (
@@ -101,13 +104,13 @@ export default function Dashboard({ role, onBack }) {
             <button className="bridge-dashboard-back" type="button" onClick={() => setActiveModule(null)}>← Back to Dashboard</button>
             <PageHeading eyebrow={roleLabel.toUpperCase()} title={activeModule.title} description={activeModule.description} />
             {activeModule.title === "Classes"
-              ? <DemoClassHub role={role} profileName={profile?.name || ""} />
+              ? <DemoClassHub role={role} profileName={profile?.name || ""} staffId={profile?.staffId || ""} />
               : role === "Principal" && activeModule.title === "Staff & Roles"
               ? <DemoStaffWorkspace />
               : role === "Principal" && activeModule.title === "Classes & Subjects"
                 ? <DemoClassesSubjectsWorkspace />
                 : role === "Incharges" && ["Assigned Classes", "Student Records"].includes(activeModule.title)
-                  ? <DemoInchargeStudentWorkspace />
+                  ? <DemoInchargeStudentWorkspace assignedStaffId={profile?.staffId || ""} />
                   : <div className="bridge-preview-panel">
                     <span className="bridge-preview-label">DEMO MODULE PREVIEW</span>
                     <h2>What this section will include</h2>
