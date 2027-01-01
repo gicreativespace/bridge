@@ -1,20 +1,11 @@
 import { useMemo, useState } from "react";
 import { CLASS_NAMES, getSubjectsForClass } from "../../data/classSubjectCatalog";
-
-const STUDENT_KEY = "bridge-demo-incharge-students-v2";
-const INCHARGE_CLASS_KEY = "bridge-demo-incharge-classes-v2";
-const PRINCIPAL_CLASS_KEY = "bridge-demo-principal-classes-v1";
-const STAFF_KEY = "bridge-demo-staff-v1";
-
-function read(key, fallback) {
-  try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; }
-  catch { return fallback; }
-}
+import { readDemoCollection } from "../data/demoSchoolStore";
 
 function makeClassRows(role) {
-  const students = read(STUDENT_KEY, []);
-  const inchargeSetup = read(INCHARGE_CLASS_KEY, []);
-  const principalSetup = read(PRINCIPAL_CLASS_KEY, []);
+  const students = readDemoCollection("students", []);
+  const inchargeSetup = readDemoCollection("inchargeClasses", []);
+  const principalSetup = readDemoCollection("principalClasses", []);
   const setup = role === "Principal" ? principalSetup : inchargeSetup;
   const names = role === "Principal" ? CLASS_NAMES : [...new Set([
     ...inchargeSetup.map((item) => item.name),
@@ -56,7 +47,7 @@ export default function DemoClassHub({ role, profileName = "" }) {
 
   if (isTeacher) {
     const normaliseName = (value) => String(value || "").trim().toLocaleLowerCase();
-    const teacherProfiles = read(STAFF_KEY, []).filter((person) =>
+    const teacherProfiles = readDemoCollection("staff", []).filter((person) =>
       person.role === "Teacher" && person.status === "Active" &&
       normaliseName(person.name) === normaliseName(profileName)
     );
