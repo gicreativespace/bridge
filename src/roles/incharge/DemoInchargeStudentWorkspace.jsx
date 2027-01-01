@@ -128,7 +128,7 @@ export default function DemoInchargeStudentWorkspace() {
   const [classes, setClasses] = useState(() => readStored(CLASS_STORAGE_KEY, []));
   const [history, setHistory] = useState(() => readStored(HISTORY_STORAGE_KEY, []));
   const [selectedClass, setSelectedClass] = useState(CLASS_NAMES[0]);
-  const [sections, setSections] = useState([]);
+  const [sections, setSections] = useState(() => readStored(CLASS_STORAGE_KEY, []).find((item) => item.name === CLASS_NAMES[0])?.sections || []);
   const [newSection, setNewSection] = useState("");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
@@ -321,7 +321,7 @@ export default function DemoInchargeStudentWorkspace() {
         </article>) : <div className="bridge-workspace-empty">No student records match this view.</div>}
       </div>
       {history.length > 0 && <div className="bridge-incharge-history"><h3>Recent Import History</h3>{history.map((item) => <div key={item.id}><strong>{item.fileName}</strong><span>{new Date(item.date).toLocaleString("en-IN")} · {item.added} added · {item.updated} updated · {item.skipped} skipped · {item.errors} issue(s)</span></div>)}</div>}
-      <p className="bridge-workspace-footnote">Demo only: records are stored in this browser on this device using local storage, not in a school database. Clearing browser data will remove them. Student IDs use 2026 + class number + two-digit roll number. Parent authentication and class-level permissions will be connected after the demo workflows are finalised.</p>
+      <p className="bridge-workspace-footnote">Demo only: use fictional/sample records, not real student personal information. Records are stored in this browser on this device using local storage, not in a school database. Clearing browser data will remove them. Student IDs use 2026 + class number + two-digit roll number. Parent authentication and class-level permissions will be connected after the demo workflows are finalised.</p>
     </section>
   );
 }
