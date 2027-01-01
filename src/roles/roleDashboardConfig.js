@@ -13,6 +13,7 @@ const roleDashboardConfig = {
       ["🗓️", "Timetable Setup", "Create teacher-wise weekly period schedules", ["Assign day, period and timings", "Select an active teacher and their assigned class and subject", "Publish a timetable for teachers"]],
       ["🎓", "Student Management", "Manage admissions and student information", ["Register new student admissions", "Create student IDs using the school ID format", "Assign class, section and roll number", "View and update student profiles", "Maintain parent and guardian details"]],
       ["📊", "Reports & Insights", "Understand attendance and academic progress", ["Review class-wise attendance summaries", "View student and class progress", "Review staff and school activity summaries", "Prepare school reports"]],
+      ["📝", "Attendance Overview", "Review submitted school attendance and correction requests", ["View school-wide attendance totals", "Inspect class and section summaries", "Review attendance correction requests"]],
       ["📢", "Notices & Circulars", "Share important information with the school community", ["Create notices for the whole school or selected classes", "Publish circulars and important dates", "Review and manage published announcements"], { count: 3, tone: "new", label: "new notices" }],
       ["⚙️", "School Settings", "Manage school identity and academic preferences", ["Update school profile and contact information", "Set academic year and school calendar", "Review app preferences and school configuration"]]
     ]
