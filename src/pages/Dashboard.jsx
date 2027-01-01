@@ -108,7 +108,7 @@ export default function Dashboard({ role, onBack }) {
           </section>
         )}
         {quote && !activeModule && <section className="daily-quote-panel dashboard-thought"><span className="quote-day">{new Intl.DateTimeFormat("en", { weekday: "long" }).format(new Date())} · TODAY'S THOUGHT</span><h3>{quote.heading}</h3><p>{quote.message}</p><blockquote>“{quote.quote}”</blockquote></section>}
-        <p className="bridge-dashboard-demo-note">DEMO MODE · Sample interface only. No school data is loaded, saved or changed.</p>
+        <p className="bridge-dashboard-demo-note">DEMO MODE · Sample records are stored locally in this browser only. No cloud database is connected.</p>
         {!activeModule && <SocialRibbon isTeluguParent={isTeluguParent} />}
       </section>
     </main>
