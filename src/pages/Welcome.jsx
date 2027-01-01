@@ -82,7 +82,9 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
   const [hasAttemptedLogin, setHasAttemptedLogin] = useState(false);
   const [loginError, setLoginError] = useState("");
   const [selectedStaffId, setSelectedStaffId] = useState("");
-  const inchargeProfiles = selectedRole === "Incharges" ? readDemoCollection("staff", []).filter((person) => person.role === "Incharge" && person.status === "Active") : [];
+  const staffProfiles = ["Incharges", "Teachers"].includes(selectedRole)
+    ? readDemoCollection("staff", []).filter((person) => person.role === (selectedRole === "Incharges" ? "Incharge" : "Teacher") && person.status === "Active")
+    : [];
   const quote = useMemo(() => selectedRole ? getRoleQuote(roleKeys[selectedRole]) : null, [selectedRole]);
   const isTeluguParent = selectedRole === "Parents" && parentLanguage === "తెలుగు";
   const tr = (english, telugu) => isTeluguParent ? telugu : english;
@@ -165,8 +167,8 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
           <p className="respectful-login">{tr("Welcome", "స్వాగతం")} {profile?.name || ""}</p>
           <h2>{selectedRole === "Parents" ? tr("Parents Login", "తల్లిదండ్రుల ప్రవేశం") : `${selectedRole} Login`}</h2>
           <p className="flow-intro">{tr("Login is temporarily bypassed so you can preview the dashboard. No account or database is used.", "డాష్‌బోర్డ్‌ను పరీక్షించడానికి తాత్కాలికంగా లాగిన్‌ను దాటవేస్తున్నాం. ఖాతా లేదా డేటాబేస్ ఉపయోగించబడదు.")}</p>
-          {selectedRole === "Incharges" && <label className="field-label" htmlFor="incharge-staff-id">Select your Staff ID<select id="incharge-staff-id" className="bridge-input" value={selectedStaffId} onChange={(event) => setSelectedStaffId(event.target.value)} required><option value="">Choose Incharge ID</option>{inchargeProfiles.map((person) => <option key={person.id} value={person.id}>{person.id} · {person.name}</option>)}</select>{inchargeProfiles.length === 0 && <small className="form-error">No active Incharge profiles found. Ask the Principal to create an Incharge profile first.</small>}</label>}
-          <button className="primary-button" type="button" disabled={selectedRole === "Incharges" && (!selectedStaffId || !inchargeProfiles.some((person) => person.id === selectedStaffId))} onClick={() => { if (selectedRole === "Incharges") { const next = { ...(profile || {}), staffId: selectedStaffId }; localStorage.setItem(profileKey(selectedRole), JSON.stringify(next)); setProfile(next); } onDemoLogin(selectedRole); }}>{tr("Login", "ప్రవేశించండి")} <span aria-hidden="true">→</span></button>
+          {["Incharges", "Teachers"].includes(selectedRole) && <label className="field-label" htmlFor="staff-id-select">Select your Staff ID<select id="staff-id-select" className="bridge-input" value={selectedStaffId} onChange={(event) => setSelectedStaffId(event.target.value)} required><option value="">Choose Staff ID</option>{staffProfiles.map((person) => <option key={person.id} value={person.id}>{person.id} · {person.name}</option>)}</select>{staffProfiles.length === 0 && <small className="form-error">No active {selectedRole === "Teachers" ? "Teacher" : "Incharge"} profiles found. Ask the Principal to create a staff profile first.</small>}</label>}
+          <button className="primary-button" type="button" disabled={["Incharges", "Teachers"].includes(selectedRole) && (!selectedStaffId || !staffProfiles.some((person) => person.id === selectedStaffId))} onClick={() => { if (["Incharges", "Teachers"].includes(selectedRole)) { const next = { ...(profile || {}), staffId: selectedStaffId }; localStorage.setItem(profileKey(selectedRole), JSON.stringify(next)); setProfile(next); } onDemoLogin(selectedRole); }}>{tr("Login", "ప్రవేశించండి")} <span aria-hidden="true">→</span></button>
           <p className="login-setup-note">Demo mode only · Authentication and Firestore are not connected.</p>
           <button className="text-button" type="button" onClick={() => setStage("daily-welcome")}>← {tr("Back to Welcome", "స్వాగత పేజీకి తిరిగి వెళ్లండి")}</button>
           <button className="text-button" type="button" onClick={onSwitchRole}>Switch Role</button>
