@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { readDemoCollection } from "../../shared/data/demoSchoolStore";
 
 const HOMEWORK_KEY = "bridge-demo-teacher-homework-v1";
-const NOTICES_KEY = "bridge-demo-school-notices-v1";
 
 function readList(key, fallback = []) {
   try {
@@ -27,7 +26,7 @@ export default function DemoTeacherWorkspace({ moduleTitle, staffId }) {
   const teacher = staff.find((person) => person.id === staffId && person.role === "Teacher" && person.status === "Active");
   const assignments = teacher?.assignments || [];
   const [homework, setHomework] = useState(() => readList(HOMEWORK_KEY));
-  const [notices] = useState(() => readList(NOTICES_KEY));
+  const [notices] = useState(() => readDemoCollection("notices", []));
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState("");
   const [message, setMessage] = useState("");
@@ -36,6 +35,7 @@ export default function DemoTeacherWorkspace({ moduleTitle, staffId }) {
   const selectedAssignment = assignments.find((item) => item.className === form.className);
   const subjects = selectedAssignment?.subjects || [];
   const visibleHomework = homework.filter((item) => assignments.some((assignment) => assignment.className === item.className && (assignment.subjects || []).includes(item.subject)));
+  const visibleNotices = notices.filter((notice) => notice.status === "Published" && ["All School", "Teachers"].includes(notice.audience)).sort((a, b) => (b.publishDate || "").localeCompare(a.publishDate || ""));
 
   function changeClass(className) {
     const next = assignments.find((item) => item.className === className);
@@ -138,10 +138,10 @@ export default function DemoTeacherWorkspace({ moduleTitle, staffId }) {
 
       {moduleTitle === "Notices" && (
         <>
-          <div className="bridge-teacher-section-title"><h3>School Notices</h3><span>{notices.length} notices</span></div>
-          {notices.length ? <div className="bridge-teacher-list">{notices.map((notice, index) => <article className="bridge-teacher-list-item" key={notice.id || index}><div><strong>{notice.title || notice.heading || "School Notice"}</strong><span>{notice.date || notice.publishedAt || "School announcement"}{notice.audience ? ` · ${notice.audience}` : ""}</span><p>{notice.message || notice.description || notice.body || ""}</p></div></article>)}</div> : <div className="bridge-workspace-empty">No school notices have been published in this demo yet. Published school notices will appear here.</div>}
+          <div className="bridge-teacher-section-title"><h3>School Notices</h3><span>{visibleNotices.length} notices</span></div>
+          {visibleNotices.length ? <div className="bridge-teacher-list">{visibleNotices.map((notice) => <article className="bridge-teacher-list-item" key={notice.id}><div><strong>{notice.title}</strong><span>{notice.audience} · {notice.publishDate || "School announcement"}</span><p>{notice.message}</p></div><span className="bridge-notice-published-tag">Published</span></article>)}</div> : <div className="bridge-workspace-empty">No published school notices are available for Teachers yet.</div>}
         </>
-      )}
+      )}}
 
       <p className="bridge-workspace-footnote">Demo only: homework is stored in this browser. Teachers can edit or delete only homework they created. Timetable and notices remain view-only until connected to school administration workflows. Teacher access is limited in this interface to the active Staff ID assignments.</p>
     </section>
