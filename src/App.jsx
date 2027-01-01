@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import SocialRibbon from "./components/SocialRibbon";
 import Welcome from "./pages/Welcome";
+import Dashboard from "./pages/Dashboard";
 import schoolConfig from "./school.config";
 
 const roles = schoolConfig.roles.map((role) => role.id);
@@ -13,6 +14,7 @@ export default function App() {
   const [parentLanguage, setParentLanguage] = useState(() => localStorage.getItem("bridge-parent-language") || "English");
   const isTeluguParent = selectedRole === "Parents" && parentLanguage === "తెలుగు";
   const [showSplash, setShowSplash] = useState(true);
+  const [demoDashboardRole, setDemoDashboardRole] = useState("");
   const [installPrompt, setInstallPrompt] = useState(null);
   const [isAppInstalled, setIsAppInstalled] = useState(false);
 
@@ -64,6 +66,7 @@ export default function App() {
   }
 
   function switchRole() {
+    setDemoDashboardRole("");
     setSelectedRole("");
     localStorage.removeItem("bridge-role");
   }
@@ -101,7 +104,7 @@ export default function App() {
       {!showSplash && (
         <>
           <Header darkMode={darkMode} onThemeChange={() => setDarkMode(value => !value)} isTeluguParent={isTeluguParent} canInstall={!isAppInstalled && Boolean(installPrompt)} onInstall={handleInstallApp} />
-          <Welcome roles={roles} selectedRole={selectedRole} onChooseRole={chooseRole} onSwitchRole={switchRole} parentLanguage={parentLanguage} onParentLanguageChange={(language) => { setParentLanguage(language); localStorage.setItem("bridge-parent-language", language); }} />
+          {demoDashboardRole ? <Dashboard role={demoDashboardRole} onBack={() => setDemoDashboardRole("")} onSwitchRole={switchRole} /> : <Welcome roles={roles} selectedRole={selectedRole} onChooseRole={chooseRole} onSwitchRole={switchRole} onDemoLogin={setDemoDashboardRole} parentLanguage={parentLanguage} onParentLanguageChange={(language) => { setParentLanguage(language); localStorage.setItem("bridge-parent-language", language); }} />}
           <SocialRibbon isTeluguParent={isTeluguParent} />
           <Footer isTeluguParent={isTeluguParent} />
         </>
