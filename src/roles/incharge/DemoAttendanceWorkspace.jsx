@@ -4,6 +4,8 @@ import { readDemoCollection, writeDemoCollection } from "../../shared/data/demoS
 const ATTENDANCE_KEY = "bridge-demo-attendance-drafts-v1";
 const STATUSES = ["Present", "Absent", "Half Day Leave", "Permission"];
 const STATUS_TONES = {
+  Submitted: "info",
+  "Not Submitted": "muted",
   Present: "success",
   Absent: "danger",
   "Half Day Leave": "warning",
