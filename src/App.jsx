@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import SocialRibbon from "./components/SocialRibbon";
 import Welcome from "./pages/Welcome";
 import Dashboard from "./pages/Dashboard";
 import schoolConfig from "./school.config";
@@ -105,7 +104,6 @@ export default function App() {
         <>
           <Header darkMode={darkMode} onThemeChange={() => setDarkMode(value => !value)} isTeluguParent={isTeluguParent} canInstall={!isAppInstalled && Boolean(installPrompt)} onInstall={handleInstallApp} />
           {demoDashboardRole ? <Dashboard role={demoDashboardRole} onBack={() => setDemoDashboardRole("")} /> : <Welcome roles={roles} selectedRole={selectedRole} onChooseRole={chooseRole} onSwitchRole={switchRole} onDemoLogin={setDemoDashboardRole} parentLanguage={parentLanguage} onParentLanguageChange={(language) => { setParentLanguage(language); localStorage.setItem("bridge-parent-language", language); }} />}
-          <SocialRibbon isTeluguParent={isTeluguParent} />
           <Footer isTeluguParent={isTeluguParent} />
         </>
       )}
