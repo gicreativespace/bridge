@@ -3,6 +3,8 @@ import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./style.css";
 import "./role-welcome-typography.css";
+import "./shared/design-system/tokens.css";
+import "./shared/design-system/components.css";
 
 class AppErrorBoundary extends React.Component {
   constructor(props) {

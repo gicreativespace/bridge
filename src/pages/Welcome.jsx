@@ -53,7 +53,7 @@ function createCroppedPhoto(source, zoom, horizontal, vertical) {
   });
 }
 
-export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRole, parentLanguage, onParentLanguageChange }) {
+export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRole, onDemoLogin, parentLanguage, onParentLanguageChange }) {
   const [stage, setStage] = useState("profile");
   const [profile, setProfile] = useState(null);
   const [fullName, setFullName] = useState("");
@@ -148,6 +148,25 @@ export default function Welcome({ roles, selectedRole, onChooseRole, onSwitchRol
 
   function updateParentLanguage(language) {
     onParentLanguageChange(language);
+  }
+
+  if (selectedRole && stage === "login") {
+    return (
+      <main lang={isTeluguParent ? "te" : "en"} className="welcome-wrap role-flow-wrap">
+        <section className="login-form-card">
+          <div className="login-school-name">{schoolConfig.schoolName}</div>
+          {selectedRole === "Parents" && parentLanguageToggle}
+          <span className="flow-step-label">DEMO ACCESS · UI PREVIEW</span>
+          <p className="respectful-login">{tr("Welcome", "స్వాగతం")} {profile?.name || ""}</p>
+          <h2>{selectedRole === "Parents" ? tr("Parents Login", "తల్లిదండ్రుల ప్రవేశం") : `${selectedRole} Login`}</h2>
+          <p className="flow-intro">{tr("Login is temporarily bypassed so you can preview the dashboard. No account or database is used.", "డాష్‌బోర్డ్‌ను పరీక్షించడానికి తాత్కాలికంగా లాగిన్‌ను దాటవేస్తున్నాం. ఖాతా లేదా డేటాబేస్ ఉపయోగించబడదు.")}</p>
+          <button className="primary-button" type="button" onClick={() => onDemoLogin(selectedRole)}>{tr("Login", "ప్రవేశించండి")} <span aria-hidden="true">→</span></button>
+          <p className="login-setup-note">Demo mode only · Authentication and Firestore are not connected.</p>
+          <button className="text-button" type="button" onClick={() => setStage("daily-welcome")}>← {tr("Back to Welcome", "స్వాగత పేజీకి తిరిగి వెళ్లండి")}</button>
+          <button className="text-button" type="button" onClick={onSwitchRole}>Switch Role</button>
+        </section>
+      </main>
+    );
   }
 
   if (selectedRole) {
