@@ -7,6 +7,7 @@ import roleDashboardConfig from "../roles/roleDashboardConfig";
 import SocialRibbon from "../components/SocialRibbon";
 import DemoStaffWorkspace from "../roles/principal/DemoStaffWorkspace";
 import DemoClassesSubjectsWorkspace from "../roles/principal/DemoClassesSubjectsWorkspace";
+import DemoStudentManagementWorkspace from "../roles/principal/DemoStudentManagementWorkspace";
 import DemoInchargeStudentWorkspace from "../roles/incharge/DemoInchargeStudentWorkspace";
 import DemoClassHub from "../shared/components/DemoClassHub";
 import { readDemoCollection } from "../shared/data/demoSchoolStore";
