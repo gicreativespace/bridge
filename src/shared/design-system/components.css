@@ -43,3 +43,11 @@
   .bridge-overview-tile { padding:11px 13px; }
   .bridge-overview-tile > span { flex-basis:34px; width:34px; height:34px; }
 }
+
+/* Dashboard top navigation */
+.bridge-dashboard-topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 14px; }
+.bridge-dashboard-topbar .bridge-dashboard-back { margin:0; }
+@media(max-width:480px) {
+  .bridge-dashboard-topbar { align-items:center; }
+  .bridge-dashboard-topbar .bridge-dashboard-date { max-width:58%; text-align:right; font-size:11px; }
+}
