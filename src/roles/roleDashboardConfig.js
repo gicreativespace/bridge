@@ -17,19 +17,17 @@ const roleDashboardConfig = {
     ]
   },
   Teachers: {
-    subtitle: "Teaching, learning and student progress",
+    subtitle: "Your classes, teaching schedule and school updates",
     overview: [
       ["🗓️", "Timetable", "Your teaching schedule"],
-      ["📝", "Attendance", "Daily class attendance"],
-      ["📖", "Learning", "Lessons and homework"]
+      ["🏫", "My Classes", "Assigned classes and subjects"],
+      ["📖", "Homework", "Simple class learning tasks"]
     ],
     modules: [
-      ["🗓️", "My Timetable", "Daily periods and teaching schedule", ["View daily and weekly periods", "See class and subject details", "Review timetable changes"]],
-      ["🏫", "My Classes", "Assigned classes and student lists", ["View assigned classes", "Open class student lists", "View subject assignments"]],
-      ["📝", "Attendance", "Class attendance and daily records", ["Mark student attendance", "Review daily attendance", "Submit attendance for review"], { count: 2, tone: "urgent", label: "pending submissions" }],
-      ["📖", "Learning & Homework", "Lessons, classwork and homework", ["Share lesson details", "Create homework tasks", "Review learning activity"]],
-      ["📊", "Student Progress", "Learning progress and assessment records", ["Record assessment observations", "Review student progress", "Identify learning support needs"]],
-      ["📢", "Notices", "School updates and teacher communication", ["Read school notices", "View class announcements", "Check staff updates"], { count: 4, tone: "new", label: "new notices" }]
+      ["🗓️", "My Timetable", "View your teaching schedule", ["View assigned periods and class timings"]],
+      ["🏫", "My Classes", "View your assigned classes and subjects", ["View assigned classes", "View assigned subjects"]],
+      ["📖", "Homework", "Share homework with your assigned classes", ["Create and share homework", "View previously shared homework"]],
+      ["📢", "Notices", "Read school announcements and updates", ["Read school notices and important updates"]]
     ]
   },
   Incharges: {
