@@ -8,6 +8,7 @@ import SocialRibbon from "../components/SocialRibbon";
 import DemoStaffWorkspace from "../roles/principal/DemoStaffWorkspace";
 import DemoClassesSubjectsWorkspace from "../roles/principal/DemoClassesSubjectsWorkspace";
 import DemoStudentManagementWorkspace from "../roles/principal/DemoStudentManagementWorkspace";
+import DemoPrincipalNoticesWorkspace from "../roles/principal/DemoPrincipalNoticesWorkspace";
 import DemoInchargeStudentWorkspace from "../roles/incharge/DemoInchargeStudentWorkspace";
 import DemoTeacherWorkspace from "../roles/teacher/DemoTeacherWorkspace";
 import DemoTimetableWorkspace from "../shared/components/DemoTimetableWorkspace";
@@ -88,7 +89,9 @@ export default function Dashboard({ role, onBack }) {
                     ? <DemoTimetableWorkspace mode="principal" />
                     : role === "Principal" && activeModule.title === "Student Management"
                       ? <DemoStudentManagementWorkspace />
-                      : role === "Teachers" && activeModule.title === "My Timetable"
+                      : role === "Principal" && activeModule.title === "Notices & Circulars"
+                        ? <DemoPrincipalNoticesWorkspace />
+                        : role === "Teachers" && activeModule.title === "My Timetable"
                         ? <DemoTimetableWorkspace mode="teacher" staffId={profile?.staffId || ""} />
                         : role === "Teachers" && ["Homework", "Notices"].includes(activeModule.title)
                           ? <DemoTeacherWorkspace moduleTitle={activeModule.title} staffId={profile?.staffId || ""} />
