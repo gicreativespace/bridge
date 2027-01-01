@@ -76,8 +76,15 @@ export default function Dashboard({ role, onBack }) {
                 <span>{dashboard.modules.length} sections</span>
               </div>
               <div className="bridge-card-grid">
-                {dashboard.modules.map(([icon, title, description, items]) => (
-                  <ActionCard key={title} icon={icon} title={title} description={description} onClick={() => setActiveModule({ icon, title, description, items })} />
+                {dashboard.modules.map(([icon, title, description, items, badge]) => (
+                  <ActionCard
+                    key={title}
+                    icon={icon}
+                    title={title}
+                    description={description}
+                    badge={badge}
+                    onClick={() => setActiveModule({ icon, title, description, items })}
+                  />
                 ))}
               </div>
             </section>
