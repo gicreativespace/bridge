@@ -1,0 +1,57 @@
+/* BRIDGE shared design tokens. Keep these values central so every role can stay consistent. */
+:root {
+  --bridge-font-family: "Nunito", "Noto Sans Telugu", Arial, sans-serif;
+  --bridge-text-xs: 0.8125rem;
+  --bridge-text-sm: 0.9375rem;
+  --bridge-text-md: 1.0625rem;
+  --bridge-text-lg: 1.25rem;
+  --bridge-text-xl: clamp(1.5rem, 3vw, 2rem);
+  --bridge-text-display: clamp(1.8rem, 4vw, 2.5rem);
+  --bridge-space-1: 0.25rem;
+  --bridge-space-2: 0.5rem;
+  --bridge-space-3: 0.75rem;
+  --bridge-space-4: 1rem;
+  --bridge-space-5: 1.25rem;
+  --bridge-space-6: 1.5rem;
+  --bridge-space-8: 2rem;
+  --bridge-card-radius: 1.25rem;
+  --bridge-control-radius: 0.875rem;
+  --bridge-card-padding: clamp(1.125rem, 2.5vw, 1.625rem);
+  --bridge-touch-target: 3rem;
+  --bridge-bg: #f3f8fb;
+  --bridge-surface: #ffffff;
+  --bridge-surface-soft: #edf5f8;
+  --bridge-text: #18364b;
+  --bridge-text-muted: #587487;
+  --bridge-border: #d5e4ea;
+  --bridge-primary: #267b68;
+  --bridge-primary-strong: #1d6859;
+  --bridge-focus: #267f9a;
+  --bridge-card-shadow: 0 0.625rem 1.875rem rgba(38, 83, 103, 0.09);
+}
+:root[data-theme="dark"] {
+  --bridge-bg: #142633;
+  --bridge-surface: #1c3544;
+  --bridge-surface-soft: #203f4b;
+  --bridge-text: #e8f2f7;
+  --bridge-text-muted: #b4cbd6;
+  --bridge-border: #365466;
+  --bridge-primary: #8ed6b2;
+  --bridge-primary-strong: #a7e2c5;
+  --bridge-focus: #8bd2e4;
+  --bridge-card-shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.2);
+}
+html { font-family: var(--bridge-font-family); }
+button, a, input, select, textarea { font: inherit; }
+:focus-visible {
+  outline: 3px solid var(--bridge-focus);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
