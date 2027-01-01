@@ -71,7 +71,11 @@ export function readDemoSchoolData() {
       inchargeClasses: Array.isArray(envelope.collections.inchargeClasses) ? envelope.collections.inchargeClasses : [],
       principalClasses: Array.isArray(envelope.collections.principalClasses) ? envelope.collections.principalClasses : [],
       alumni: Array.isArray(envelope.collections.alumni) ? envelope.collections.alumni : [],
-      promotionHistory: Array.isArray(envelope.collections.promotionHistory) ? envelope.collections.promotionHistory : []
+      promotionHistory: Array.isArray(envelope.collections.promotionHistory) ? envelope.collections.promotionHistory : [],
+      timetable: Array.isArray(envelope.collections.timetable) ? envelope.collections.timetable : [],
+      notices: Array.isArray(envelope.collections.notices) ? envelope.collections.notices : [],
+      attendance: Array.isArray(envelope.collections.attendance) ? envelope.collections.attendance : [],
+      attendanceCorrectionRequests: Array.isArray(envelope.collections.attendanceCorrectionRequests) ? envelope.collections.attendanceCorrectionRequests : []
     },
     updatedAt: envelope.updatedAt
   };
