@@ -141,7 +141,7 @@ export default function DemoTeacherWorkspace({ moduleTitle, staffId }) {
           <div className="bridge-teacher-section-title"><h3>School Notices</h3><span>{visibleNotices.length} notices</span></div>
           {visibleNotices.length ? <div className="bridge-teacher-list">{visibleNotices.map((notice) => <article className="bridge-teacher-list-item" key={notice.id}><div><strong>{notice.title}</strong><span>{notice.audience} · {notice.publishDate || "School announcement"}</span><p>{notice.message}</p></div><span className="bridge-notice-published-tag">Published</span></article>)}</div> : <div className="bridge-workspace-empty">No published school notices are available for Teachers yet.</div>}
         </>
-      )}}
+      )}
 
       <p className="bridge-workspace-footnote">Demo only: homework is stored in this browser. Teachers can edit or delete only homework they created. Timetable and notices remain view-only until connected to school administration workflows. Teacher access is limited in this interface to the active Staff ID assignments.</p>
     </section>
