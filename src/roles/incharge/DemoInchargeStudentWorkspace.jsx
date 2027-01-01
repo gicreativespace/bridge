@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import * as XLSX from "xlsx";
 import { CLASS_NAMES } from "../../data/classSubjectCatalog";
+import { readDemoCollection, writeDemoCollection } from "../../shared/data/demoSchoolStore";
 
 const HEADERS = ["Roll No", "Student Name", "Gender", "Section", "Parent Name", "Relation", "DOB of Kid"];
 const ACADEMIC_YEAR_PREFIX = "2026";
@@ -124,8 +125,8 @@ function parseWorkbook(workbook) {
 }
 
 export default function DemoInchargeStudentWorkspace() {
-  const [students, setStudents] = useState(() => readStored(STORAGE_KEY, []));
-  const [classes, setClasses] = useState(() => readStored(CLASS_STORAGE_KEY, []));
+  const [students, setStudents] = useState(() => readDemoCollection("students", readStored(STORAGE_KEY, [])));
+  const [classes, setClasses] = useState(() => readDemoCollection("inchargeClasses", readStored(CLASS_STORAGE_KEY, [])));
   const [history, setHistory] = useState(() => readStored(HISTORY_STORAGE_KEY, []));
   const [selectedClass, setSelectedClass] = useState(CLASS_NAMES[0]);
   const [sections, setSections] = useState(() => readStored(CLASS_STORAGE_KEY, []).find((item) => item.name === CLASS_NAMES[0])?.sections || []);
@@ -138,8 +139,8 @@ export default function DemoInchargeStudentWorkspace() {
   const [preview, setPreview] = useState(null);
   const [editing, setEditing] = useState(null);
 
-  useEffect(() => { localStorage.setItem(STORAGE_KEY, JSON.stringify(students)); }, [students]);
-  useEffect(() => { localStorage.setItem(CLASS_STORAGE_KEY, JSON.stringify(classes)); }, [classes]);
+  useEffect(() => { writeDemoCollection("students", students); }, [students]);
+  useEffect(() => { writeDemoCollection("inchargeClasses", classes); }, [classes]);
   useEffect(() => { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(history)); }, [history]);
 
   const visibleStudents = useMemo(() => students.filter((student) => {
