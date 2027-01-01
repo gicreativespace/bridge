@@ -36,8 +36,8 @@ function getInitialIdCounters(staff) {
     const prefix = PREFIX[role];
     const highest = staff.reduce((max, person) => {
       if (person.role !== role) return max;
-      const match = person.id.match(new RegExp(`^${prefix}(\\\\d+)$`));
-      return match ? Math.max(max, Number(match[1])) : max;
+      const suffix = person.id.startsWith(prefix) ? Number(person.id.slice(prefix.length)) : 0;
+      return Number.isFinite(suffix) ? Math.max(max, suffix) : max;
     }, 0);
     return [role, highest + 1];
   }));
