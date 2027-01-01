@@ -39,6 +39,7 @@ function StatusTag({ status }) {
 
 function SummaryCards({ counts }) {
   return <div className="bridge-attendance-summary">
+    <div className="is-total"><strong>{counts.total}</strong><span>Total</span></div>
     <div className="is-present"><strong>{counts.present}</strong><span>Present</span></div>
     <div className="is-absent"><strong>{counts.absent}</strong><span>Absent</span></div>
     <div className="is-half"><strong>{counts.halfDay}</strong><span>Half Day</span></div>
