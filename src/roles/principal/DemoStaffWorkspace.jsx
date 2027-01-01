@@ -4,12 +4,21 @@ import { CLASS_NAMES, getSubjectsForClass } from "../../data/classSubjectCatalog
 const ROLES = ["Teacher", "Incharge", "Office Staff"];
 const PREFIX = { Teacher: "Teacher", Incharge: "Incharge", "Office Staff": "Office" };
 const CLASSES = CLASS_NAMES;
+const IMPORTED_CLASS_KEY = "bridge-demo-incharge-classes-v2";
+const IMPORTED_STUDENT_KEY = "bridge-demo-incharge-students-v2";
 const STAFF_STORAGE_KEY = "bridge-demo-staff-v1";
 const COUNTER_STORAGE_KEY = "bridge-demo-staff-id-counters-v1";
 
 function readStored(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; }
   catch { return fallback; }
+}
+
+function getAvailableClasses() {
+  const configured = readStored(IMPORTED_CLASS_KEY, []).map((item) => item.name).filter(Boolean);
+  const imported = readStored(IMPORTED_STUDENT_KEY, []).map((item) => item.className).filter(Boolean);
+  const names = [...new Set([...configured, ...imported])];
+  return (names.length ? names : CLASS_NAMES).sort((a, b) => Number(a.replace("Class ", "")) - Number(b.replace("Class ", "")));
 }
 const SECTIONS = ["A", "B", "C", "D"];
 const OFFICE_RESPONSIBILITIES = ["School Office", "Admissions & Student Records", "Certificates & Documents", "Fee Records", "General Administration"];
@@ -60,6 +69,7 @@ function assignmentSummary(person) {
 }
 
 export default function DemoStaffWorkspace() {
+  const [availableClasses] = useState(() => getAvailableClasses());
   const [staff, setStaff] = useState(() => readStored(STAFF_STORAGE_KEY, initialStaff));
   const [idCounters, setIdCounters] = useState(() => getInitialIdCounters(readStored(STAFF_STORAGE_KEY, initialStaff), readStored(COUNTER_STORAGE_KEY, {})));
 
@@ -111,8 +121,8 @@ export default function DemoStaffWorkspace() {
 
   function addAssignment() {
     const assigned = new Set(form.assignments.map((item) => item.className));
-    const nextClass = CLASSES.find((className) => !assigned.has(className));
-    if (!nextClass) { setMessage("All available classes are already assigned to this staff profile."); return; }
+    const nextClass = availableClasses.find((className) => !assigned.has(className));
+    if (!nextClass) { setMessage("All imported classes are already assigned to this staff profile."); return; }
     setForm((current) => ({
       ...current,
       assignments: [...current.assignments, current.role === "Teacher"
@@ -209,7 +219,7 @@ export default function DemoStaffWorkspace() {
               {form.assignments.map((item, index) => (
                 <div className="bridge-workspace-assignment" key={index}>
                   <div className="bridge-workspace-assignment-heading"><strong>{`Class Assignment ${index + 1}`}</strong><button type="button" className="bridge-workspace-text-button" onClick={() => removeAssignment(index)}>Remove</button></div>
-                  <label>Class<select value={item.className} onChange={(event) => updateAssignment(index, { className: event.target.value, subjects: [] })}>{CLASSES.filter((className) => className === item.className || !form.assignments.some((other, otherIndex) => otherIndex !== index && other.className === className)).map((className) => <option key={className}>{className}</option>)}</select></label>
+                  <label>Class<select value={item.className} onChange={(event) => updateAssignment(index, { className: event.target.value, subjects: [] })}>{[...new Set([...availableClasses, item.className])].filter((className) => className === item.className || !form.assignments.some((other, otherIndex) => otherIndex !== index && other.className === className)).map((className) => <option key={className}>{className}</option>)}</select></label>
                   <span className="bridge-workspace-field-label">Subjects for this class</span>
                   <div className="bridge-workspace-choice-grid">{getSubjectsForClass(item.className).map((subject) => <label className="bridge-workspace-choice" key={subject}><input type="checkbox" checked={(item.subjects || []).includes(subject)} onChange={() => toggleListValue(index, "subjects", subject)} />{subject}</label>)}</div>
                 </div>
@@ -223,7 +233,7 @@ export default function DemoStaffWorkspace() {
               {form.assignments.map((item, index) => (
                 <div className="bridge-workspace-assignment" key={index}>
                   <div className="bridge-workspace-assignment-heading"><strong>{`Class Assignment ${index + 1}`}</strong><button type="button" className="bridge-workspace-text-button" onClick={() => removeAssignment(index)}>Remove</button></div>
-                  <label>Class<select value={item.className} onChange={(event) => updateAssignment(index, { className: event.target.value })}>{CLASSES.map((className) => <option key={className}>{className}</option>)}</select></label>
+                  <label>Class<select value={item.className} onChange={(event) => updateAssignment(index, { className: event.target.value })}>{[...new Set([...availableClasses, item.className])].map((className) => <option key={className}>{className}</option>)}</select></label>
                   <span className="bridge-workspace-field-label">Sections handled</span>
                   <div className="bridge-workspace-choice-grid">{SECTIONS.map((section) => <label className="bridge-workspace-choice" key={section}><input type="checkbox" checked={(item.sections || []).includes(section)} onChange={() => toggleListValue(index, "sections", section)} />Section {section}</label>)}</div>
                 </div>
