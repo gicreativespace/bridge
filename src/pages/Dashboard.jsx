@@ -8,6 +8,7 @@ import SocialRibbon from "../components/SocialRibbon";
 import DemoStaffWorkspace from "../roles/principal/DemoStaffWorkspace";
 import DemoClassesSubjectsWorkspace from "../roles/principal/DemoClassesSubjectsWorkspace";
 import DemoInchargeStudentWorkspace from "../roles/incharge/DemoInchargeStudentWorkspace";
+import DemoClassHub from "../shared/components/DemoClassHub";
 
 const roleKeys = { Principal:"principal", Teachers:"teachers", Incharges:"incharges", "Office Staff":"officeStaff", Parents:"parents" };
 const profileKey = (role) => `bridge-profile-${role.toLowerCase().replace(/[^a-z]+/g, "-")}`;
@@ -34,6 +35,7 @@ export default function Dashboard({ role, onBack }) {
   const prefix = profile?.prefix && profile.prefix !== "None" ? `${profile.prefix} ` : "";
   const today = new Intl.DateTimeFormat("en-IN", { weekday:"long", day:"numeric", month:"long", year:"numeric" }).format(new Date());
   const dashboard = roleDashboardConfig[role] || { subtitle:"School workspace", overview:[], modules:[] };
+  const modules = [["🏫", "Classes", "Explore class details based on your role", ["View available classes", "Open sections and subjects", "See permitted class information"]], ...dashboard.modules];
 
   return (
     <main className="welcome-wrap dashboard-wrap">
@@ -78,10 +80,10 @@ export default function Dashboard({ role, onBack }) {
             <section className="bridge-dashboard-modules" aria-label={`${roleLabel} dashboard sections`}>
               <div className="bridge-dashboard-section-heading">
                 <h2>Quick Access</h2>
-                <span>{dashboard.modules.length} sections</span>
+                <span>{modules.length} sections</span>
               </div>
               <div className="bridge-card-grid">
-                {dashboard.modules.map(([icon, title, description, items, badge]) => (
+                {modules.map(([icon, title, description, items, badge]) => (
                   <ActionCard
                     key={title}
                     icon={icon}
@@ -98,7 +100,9 @@ export default function Dashboard({ role, onBack }) {
           <section className="bridge-module-preview">
             <button className="bridge-dashboard-back" type="button" onClick={() => setActiveModule(null)}>← Back to Dashboard</button>
             <PageHeading eyebrow={roleLabel.toUpperCase()} title={activeModule.title} description={activeModule.description} />
-            {role === "Principal" && activeModule.title === "Staff & Roles"
+            {activeModule.title === "Classes"
+              ? <DemoClassHub role={role} />
+              : role === "Principal" && activeModule.title === "Staff & Roles"
               ? <DemoStaffWorkspace />
               : role === "Principal" && activeModule.title === "Classes & Subjects"
                 ? <DemoClassesSubjectsWorkspace />
