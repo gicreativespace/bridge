@@ -4,7 +4,10 @@ import { CLASS_NAMES } from "../../data/classSubjectCatalog";
 import { readDemoCollection, writeDemoCollection } from "../../shared/data/demoSchoolStore";
 
 const HEADERS = ["Roll No", "Student Name", "Gender", "Section", "Parent Name", "Relation", "DOB of Kid"];
-const ACADEMIC_YEAR_PREFIX = "2026";
+const ACADEMIC_YEAR_KEY = "bridge-demo-academic-year-v1";
+
+function getCurrentAcademicYear() { return localStorage.getItem(ACADEMIC_YEAR_KEY) || "2026-27"; }
+function getAcademicYearPrefix() { return getCurrentAcademicYear().slice(0, 4); }
 const STORAGE_KEY = "bridge-demo-incharge-students-v2";
 const CLASS_STORAGE_KEY = "bridge-demo-incharge-classes-v2";
 const HISTORY_STORAGE_KEY = "bridge-demo-incharge-import-history-v2";
@@ -39,8 +42,8 @@ function formatDobCode(isoDate) {
   return year && month && day ? `${day}${month}${year.slice(-2)}` : "";
 }
 
-function createStudentId(classNumber, rollNumber) {
-  return `${ACADEMIC_YEAR_PREFIX}${String(classNumber).padStart(2, "0")}${String(rollNumber).padStart(2, "0")}`;
+function createStudentId(classNumber, rollNumber, yearPrefix) {
+  return `${yearPrefix}${String(classNumber).padStart(2, "0")}${String(rollNumber).padStart(2, "0")}`;
 }
 
 function getInitialPin(isoDate) {
@@ -65,7 +68,7 @@ function makeTemplate() {
   XLSX.writeFile(workbook, "BRIDGE_Student_Import_Template.xlsx");
 }
 
-function parseWorkbook(workbook) {
+function parseWorkbook(workbook, yearPrefix, academicYear) {
   const imported = [];
   const errors = [];
   const seenInWorkbook = new Set();
@@ -108,7 +111,7 @@ function parseWorkbook(workbook) {
         return;
       }
       const rollNumber = String(Number(rawRoll)).padStart(2, "0");
-      const id = createStudentId(classNumber, rollNumber);
+      const id = createStudentId(classNumber, rollNumber, yearPrefix);
       if (seenInWorkbook.has(id)) {
         errors.push(`${rowLabel}: duplicate Student ID ${id} appears more than once in this workbook.`);
         return;
@@ -116,7 +119,7 @@ function parseWorkbook(workbook) {
       seenInWorkbook.add(id);
       imported.push({
         id, className: `Class ${classNumber}`, rollNumber, studentName, gender, section,
-        parentName, relation, dob, parentLoginId: id,
+        parentName, relation, dob, parentLoginId: id, academicYear,
         initialPinReady: Boolean(getInitialPin(dob)), status: "Active"
       });
     });
@@ -187,7 +190,7 @@ export default function DemoInchargeStudentWorkspace({ assignedStaffId = "" }) {
     try {
       const buffer = await file.arrayBuffer();
       const workbook = XLSX.read(buffer, { type: "array", cellDates: true });
-      const result = parseWorkbook(workbook);
+      const result = parseWorkbook(workbook, getAcademicYearPrefix(), getCurrentAcademicYear());
       const existingById = new Map(students.map((student) => [student.id, student]));
       const items = result.imported.map((student) => ({
         ...student,
@@ -287,17 +290,12 @@ export default function DemoInchargeStudentWorkspace({ assignedStaffId = "" }) {
         <p className="bridge-workspace-footnote">Section names are flexible and optional. Student rows may leave Section blank.</p>
       </div>
 
-      </div>}
-
       {!isScoped && <div className="bridge-incharge-upload">
         <div><strong>Upload Class-wise Student Excel</strong><p>One workbook · Sheets named Class 1 to Class 10 · Same columns in every sheet.</p></div>
         <label className="bridge-workspace-primary bridge-incharge-upload-button">{busy ? "Reading workbook…" : "Choose Excel File"}<input type="file" accept=".xlsx,.xls" onChange={handleFile} disabled={busy} /></label>
         {fileName && <small>Selected: {fileName}</small>}
         <small>Required columns: Roll No, Student Name, Gender, Parent Name, Relation, DOB of Kid. Section is optional.</small>
       </div>
-
-      </div>}
-
       {!isScoped && preview && <div className="bridge-workspace-import-preview">
         <div className="bridge-workspace-form-heading"><h3>Review Import · {preview.source}</h3><button type="button" className="bridge-workspace-text-button" onClick={() => setPreview(null)}>Cancel</button></div>
         <p>{preview.items.length} valid row(s) ready. Existing Student IDs need a decision. Invalid rows will not be imported.</p>
@@ -324,8 +322,8 @@ export default function DemoInchargeStudentWorkspace({ assignedStaffId = "" }) {
       </div>
       <div className="bridge-workspace-summary"><strong>{scopedClasses.length}</strong> assigned classes <span>·</span> <strong>{visibleStudents.length}</strong> visible student records</div>
       {scopedClasses.length > 0 && <div className="bridge-incharge-class-chips">{scopedClasses.map((item) => { const assignment = assignedScopes.find((entry) => entry.className === item.name); return <span key={item.name}>{item.name} · {isScoped ? (assignment?.sections || []).join(", ") : (item.sections?.length ? item.sections.join(", ") : "Section not set")}</span>; })}</div>}
-      {isScoped && <p className="bridge-workspace-footnote">Showing only classes and sections assigned to {assignedProfile.name} ({assignedProfile.id}). Class setup and bulk Excel import are managed outside this scoped view.</p>}
-      {assignedStaffId && !assignedProfile && <p className="bridge-workspace-message" role="alert">This Incharge ID is not active or could not be found. Please return to login and select a valid ID.</p>}}
+      {isScoped && assignedProfile && <p className="bridge-workspace-footnote">Showing only classes and sections assigned to {assignedProfile.name} ({assignedProfile.id}). Class setup and bulk Excel import are managed outside this scoped view.</p>}
+      {assignedStaffId && !assignedProfile && <p className="bridge-workspace-message" role="alert">This Incharge ID is not active or could not be found. Please return to login and select a valid ID.</p>}
       <div className="bridge-staff-list">
         {visibleStudents.length ? visibleStudents.map((student) => <article className="bridge-staff-row" key={student.id}>
           <div className="bridge-staff-avatar" aria-hidden="true">{student.rollNumber}</div>
