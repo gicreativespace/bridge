@@ -49,10 +49,8 @@ export default function DemoClassHub({ role, profileName = "", staffId = "" }) {
   }
 
   if (isTeacher) {
-    const normaliseName = (value) => String(value || "").trim().toLocaleLowerCase();
     const teacherProfiles = readDemoCollection("staff", []).filter((person) =>
-      person.role === "Teacher" && person.status === "Active" &&
-      normaliseName(person.name) === normaliseName(profileName)
+      person.role === "Teacher" && person.status === "Active" && person.id === staffId
     );
     const assignmentMap = new Map();
     teacherProfiles.forEach((person) => (person.assignments || []).forEach((assignment) => {
@@ -64,7 +62,7 @@ export default function DemoClassHub({ role, profileName = "", staffId = "" }) {
       Number(a.name.replace("Class ", "")) - Number(b.name.replace("Class ", ""))
     );
     return <section className="bridge-class-hub">
-      <div className="bridge-class-hub-intro"><span className="bridge-workspace-kicker">TEACHING WORKSPACE · DEMO VIEW</span><h2>My Classes</h2><p>Classes and subjects assigned to {profileName || "your teacher profile"}.</p></div>
+      <div className="bridge-class-hub-intro"><span className="bridge-workspace-kicker">TEACHING WORKSPACE · DEMO VIEW</span><h2>My Classes</h2><p>Classes and subjects assigned to Staff ID {staffId || "not selected"}.</p></div>
       {teacherRows.length ? <>
         <div className="bridge-class-hub-summary"><strong>{teacherRows.length}</strong><span>assigned classes</span><span className="bridge-class-total">{teacherRows.reduce((sum, item) => sum + item.subjects.length, 0)} subject assignments</span></div>
         <div className="bridge-class-grid">
@@ -78,8 +76,8 @@ export default function DemoClassHub({ role, profileName = "", staffId = "" }) {
           <div className="bridge-class-detail-heading"><div><span className="bridge-workspace-kicker">MY TEACHING ASSIGNMENT</span><h3>{selected.name}</h3></div><button type="button" onClick={() => setSelected(null)} aria-label="Close class details">✕</button></div>
           <div className="bridge-class-detail-block"><strong>Assigned Subjects</strong><p>{selected.subjects?.length ? selected.subjects.join(" · ") : "No subjects assigned"}</p></div>
         </section>}
-      </> : <div className="bridge-class-empty"><span>📚</span><strong>No class assignment found</strong><p>{profileName ? "Check that your Teacher profile name matches the name entered by the Principal in Staff & Roles, and that the profile is Active." : "Complete your teacher profile first. Your assigned classes and subjects will appear here."}</p></div>}
-      <p className="bridge-workspace-footnote">Demo view only. Assignments are read from the shared staff data saved on this device. Final access will be linked to verified staff identity and server permissions.</p>
+      </> : <div className="bridge-class-empty"><span>📚</span><strong>No class assignment found</strong><p>{profileName ? "Ask the Principal to check that this active Teacher ID has class and subject assignments." : "Return to login and select your active Teacher Staff ID."}</p></div>}
+      <p className="bridge-workspace-footnote">Demo view only. Assignments are matched by the selected Staff ID. Secure identity verification and server permissions will be added with authentication setup.</p>
     </section>;
   }
 
