@@ -110,6 +110,8 @@ export default function Dashboard({ role, onBack }) {
               ? <DemoStaffWorkspace />
               : role === "Principal" && activeModule.title === "Classes & Subjects"
                 ? <DemoClassesSubjectsWorkspace />
+                : role === "Principal" && activeModule.title === "Student Management"
+                  ? <DemoStudentManagementWorkspace />
                 : role === "Incharges" && ["Assigned Classes", "Student Records"].includes(activeModule.title)
                   ? <DemoInchargeStudentWorkspace assignedStaffId={profile?.staffId || ""} />
                   : <div className="bridge-preview-panel">
