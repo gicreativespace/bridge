@@ -7,6 +7,7 @@ import roleDashboardConfig from "../roles/roleDashboardConfig";
 import SocialRibbon from "../components/SocialRibbon";
 import DemoStaffWorkspace from "../roles/principal/DemoStaffWorkspace";
 import DemoClassesSubjectsWorkspace from "../roles/principal/DemoClassesSubjectsWorkspace";
+import DemoInchargeStudentWorkspace from "../roles/incharge/DemoInchargeStudentWorkspace";
 
 const roleKeys = { Principal:"principal", Teachers:"teachers", Incharges:"incharges", "Office Staff":"officeStaff", Parents:"parents" };
 const profileKey = (role) => `bridge-profile-${role.toLowerCase().replace(/[^a-z]+/g, "-")}`;
@@ -97,12 +98,18 @@ export default function Dashboard({ role, onBack }) {
           <section className="bridge-module-preview">
             <button className="bridge-dashboard-back" type="button" onClick={() => setActiveModule(null)}>← Back to Dashboard</button>
             <PageHeading eyebrow={roleLabel.toUpperCase()} title={activeModule.title} description={activeModule.description} />
-            {role === "Principal" && activeModule.title === "Staff & Roles" ? <DemoStaffWorkspace /> : role === "Principal" && activeModule.title === "Classes & Subjects" ? <DemoClassesSubjectsWorkspace /> : <div className="bridge-preview-panel">
-              <span className="bridge-preview-label">DEMO MODULE PREVIEW</span>
-              <h2>What this section will include</h2>
-              <ul>{activeModule.items.map((item) => <li key={item}>{item}</li>)}</ul>
-              <p>Sample preview only. School records and actions will be enabled after secure authentication and database setup.</p>
-            </div>}
+            {role === "Principal" && activeModule.title === "Staff & Roles"
+              ? <DemoStaffWorkspace />
+              : role === "Principal" && activeModule.title === "Classes & Subjects"
+                ? <DemoClassesSubjectsWorkspace />
+                : role === "Incharges" && ["Assigned Classes", "Student Records"].includes(activeModule.title)
+                  ? <DemoInchargeStudentWorkspace />
+                  : <div className="bridge-preview-panel">
+                    <span className="bridge-preview-label">DEMO MODULE PREVIEW</span>
+                    <h2>What this section will include</h2>
+                    <ul>{activeModule.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                    <p>Sample preview only. School records and actions will be enabled after secure authentication and database setup.</p>
+                  </div>}
           </section>
         )}
 
