@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
-import { CLASS_NAMES, getSubjectsForClass } from "../data/classSubjectCatalog";
+import { CLASS_NAMES, getSubjectsForClass } from "../../data/classSubjectCatalog";
 
 const STUDENT_KEY = "bridge-demo-incharge-students-v2";
 const INCHARGE_CLASS_KEY = "bridge-demo-incharge-classes-v2";
 const PRINCIPAL_CLASS_KEY = "bridge-demo-principal-classes-v1";
+const STAFF_KEY = "bridge-demo-staff-v1";
 
 function read(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; }
@@ -36,7 +37,7 @@ function makeClassRows(role) {
   });
 }
 
-export default function DemoClassHub({ role }) {
+export default function DemoClassHub({ role, profileName = "" }) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(null);
   const rows = useMemo(() => makeClassRows(role), [role]);
@@ -54,9 +55,37 @@ export default function DemoClassHub({ role }) {
   }
 
   if (isTeacher) {
+    const normaliseName = (value) => String(value || "").trim().toLocaleLowerCase();
+    const teacherProfiles = read(STAFF_KEY, []).filter((person) =>
+      person.role === "Teacher" && person.status === "Active" &&
+      normaliseName(person.name) === normaliseName(profileName)
+    );
+    const assignmentMap = new Map();
+    teacherProfiles.forEach((person) => (person.assignments || []).forEach((assignment) => {
+      const current = assignmentMap.get(assignment.className) || { name: assignment.className, subjects: [] };
+      current.subjects = [...new Set([...current.subjects, ...(assignment.subjects || [])])];
+      assignmentMap.set(assignment.className, current);
+    }));
+    const teacherRows = [...assignmentMap.values()].sort((a, b) =>
+      Number(a.name.replace("Class ", "")) - Number(b.name.replace("Class ", ""))
+    );
     return <section className="bridge-class-hub">
-      <div className="bridge-class-hub-intro"><span className="bridge-workspace-kicker">TEACHING WORKSPACE · DEMO VIEW</span><h2>My Classes</h2><p>Only classes assigned to your teacher profile will be displayed.</p></div>
-      <div className="bridge-class-empty"><span>📚</span><strong>No class assignment connected yet</strong><p>Teacher-to-class and subject assignments will appear here after the Staff & Roles assignment data is connected.</p></div>
+      <div className="bridge-class-hub-intro"><span className="bridge-workspace-kicker">TEACHING WORKSPACE · DEMO VIEW</span><h2>My Classes</h2><p>Classes and subjects assigned to {profileName || "your teacher profile"}.</p></div>
+      {teacherRows.length ? <>
+        <div className="bridge-class-hub-summary"><strong>{teacherRows.length}</strong><span>assigned classes</span><span className="bridge-class-total">{teacherRows.reduce((sum, item) => sum + item.subjects.length, 0)} subject assignments</span></div>
+        <div className="bridge-class-grid">
+          {teacherRows.map((item, index) => <button type="button" className={selected?.name === item.name ? "bridge-class-card is-selected" : "bridge-class-card"} key={item.name} onClick={() => setSelected(item)}>
+            <span className="bridge-class-card-icon">{["📘","📗","📙","📕","📒"][index % 5]}</span><strong>{item.name}</strong>
+            <span>{item.subjects.length ? item.subjects.join(" · ") : "No subjects assigned"}</span>
+            <small>{item.subjects.length} subjects</small>
+          </button>)}
+        </div>
+        {selected && teacherRows.some((item) => item.name === selected.name) && <section className="bridge-class-detail">
+          <div className="bridge-class-detail-heading"><div><span className="bridge-workspace-kicker">MY TEACHING ASSIGNMENT</span><h3>{selected.name}</h3></div><button type="button" onClick={() => setSelected(null)} aria-label="Close class details">✕</button></div>
+          <div className="bridge-class-detail-block"><strong>Assigned Subjects</strong><p>{selected.subjects?.length ? selected.subjects.join(" · ") : "No subjects assigned"}</p></div>
+        </section>}
+      </> : <div className="bridge-class-empty"><span>📚</span><strong>No class assignment found</strong><p>{profileName ? "Check that your Teacher profile name matches the name entered by the Principal in Staff & Roles, and that the profile is Active." : "Complete your teacher profile first. Your assigned classes and subjects will appear here."}</p></div>}
+      <p className="bridge-workspace-footnote">Demo view only. Assignments are read from the shared staff data saved on this device. Final access will be linked to verified staff identity and server permissions.</p>
     </section>;
   }
 
