@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
+import { CLASS_NAMES, getSubjectsForClass } from "../../data/classSubjectCatalog";
 
 const ROLES = ["Teacher", "Incharge", "Office Staff"];
 const PREFIX = { Teacher: "Teacher", Incharge: "Incharge", "Office Staff": "Office" };
-const CLASSES = Array.from({ length: 10 }, (_, index) => `Class ${index + 1}`);
+const CLASSES = CLASS_NAMES;
 const SECTIONS = ["A", "B", "C", "D"];
-const SUBJECTS = ["Telugu", "English", "Maths", "EVS", "Science", "Social Studies", "Hindi"];
 const OFFICE_RESPONSIBILITIES = ["School Office", "Admissions & Student Records", "Certificates & Documents", "Fee Records", "General Administration"];
 
 const initialStaff = [
@@ -194,9 +194,9 @@ export default function DemoStaffWorkspace() {
               {form.assignments.map((item, index) => (
                 <div className="bridge-workspace-assignment" key={index}>
                   <div className="bridge-workspace-assignment-heading"><strong>{`Class Assignment ${index + 1}`}</strong><button type="button" className="bridge-workspace-text-button" onClick={() => removeAssignment(index)}>Remove</button></div>
-                  <label>Class<select value={item.className} onChange={(event) => updateAssignment(index, { className: event.target.value })}>{CLASSES.map((className) => <option key={className}>{className}</option>)}</select></label>
+                  <label>Class<select value={item.className} onChange={(event) => updateAssignment(index, { className: event.target.value, subjects: [] })}>{CLASSES.map((className) => <option key={className}>{className}</option>)}</select></label>
                   <span className="bridge-workspace-field-label">Subjects for this class</span>
-                  <div className="bridge-workspace-choice-grid">{SUBJECTS.map((subject) => <label className="bridge-workspace-choice" key={subject}><input type="checkbox" checked={(item.subjects || []).includes(subject)} onChange={() => toggleListValue(index, "subjects", subject)} />{subject}</label>)}</div>
+                  <div className="bridge-workspace-choice-grid">{getSubjectsForClass(item.className).map((subject) => <label className="bridge-workspace-choice" key={subject}><input type="checkbox" checked={(item.subjects || []).includes(subject)} onChange={() => toggleListValue(index, "subjects", subject)} />{subject}</label>)}</div>
                 </div>
               ))}
             </div>
