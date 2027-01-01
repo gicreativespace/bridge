@@ -140,8 +140,8 @@ export default function DemoInchargeStudentWorkspace({ assignedStaffId = "" }) {
   const [editing, setEditing] = useState(null);
   const assignedProfile = readDemoCollection("staff", []).find((person) => person.id === assignedStaffId && person.role === "Incharge" && person.status === "Active");
   const assignedScopes = assignedProfile?.assignments || [];
-  const isScoped = Boolean(assignedStaffId && assignedProfile);
-  const scopeAllows = (student) => !isScoped || assignedScopes.some((item) => item.className === student.className && (item.sections || []).includes(student.section));
+  const isScoped = true;
+  const scopeAllows = (student) => Boolean(assignedProfile && assignedScopes.some((item) => item.className === student.className && (item.sections || []).includes(student.section)));
   const scopedClasses = isScoped ? classes.filter((item) => assignedScopes.some((assignment) => assignment.className === item.name)) : classes;
 
 
