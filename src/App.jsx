@@ -104,7 +104,7 @@ export default function App() {
       {!showSplash && (
         <>
           <Header darkMode={darkMode} onThemeChange={() => setDarkMode(value => !value)} isTeluguParent={isTeluguParent} canInstall={!isAppInstalled && Boolean(installPrompt)} onInstall={handleInstallApp} />
-          {demoDashboardRole ? <Dashboard role={demoDashboardRole} onBack={() => setDemoDashboardRole("")} onSwitchRole={switchRole} /> : <Welcome roles={roles} selectedRole={selectedRole} onChooseRole={chooseRole} onSwitchRole={switchRole} onDemoLogin={setDemoDashboardRole} parentLanguage={parentLanguage} onParentLanguageChange={(language) => { setParentLanguage(language); localStorage.setItem("bridge-parent-language", language); }} />}
+          {demoDashboardRole ? <Dashboard role={demoDashboardRole} onBack={() => setDemoDashboardRole("")} /> : <Welcome roles={roles} selectedRole={selectedRole} onChooseRole={chooseRole} onSwitchRole={switchRole} onDemoLogin={setDemoDashboardRole} parentLanguage={parentLanguage} onParentLanguageChange={(language) => { setParentLanguage(language); localStorage.setItem("bridge-parent-language", language); }} />}
           <SocialRibbon isTeluguParent={isTeluguParent} />
           <Footer isTeluguParent={isTeluguParent} />
         </>
