@@ -60,7 +60,7 @@ export default function DemoStaffWorkspace() {
   const [showForm, setShowForm] = useState(false);
   const [message, setMessage] = useState("");
 
-  const generatedId = editingId || nextStaffId(form.role, staff);
+  const generatedId = editingId || `${PREFIX[form.role]}${String(idCounters[form.role] || 1).padStart(2, "0")}`;
   const initialPassword = getInitialPassword(form.dob);
 
   const filtered = useMemo(() => staff.filter((person) => {
