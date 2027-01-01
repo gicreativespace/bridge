@@ -101,7 +101,7 @@ export default function Dashboard({ role, onBack }) {
             <button className="bridge-dashboard-back" type="button" onClick={() => setActiveModule(null)}>← Back to Dashboard</button>
             <PageHeading eyebrow={roleLabel.toUpperCase()} title={activeModule.title} description={activeModule.description} />
             {activeModule.title === "Classes"
-              ? <DemoClassHub role={role} />
+              ? <DemoClassHub role={role} profileName={profile?.name || ""} />
               : role === "Principal" && activeModule.title === "Staff & Roles"
               ? <DemoStaffWorkspace />
               : role === "Principal" && activeModule.title === "Classes & Subjects"
