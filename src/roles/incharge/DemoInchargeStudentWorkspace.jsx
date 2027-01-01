@@ -288,14 +288,14 @@ export default function DemoInchargeStudentWorkspace({ assignedStaffId = "" }) {
         </div>
         <button className="bridge-workspace-primary" type="button" onClick={saveClass}>Save Class Setup</button>
         <p className="bridge-workspace-footnote">Section names are flexible and optional. Student rows may leave Section blank.</p>
-      </div>
+      </div>}
 
       {!isScoped && <div className="bridge-incharge-upload">
         <div><strong>Upload Class-wise Student Excel</strong><p>One workbook · Sheets named Class 1 to Class 10 · Same columns in every sheet.</p></div>
         <label className="bridge-workspace-primary bridge-incharge-upload-button">{busy ? "Reading workbook…" : "Choose Excel File"}<input type="file" accept=".xlsx,.xls" onChange={handleFile} disabled={busy} /></label>
         {fileName && <small>Selected: {fileName}</small>}
         <small>Required columns: Roll No, Student Name, Gender, Parent Name, Relation, DOB of Kid. Section is optional.</small>
-      </div>
+      </div>}
       {!isScoped && preview && <div className="bridge-workspace-import-preview">
         <div className="bridge-workspace-form-heading"><h3>Review Import · {preview.source}</h3><button type="button" className="bridge-workspace-text-button" onClick={() => setPreview(null)}>Cancel</button></div>
         <p>{preview.items.length} valid row(s) ready. Existing Student IDs need a decision. Invalid rows will not be imported.</p>
@@ -332,7 +332,7 @@ export default function DemoInchargeStudentWorkspace({ assignedStaffId = "" }) {
         </article>) : <div className="bridge-workspace-empty">No student records match this view.</div>}
       </div>
       {history.length > 0 && <div className="bridge-incharge-history"><h3>Recent Import History</h3>{history.map((item) => <div key={item.id}><strong>{item.fileName}</strong><span>{new Date(item.date).toLocaleString("en-IN")} · {item.added} added · {item.updated} updated · {item.skipped} skipped · {item.errors} issue(s)</span></div>)}</div>}
-      <p className="bridge-workspace-footnote">Demo only: use fictional/sample records, not real student personal information. Records are stored in this browser on this device using local storage, not in a school database. Clearing browser data will remove them. Student IDs use 2026 + class number + two-digit roll number. Parent authentication and class-level permissions will be connected after the demo workflows are finalised.</p>
+      <p className="bridge-workspace-footnote">Demo only: use fictional/sample records, not real student personal information. Records are stored in this browser on this device using local storage, not in a school database. Clearing browser data will remove them. New Student IDs use the current academic-year prefix + class number + two-digit roll number. Parent authentication and class-level permissions will be connected after the demo workflows are finalised.</p>
     </section>
   );
 }
