@@ -25,7 +25,9 @@ function readEnvelope() {
       staff: parse(LEGACY_KEYS.staff, null),
       students: parse(LEGACY_KEYS.students, null),
       inchargeClasses: parse(LEGACY_KEYS.inchargeClasses, null),
-      principalClasses: parse(LEGACY_KEYS.principalClasses, null)
+      principalClasses: parse(LEGACY_KEYS.principalClasses, null),
+      alumni: [],
+      promotionHistory: []
     },
     updatedAt: null
   };
@@ -67,7 +69,9 @@ export function readDemoSchoolData() {
       staff: Array.isArray(envelope.collections.staff) ? envelope.collections.staff : [],
       students: Array.isArray(envelope.collections.students) ? envelope.collections.students : [],
       inchargeClasses: Array.isArray(envelope.collections.inchargeClasses) ? envelope.collections.inchargeClasses : [],
-      principalClasses: Array.isArray(envelope.collections.principalClasses) ? envelope.collections.principalClasses : []
+      principalClasses: Array.isArray(envelope.collections.principalClasses) ? envelope.collections.principalClasses : [],
+      alumni: Array.isArray(envelope.collections.alumni) ? envelope.collections.alumni : [],
+      promotionHistory: Array.isArray(envelope.collections.promotionHistory) ? envelope.collections.promotionHistory : []
     },
     updatedAt: envelope.updatedAt
   };
