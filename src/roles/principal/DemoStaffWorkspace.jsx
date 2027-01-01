@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { CLASS_NAMES, getSubjectsForClass } from "../../data/classSubjectCatalog";
+import { readDemoCollection, writeDemoCollection } from "../../shared/data/demoSchoolStore";
 
 const ROLES = ["Teacher", "Incharge", "Office Staff"];
 const PREFIX = { Teacher: "Teacher", Incharge: "Incharge", "Office Staff": "Office" };
@@ -70,10 +71,10 @@ function assignmentSummary(person) {
 
 export default function DemoStaffWorkspace() {
   const [availableClasses] = useState(() => getAvailableClasses());
-  const [staff, setStaff] = useState(() => readStored(STAFF_STORAGE_KEY, initialStaff));
+  const [staff, setStaff] = useState(() => readDemoCollection("staff", readStored(STAFF_STORAGE_KEY, initialStaff)));
   const [idCounters, setIdCounters] = useState(() => getInitialIdCounters(readStored(STAFF_STORAGE_KEY, initialStaff), readStored(COUNTER_STORAGE_KEY, {})));
 
-  useEffect(() => { localStorage.setItem(STAFF_STORAGE_KEY, JSON.stringify(staff)); }, [staff]);
+  useEffect(() => { writeDemoCollection("staff", staff); }, [staff]);
   useEffect(() => { localStorage.setItem(COUNTER_STORAGE_KEY, JSON.stringify(idCounters)); }, [idCounters]);
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState("");
