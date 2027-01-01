@@ -10,6 +10,7 @@ import DemoClassesSubjectsWorkspace from "../roles/principal/DemoClassesSubjects
 import DemoStudentManagementWorkspace from "../roles/principal/DemoStudentManagementWorkspace";
 import DemoPrincipalNoticesWorkspace from "../roles/principal/DemoPrincipalNoticesWorkspace";
 import DemoInchargeStudentWorkspace from "../roles/incharge/DemoInchargeStudentWorkspace";
+import DemoAttendanceWorkspace from "../roles/incharge/DemoAttendanceWorkspace";
 import DemoTeacherWorkspace from "../roles/teacher/DemoTeacherWorkspace";
 import DemoTimetableWorkspace from "../shared/components/DemoTimetableWorkspace";
 import DemoClassHub from "../shared/components/DemoClassHub";
@@ -95,8 +96,14 @@ export default function Dashboard({ role, onBack }) {
                         ? <DemoTimetableWorkspace mode="teacher" staffId={profile?.staffId || ""} />
                         : role === "Teachers" && ["Homework", "Notices"].includes(activeModule.title)
                           ? <DemoTeacherWorkspace moduleTitle={activeModule.title} staffId={profile?.staffId || ""} />
-                          : role === "Incharges" && ["Assigned Classes", "Student Records"].includes(activeModule.title)
-                            ? <DemoInchargeStudentWorkspace assignedStaffId={profile?.staffId || ""} />
+                          : role === "Incharges" && activeModule.title === "Attendance"
+                            ? <DemoAttendanceWorkspace mode="incharge" staffId={profile?.staffId || ""} />
+                            : role === "Principal" && activeModule.title === "Attendance Overview"
+                              ? <DemoAttendanceWorkspace mode="principal" />
+                              : role === "Parents" && activeModule.title === "Attendance"
+                                ? <DemoAttendanceWorkspace mode="parent" profile={profile} />
+                                : role === "Incharges" && ["Assigned Classes", "Student Records"].includes(activeModule.title)
+                                  ? <DemoInchargeStudentWorkspace assignedStaffId={profile?.staffId || ""} />
                             : <div className="bridge-preview-panel"><span className="bridge-preview-label">DEMO MODULE PREVIEW</span><h2>What this section will include</h2><ul>{activeModule.items.map((item) => <li key={item}>{item}</li>)}</ul><p>Sample preview only. School records and actions will be enabled after secure authentication and database setup.</p></div>}
           </section>
         )}
