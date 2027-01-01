@@ -301,11 +301,11 @@
 .bridge-attendance-toolbar label,.bridge-attendance-selectors label { display:flex; flex-direction:column; gap:6px; color:var(--bridge-text-muted); font-size:11px; font-weight:800; }
 .bridge-attendance-toolbar input,.bridge-attendance-selectors select,.bridge-attendance-student select,.bridge-attendance-correction select,.bridge-attendance-correction textarea { min-height:40px; padding:8px 10px; border:1px solid var(--bridge-border); border-radius:10px; background:var(--bridge-surface); color:var(--bridge-text); font:inherit; font-size:12px; }
 .bridge-attendance-selectors { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-.bridge-attendance-summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.bridge-attendance-summary { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
 .bridge-attendance-summary > div { display:flex; flex-direction:column; gap:3px; padding:12px 9px; border:1px solid transparent; border-radius:12px; text-align:center; }
 .bridge-attendance-summary strong { font-size:22px; line-height:1.2; }
 .bridge-attendance-summary span { font-size:10px; font-weight:800; }
-.bridge-attendance-summary .is-present { background:#eaf7ef; color:#247548; border-color:#ccebd8; }
+.bridge-attendance-summary .is-total { background:var(--bridge-surface-soft); color:var(--bridge-text); border-color:var(--bridge-border); }\n.bridge-attendance-summary .is-present { background:#eaf7ef; color:#247548; border-color:#ccebd8; }
 .bridge-attendance-summary .is-absent { background:#fff0f0; color:#b53c46; border-color:#f5d1d3; }
 .bridge-attendance-summary .is-half { background:#fff6e7; color:#9a6418; border-color:#f0dfbd; }
 .bridge-attendance-summary .is-permission { background:#edf4ff; color:#315f9f; border-color:#d3e2fa; }
