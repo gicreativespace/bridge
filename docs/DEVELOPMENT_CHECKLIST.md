@@ -13,11 +13,14 @@ Status is based on the repository review of `architecture/modular-foundation` on
 - [x] Firebase and Firestore are not added to the current package dependencies.
 - [x] Target repository structure and staged migration plan documented.
 - [x] School-friendly UI and accessibility standard documented.
+- [x] Shared design tokens created and loaded by the app.
+- [x] Reusable large action-card and page-heading components created.
+- [x] Shared UI focus, reduced-motion, and responsive card-grid styles added.
 
 ## Pending — repository and engineering
 - [ ] Create the actual `src/roles/{principal,teacher,incharge,office,parent}` modules.
 - [ ] Create reusable module boundaries and documented exports.
-- [ ] Establish shared design tokens and reusable large-card/button components.
+- [x] Establish shared design tokens and reusable large-card/button components.
 - [ ] Introduce a shared dashboard layout and role navigation.
 - [ ] Add a single explicit Demo Mode configuration switch.
 - [ ] Add automated tests and a reliable build check to the branch.
