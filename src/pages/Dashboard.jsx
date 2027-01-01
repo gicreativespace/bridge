@@ -21,7 +21,7 @@ const welcomeMessages = {
   Parents: "Your partnership with the school gives your children confidence to learn and grow."
 };
 
-export default function Dashboard({ role, onBack, onSwitchRole }) {
+export default function Dashboard({ role, onBack }) {
   const profile = useMemo(() => readProfile(role), [role]);
   const quote = useMemo(() => getRoleQuote(roleKeys[role]), [role]);
   const [activeModule, setActiveModule] = useState(null);
@@ -33,9 +33,12 @@ export default function Dashboard({ role, onBack, onSwitchRole }) {
   return (
     <main className="welcome-wrap dashboard-wrap">
       <section className="bridge-dashboard">
+        <div className="bridge-dashboard-topbar">
+          <button className="bridge-dashboard-back" type="button" onClick={onBack}>← Back</button>
+          <span className="bridge-dashboard-date">{today}</span>
+        </div>
         <div className="bridge-dashboard-brand">
           <div className="bridge-dashboard-school">{schoolConfig.schoolName}</div>
-          <span className="bridge-dashboard-date">{today}</span>
         </div>
 
         <section className="bridge-dashboard-hero" aria-label="Dashboard welcome">
@@ -100,10 +103,6 @@ export default function Dashboard({ role, onBack, onSwitchRole }) {
         </section>}
 
         <p className="bridge-dashboard-demo-note">DEMO MODE · Sample interface only. No school data is loaded, saved or changed.</p>
-        <div className="dashboard-actions bridge-dashboard-actions">
-          <button className="secondary-action-button" type="button" onClick={onBack}>Back to Login</button>
-          <button className="text-button" type="button" onClick={onSwitchRole}>Switch Role</button>
-        </div>
       </section>
     </main>
   );
