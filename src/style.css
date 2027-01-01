@@ -1119,3 +1119,53 @@ button { font:inherit; }
   .role-selection-wrap .role-card strong { font-size: 12px; }
   .role-selection-wrap .role-person-name { font-size: 10px; }
 }
+
+
+/* Shared BRIDGE role dashboard shell. Role content is supplied by Dashboard.jsx. */
+.bridge-dashboard {
+  width:min(100%,1080px); margin:0 auto; padding:clamp(16px,3vw,30px);
+  display:flex; flex-direction:column; gap:clamp(14px,2vw,20px);
+}
+.bridge-dashboard-brand {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:0 2px; color:var(--bridge-text-muted);
+}
+.bridge-dashboard-school { color:var(--bridge-text); font-size:clamp(17px,2.5vw,21px); font-weight:900; }
+.bridge-dashboard-date { font-size:13px; text-align:right; }
+.bridge-dashboard-hero {
+  padding:clamp(16px,2.5vw,24px); border:1px solid var(--bridge-border);
+  border-radius:var(--bridge-card-radius); background:var(--bridge-surface);
+  box-shadow:var(--bridge-card-shadow);
+}
+.bridge-dashboard-identity { display:flex; align-items:center; gap:16px; }
+.bridge-dashboard-identity .dashboard-avatar { width:76px; height:76px; flex:0 0 76px; }
+.bridge-dashboard-identity .dashboard-welcome-copy h1 {
+  margin:3px 0 5px; color:var(--bridge-text); font-size:clamp(21px,3vw,28px); line-height:1.25;
+}
+.bridge-dashboard-message { margin:14px 0 0; color:var(--bridge-text-muted); font-size:var(--bridge-text-md); line-height:1.6; }
+.bridge-dashboard .bridge-page-heading { margin:0; }
+.bridge-dashboard .bridge-page-heading .eyebrow {
+  color:var(--bridge-primary-strong); font-size:11px; font-weight:900; letter-spacing:.12em;
+}
+.bridge-dashboard .bridge-page-heading h1 { font-size:clamp(24px,3.5vw,32px); }
+.bridge-dashboard-modules { width:100%; }
+.bridge-dashboard-modules .bridge-action-card { min-height:116px; }
+.bridge-dashboard-modules .bridge-action-card:disabled { opacity:1; cursor:default; }
+.bridge-dashboard-modules .bridge-action-card:disabled .bridge-action-card__arrow { opacity:.45; }
+.bridge-dashboard-demo-note {
+  margin:0; padding:11px 14px; border:1px dashed var(--bridge-border);
+  border-radius:12px; color:var(--bridge-text-muted); font-size:12px; line-height:1.5; text-align:center;
+}
+.bridge-dashboard-actions { flex-direction:row; justify-content:center; align-items:center; gap:12px; }
+:root[data-theme="dark"] .bridge-dashboard-hero { background:var(--bridge-surface); }
+@media(max-width:600px) {
+  .bridge-dashboard { padding:13px 12px 18px; gap:14px; }
+  .bridge-dashboard-brand { align-items:flex-start; flex-direction:column; gap:3px; }
+  .bridge-dashboard-date { text-align:left; }
+  .bridge-dashboard-identity { gap:12px; }
+  .bridge-dashboard-identity .dashboard-avatar { width:62px; height:62px; flex-basis:62px; }
+  .bridge-dashboard-message { margin-top:11px; font-size:14px; }
+  .bridge-dashboard-modules .bridge-action-card { min-height:94px; }
+  .bridge-dashboard-actions { flex-direction:column; }
+  .bridge-dashboard-actions > * { width:100%; }
+}
